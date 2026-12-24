@@ -112,9 +112,6 @@ body {
 .menu-setting-row + .menu-setting-row {
   border-top: 0;
 }
-.menu-setting-row--new-year {
-  border-top: 0;
-}
 .menu-setting-hint {
   margin: -4px 10px 4px;
   color: rgba(222, 226, 237, .46);
@@ -1835,88 +1832,6 @@ body {
   .robot-companion.is-speaking .robot-thought {
     animation: none;
     transition-duration: .01ms;
-  }
-}
-.new-year-decorations {
-  position: fixed;
-  z-index: 30;
-  inset: 0;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 18% 22%, rgba(58, 112, 177, .16), transparent 46%),
-    radial-gradient(ellipse at 92% 18%, rgba(84, 139, 195, .13), transparent 42%);
-  pointer-events: none;
-}
-.new-year-decorations[hidden] {
-  display: none;
-}
-.new-year-snow {
-  position: absolute;
-  inset: 0;
-  background-repeat: repeat;
-  will-change: background-position;
-}
-.new-year-snow-back {
-  background-image:
-    radial-gradient(circle at 24px 32px, rgba(255, 255, 255, .72) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 104px 118px, rgba(232, 239, 248, .6) 0 1.3px, transparent 2px),
-    radial-gradient(circle at 72px 164px, rgba(225, 239, 255, .5) 0 1px, transparent 1.8px);
-  background-size: 150px 180px, 220px 260px, 190px 230px;
-  animation: newYearSnowBack 14s linear infinite;
-  opacity: .46;
-}
-.new-year-snow-front {
-  background-image:
-    radial-gradient(circle at 42px 55px, rgba(255, 255, 255, .88) 0 1.4px, transparent 2.2px),
-    radial-gradient(circle at 154px 146px, rgba(235, 241, 249, .78) 0 1.8px, transparent 2.7px),
-    radial-gradient(circle at 94px 24px, rgba(235, 246, 255, .72) 0 1.2px, transparent 2px),
-    radial-gradient(circle at 214px 198px, rgba(255, 255, 255, .68) 0 1.5px, transparent 2.4px);
-  background-size: 190px 220px, 270px 310px, 240px 260px, 320px 350px;
-  animation: newYearSnowFront 9s linear infinite;
-  opacity: .56;
-}
-.new-year-aurora {
-  position: absolute;
-  top: -34%;
-  left: 18%;
-  width: 68%;
-  height: 66%;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse at 36% 65%, rgba(93, 157, 222, .19), transparent 58%),
-    radial-gradient(ellipse at 72% 45%, rgba(117, 173, 226, .18), transparent 56%);
-  filter: blur(36px);
-  transform: rotate(-12deg);
-  animation: newYearAurora 18s ease-in-out infinite alternate;
-}
-.new-year-glow {
-  position: absolute;
-  inset: 0;
-  opacity: .45;
-  background:
-    radial-gradient(circle at 8% 18%, rgba(193, 224, 255, .3) 0 1px, transparent 3px),
-    radial-gradient(circle at 91% 28%, rgba(193, 224, 255, .26) 0 1px, transparent 3px),
-    radial-gradient(circle at 84% 73%, rgba(155, 204, 251, .28) 0 1px, transparent 3px),
-    radial-gradient(circle at 14% 82%, rgba(193, 224, 255, .24) 0 1px, transparent 3px);
-  animation: newYearGlow 6s ease-in-out infinite alternate;
-}
-@keyframes newYearAurora {
-  to { transform: translate3d(4%, 7%, 0) rotate(-5deg) scale(1.08); }
-}
-@keyframes newYearGlow {
-  to { opacity: .72; }
-}
-@keyframes newYearSnowBack {
-  to { background-position: 0 180px, 0 260px, 0 230px; }
-}
-@keyframes newYearSnowFront {
-  to { background-position: 0 220px, 0 310px, 0 260px, 0 350px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .new-year-snow,
-  .new-year-aurora,
-  .new-year-glow {
-    animation: none;
   }
 }
 .home-scene {
