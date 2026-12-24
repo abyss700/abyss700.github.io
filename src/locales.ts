@@ -219,8 +219,8 @@ export const localeCopy: Record<Language, LocaleCopy> = {
       [routes.invite]: { title: "abyssBOT dəvəti", eyebrow: "abyssBOT / DƏVƏT", description: "abyssBOT icmasına qoşul." },
       [routes.support]: { title: "abyssBOT dəstəyi", eyebrow: "abyssBOT / DƏSTƏK", description: "Suallar və dəstək üçün Discord icması." }
     },
-    notFound: { title: "Səhifə tapılmadı", eyebrow: "404 / ÇAY FASİLƏSİ", description: "Cay iciyoruz gelecez :D" },
-    notFoundContent: ""
+    notFound: { title: "Səhifə tapılmadı", eyebrow: "404 / ÇAY FASİLƏSİ", description: "Cay iciyoz gelcez :D" },
+    notFoundContent: "Deyəsən developerlər çay içməyə gedib :D\n\nSən də çay iç, ya da botlara bax. Ghost-u sağ yuxarıdakı menyudan aktiv edə bilərsən :D"
   },
   tr: {
     siteName: "abyss700",
@@ -327,7 +327,7 @@ export const localeCopy: Record<Language, LocaleCopy> = {
       [routes.support]: { title: "abyssBOT desteği", eyebrow: "abyssBOT / DESTEK", description: "Sorular ve destek için Discord topluluğu." }
     },
     notFound: { title: "Sayfa kayıp!", eyebrow: "404 / ÇAY MOLASI", description: "Çay içiyoruz, geleceğiz :D" },
-    notFoundContent: ""
+    notFoundContent: "Galiba geliştiriciler çay içmeye gitti :D\n\nSen de çay iç ya da botlara göz at. Ghost'u sağ üstteki menüden açabilirsin :D"
   },
   en: {
     siteName: "abyss700",
@@ -434,7 +434,7 @@ export const localeCopy: Record<Language, LocaleCopy> = {
       [routes.support]: { title: "abyssBOT support", eyebrow: "abyssBOT / SUPPORT", description: "Discord community for questions and support." }
     },
     notFound: { title: "This page wandered off", eyebrow: "404 / TEA BREAK", description: "We're having tea, we'll be back :D" },
-    notFoundContent: ""
+    notFoundContent: "Looks like the developers went for tea :D\n\nGrab some tea or browse the bots. You can enable Ghost from the menu at the top right :D"
   }
 };
 export const localizedContent: Record<Language, Record<string, string>> = {
