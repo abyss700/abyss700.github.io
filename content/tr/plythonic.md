@@ -1,0 +1,1 @@
+Ben Plythonic, bir geliştiriciyim. Kurulumu kolay ve kullanımı basit araçları seviyorum. İster tek bir komuta ister baştan sona bir bota ihtiyacınız olsun, topluluğunuzun gerçekten neye ihtiyaç duyduğundan başlayabiliriz.
