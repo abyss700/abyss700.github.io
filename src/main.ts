@@ -657,15 +657,18 @@ async function renderPage(path: string): Promise<void> {
     window.localStorage.setItem("abyss-theme", theme);
   });
 }
-const path = normalizePath(window.location.pathname);
-if (path === "/") {
-  initLanding();
-  initInteractions();
-} else if (path === "/home/") {
-  initHomeLanding();
-  initInteractions({ hearts: false });
-} else {
-  document.querySelector(".scene")?.remove();
-  await renderPage(path);
-  initInteractions({ hearts: false });
+async function initializePage(): Promise<void> {
+  const path = normalizePath(window.location.pathname);
+  if (path === "/") {
+    initLanding();
+    initInteractions();
+  } else if (path === "/home/") {
+    initHomeLanding();
+    initInteractions({ hearts: false });
+  } else {
+    document.querySelector(".scene")?.remove();
+    await renderPage(path);
+    initInteractions({ hearts: false });
+  }
 }
+void initializePage();
