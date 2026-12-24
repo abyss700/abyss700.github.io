@@ -219,8 +219,8 @@ export const localeCopy: Record<Language, LocaleCopy> = {
       [routes.invite]: { title: "abyssBOT dəvəti", eyebrow: "abyssBOT / DƏVƏT", description: "abyssBOT icmasına qoşul." },
       [routes.support]: { title: "abyssBOT dəstəyi", eyebrow: "abyssBOT / DƏSTƏK", description: "Suallar və dəstək üçün Discord icması." }
     },
-    notFound: { title: "Səhifə tapılmadı", eyebrow: "404 / ÇAY FASİLƏSİ", description: "Cay iciyoz gelcez :D" },
-    notFoundContent: "Deyəsən developerlər çay içməyə gedib :D\n\nSən də çay iç, ya da botlara bax. Ghost-u sağ yuxarıdakı menyudan aktiv edə bilərsən :D"
+    notFound: { title: "Cay iciyoz gelcez :D", eyebrow: "404 / ÇAY FASİLƏSİ", description: "Deyəsən developerlər çay içməyə gedib :D" },
+    notFoundContent: "Sən də çay iç, ya da botlara bax. Ghost-u sağ yuxarıdakı menyudan aktiv edə bilərsən :D"
   },
   tr: {
     siteName: "abyss700",
