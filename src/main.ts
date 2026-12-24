@@ -409,11 +409,12 @@ function renderFooter(): string {
     <div class="footer-bottom"><span>${copy.footer}</span></div>
   </footer>`;
 }
-function renderLanguageControls(): string {
+function renderLanguageControls(hideTheme = false): string {
   const copy = localeCopy[language];
   const buttons = languages.map(option => `<button class="language-button${option === language ? " active" : ""}" type="button" data-language="${option}" aria-pressed="${option === language}">${option.toUpperCase()}</button>`).join("");
   const themeLabel = theme === "dark" ? copy.lightMode : copy.darkMode;
-  return `<div class="header-controls"><div class="language-switch" role="group" aria-label="${copy.languageLabel}">${buttons}</div><button class="theme-toggle" id="themeToggle" type="button" aria-label="${themeLabel}" aria-pressed="${theme === "light"}"><span class="theme-icon" aria-hidden="true">${renderThemeIcon(theme)}</span><span class="theme-text">${themeLabel}</span></button></div>`;
+  const themeControl = hideTheme ? "" : `<button class="theme-toggle" id="themeToggle" type="button" aria-label="${themeLabel}" aria-pressed="${theme === "light"}"><span class="theme-icon" aria-hidden="true">${renderThemeIcon(theme)}</span><span class="theme-text">${themeLabel}</span></button>`;
+  return `<div class="header-controls"><div class="language-switch" role="group" aria-label="${copy.languageLabel}">${buttons}</div>${themeControl}</div>`;
 }
 function renderThemeIcon(currentTheme: Theme): string {
   return currentTheme === "dark"
@@ -457,7 +458,7 @@ async function renderPage(path: string): Promise<void> {
     : selectedBot
       ? `<div class="aside-card"><p class="side-label">${copy.botCardLabel}</p><h2>${selectedBot.name}</h2><p>${selectedBot.description[language]}</p><a href="/bots/">${copy.botBackLink} <span>↗</span></a></div>`
       : `<div class="aside-card"><p class="side-label">${copy.aboutLabel}</p><h2>abyss700</h2><p>${copy.aboutRole}</p><a href="/about/">${copy.profileLink} <span>↗</span></a></div><div class="aside-card"><p class="side-label">${copy.projectLabel}</p><h2>abyssBOT</h2><p>${copy.projectText}</p><a href="/bots/abyssbot/">${copy.moreLink} <span>↗</span></a></div>`;
-  app.innerHTML = `<div class="site-page" id="scene" data-theme="${theme}">
+  app.innerHTML = `<div class="site-page" id="scene" data-theme="${notFound ? "dark" : theme}">
     <header class="site-header">
       <a class="brand" href="/home/" aria-label="${copy.siteName}"><img class="brand-mark" src="/abyss-avatar.png?v=2" alt="" aria-hidden="true"><span class="brand-name">ABYSS</span></a>
       <div class="menu-panel" id="primaryMenuPanel">
@@ -479,7 +480,7 @@ async function renderPage(path: string): Promise<void> {
         <p class="menu-setting-hint" id="ambientMusicHint">${copy.ambientMusicGesture}</p>
         <a class="menu-extra" href="https://discord.com/users/1437064118724071425" target="_blank" rel="noopener noreferrer">${copy.discordAction}<span>↗</span></a>
       </div>
-      ${renderLanguageControls()}
+      ${renderLanguageControls(notFound)}
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="${copy.menuLabel}" aria-expanded="false" aria-controls="primaryMenuPanel"><span></span><span></span><span></span></button>
     </header>
     <div class="site-grid${hasProfilePanels ? " has-profile-panels" : ""}">
@@ -635,21 +636,24 @@ async function renderPage(path: string): Promise<void> {
     });
   }
   const themeButton = app.querySelector<HTMLButtonElement>("#themeToggle");
-  const themeText = themeButton?.querySelector<HTMLSpanElement>(".theme-text");
-  const themeIcon = themeButton?.querySelector<HTMLSpanElement>(".theme-icon");
-  if (!themeButton || !themeText || !themeIcon) throw new Error("Theme controls could not be initialized.");
-  themeButton.addEventListener("click", () => {
-    theme = theme === "dark" ? "light" : "dark";
-    const site = app.querySelector<HTMLElement>(".site-page");
-    if (!site) throw new Error("The site theme root element was not found.");
-    site.dataset.theme = theme;
-    const nextLabel = theme === "dark" ? copy.lightMode : copy.darkMode;
-    themeButton.setAttribute("aria-label", nextLabel);
-    themeButton.setAttribute("aria-pressed", String(theme === "light"));
-    themeText.textContent = nextLabel;
-    themeIcon.innerHTML = renderThemeIcon(theme);
-    window.localStorage.setItem("abyss-theme", theme);
-  });
+  if (!notFound && !themeButton) throw new Error("Theme controls could not be initialized.");
+  if (themeButton) {
+    const themeText = themeButton.querySelector<HTMLSpanElement>(".theme-text");
+    const themeIcon = themeButton.querySelector<HTMLSpanElement>(".theme-icon");
+    if (!themeText || !themeIcon) throw new Error("Theme controls could not be initialized.");
+    themeButton.addEventListener("click", () => {
+      theme = theme === "dark" ? "light" : "dark";
+      const site = app.querySelector<HTMLElement>(".site-page");
+      if (!site) throw new Error("The site theme root element was not found.");
+      site.dataset.theme = theme;
+      const nextLabel = theme === "dark" ? copy.lightMode : copy.darkMode;
+      themeButton.setAttribute("aria-label", nextLabel);
+      themeButton.setAttribute("aria-pressed", String(theme === "light"));
+      themeText.textContent = nextLabel;
+      themeIcon.innerHTML = renderThemeIcon(theme);
+      window.localStorage.setItem("abyss-theme", theme);
+    });
+  }
 }
 async function initializePage(): Promise<void> {
   const path = normalizePath(window.location.pathname);

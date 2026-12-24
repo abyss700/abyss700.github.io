@@ -219,8 +219,8 @@ export const localeCopy: Record<Language, LocaleCopy> = {
       [routes.invite]: { title: "abyssBOT dəvəti", eyebrow: "abyssBOT / DƏVƏT", description: "abyssBOT icmasına qoşul." },
       [routes.support]: { title: "abyssBOT dəstəyi", eyebrow: "abyssBOT / DƏSTƏK", description: "Suallar və dəstək üçün Discord icması." }
     },
-    notFound: { title: "Səhifə tapılmadı", eyebrow: "404 / ÇAY FASİLƏSİ", description: "Deyəsən, bu səhifə çay fasiləsinə çıxıb." },
-    notFoundContent: "Çay içirik, gəlirik :D Ünvanı yoxla, ya da aşağıdan botlara bax."
+    notFound: { title: "Səhifə tapılmadı", eyebrow: "404 / ÇAY FASİLƏSİ", description: "Cay iciyoruz gelecez :D" },
+    notFoundContent: ""
   },
   tr: {
     siteName: "abyss700",
@@ -326,8 +326,8 @@ export const localeCopy: Record<Language, LocaleCopy> = {
       [routes.invite]: { title: "abyssBOT daveti", eyebrow: "abyssBOT / DAVET", description: "abyssBOT topluluğuna katıl." },
       [routes.support]: { title: "abyssBOT desteği", eyebrow: "abyssBOT / DESTEK", description: "Sorular ve destek için Discord topluluğu." }
     },
-    notFound: { title: "Sayfa kayıp!", eyebrow: "404 / ÇAY MOLASI", description: "Galiba bu sayfa çay molasına çıktı." },
-    notFoundContent: "Çay içiyoruz, geliyoruz :D Adresi kontrol et ya da botlara göz at."
+    notFound: { title: "Sayfa kayıp!", eyebrow: "404 / ÇAY MOLASI", description: "Çay içiyoruz, geleceğiz :D" },
+    notFoundContent: ""
   },
   en: {
     siteName: "abyss700",
@@ -433,8 +433,8 @@ export const localeCopy: Record<Language, LocaleCopy> = {
       [routes.invite]: { title: "Invite abyssBOT", eyebrow: "abyssBOT / INVITE", description: "Join the abyssBOT community." },
       [routes.support]: { title: "abyssBOT support", eyebrow: "abyssBOT / SUPPORT", description: "Discord community for questions and support." }
     },
-    notFound: { title: "This page wandered off", eyebrow: "404 / TEA BREAK", description: "Looks like this page stepped out for tea." },
-    notFoundContent: "We're having tea, we'll be right back :D Check the address or browse the bots below."
+    notFound: { title: "This page wandered off", eyebrow: "404 / TEA BREAK", description: "We're having tea, we'll be back :D" },
+    notFoundContent: ""
   }
 };
 export const localizedContent: Record<Language, Record<string, string>> = {
