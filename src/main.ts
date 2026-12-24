@@ -268,13 +268,15 @@ function initLanding(): void {
 function initHomeLanding(): void {
   const scene = document.querySelector<HTMLElement>(".home-scene");
   const description = document.getElementById("homeDescription");
+  const highlights = document.getElementById("homeHighlights");
   const scrollHint = document.getElementById("homeScrollHint");
-  if (!scene || !description || !scrollHint) {
+  if (!scene || !description || !highlights || !scrollHint) {
     throw new Error("The Abyss home screen could not be initialized.");
   }
   const copy = localeCopy[language];
   document.documentElement.lang = language;
   description.textContent = copy.homeLandingText;
+  highlights.textContent = copy.homeLandingHighlights;
   scrollHint.textContent = copy.homeLandingScroll;
   let opening = false;
   let touchStartY: number | null = null;

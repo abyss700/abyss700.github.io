@@ -1941,6 +1941,25 @@ body {
   box-shadow: 0 0 12px rgba(226, 228, 233, .24);
   content: "";
 }
+.home-highlights {
+  position: absolute;
+  z-index: 2;
+  bottom: 88px;
+  left: 50%;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 8px 14px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(220, 223, 229, .12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .025);
+  color: rgba(218, 220, 225, .55);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.15px;
+  text-align: center;
+  text-wrap: balance;
+}
 .home-scroll-hint {
   position: absolute;
   z-index: 2;
@@ -2044,6 +2063,11 @@ body {
   .home-scroll-hint {
     bottom: 22px;
   }
+  .home-highlights {
+    bottom: 76px;
+    font-size: 8px;
+    letter-spacing: .9px;
+  }
 }
 @media (max-height: 500px) {
   .home-content {
@@ -2077,6 +2101,10 @@ body {
   }
   .home-scroll-hint {
     bottom: 10px;
+  }
+  .home-highlights {
+    bottom: 52px;
+    padding: 6px 10px;
   }
   .home-scroll-hint::before {
     height: 10px;
