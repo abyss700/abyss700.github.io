@@ -268,16 +268,13 @@ function initLanding(): void {
 function initHomeLanding(): void {
   const scene = document.querySelector<HTMLElement>(".home-scene");
   const description = document.getElementById("homeDescription");
-  const enterLink = document.querySelector<HTMLAnchorElement>("#homeEnter");
-  const enterLabel = document.getElementById("homeEnterLabel");
   const scrollHint = document.getElementById("homeScrollHint");
-  if (!scene || !description || !enterLink || !enterLabel || !scrollHint) {
+  if (!scene || !description || !scrollHint) {
     throw new Error("The Abyss home screen could not be initialized.");
   }
   const copy = localeCopy[language];
   document.documentElement.lang = language;
   description.textContent = copy.homeLandingText;
-  enterLabel.textContent = copy.homeLandingEnter;
   scrollHint.textContent = copy.homeLandingScroll;
   let opening = false;
   let touchStartY: number | null = null;
@@ -288,11 +285,6 @@ function initHomeLanding(): void {
     const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1050;
     window.setTimeout(() => window.location.assign("/main/"), duration);
   };
-  enterLink.addEventListener("click", event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    openMain();
-  });
   window.addEventListener("wheel", event => {
     if (event.deltaY > 8) openMain();
   }, { passive: true });

@@ -1941,36 +1941,6 @@ body {
   box-shadow: 0 0 12px rgba(226, 228, 233, .24);
   content: "";
 }
-.home-enter {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 30px;
-  padding: 11px 15px;
-  border: 1px solid rgba(224, 226, 231, .2);
-  border-radius: 7px;
-  background: rgba(255, 255, 255, .035);
-  color: rgba(241, 242, 245, .86);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 1.7px;
-  text-decoration: none;
-  transition: background .2s ease, border-color .2s ease, transform .2s ease;
-}
-.home-enter:hover {
-  transform: translateY(-2px);
-  border-color: rgba(239, 240, 243, .45);
-  background: rgba(220, 222, 228, .08);
-}
-.home-enter-arrow {
-  color: #d3d5da;
-  font-size: 15px;
-  line-height: 1;
-  transition: transform .2s ease;
-}
-.home-enter:hover .home-enter-arrow {
-  transform: translateY(3px);
-}
 .home-scroll-hint {
   position: absolute;
   z-index: 2;
@@ -2105,10 +2075,6 @@ body {
     width: 72px;
     margin-bottom: 8px;
   }
-  .home-enter {
-    margin-top: 14px;
-    padding: 8px 12px;
-  }
   .home-scroll-hint {
     bottom: 10px;
   }
@@ -2118,8 +2084,6 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-enter,
-  .home-enter-arrow,
   .home-scroll-hint::before {
     transition-duration: .01ms;
     animation-duration: .01ms;
