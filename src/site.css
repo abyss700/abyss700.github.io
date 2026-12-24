@@ -2160,6 +2160,48 @@ body {
     bottom: 22px;
   }
 }
+@media (max-height: 500px) {
+  .home-content {
+    transform: none;
+  }
+  .home-mark-wrap {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 12px;
+    border-radius: 18px;
+  }
+  .home-mark {
+    border-radius: 15px;
+  }
+  .home-eyebrow {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+  .home-title {
+    font-size: clamp(44px, 12vh, 68px);
+  }
+  .home-description {
+    max-width: min(660px, calc(100vw - 32px));
+    margin-top: 10px;
+    font-size: clamp(12px, 3.2vh, 15px);
+    line-height: 1.35;
+  }
+  .home-description::before {
+    width: 72px;
+    margin-bottom: 8px;
+  }
+  .home-enter {
+    margin-top: 14px;
+    padding: 8px 12px;
+  }
+  .home-scroll-hint {
+    bottom: 10px;
+  }
+  .home-scroll-hint::before {
+    height: 10px;
+    margin-bottom: 4px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .home-enter,
   .home-enter-arrow,
