@@ -23,18 +23,6 @@ const pages = [
 ];
 export default defineConfig({
   base: "/",
-  plugins: [{
-    name: "preload-site-css",
-    transformIndexHtml: {
-      order: "pre",
-      handler(html) {
-        return html.replace(
-          "</head>",
-          '<style>html,body{background:#050608}#app{visibility:hidden}</style><link rel="stylesheet" href="/src/site.css"></head>'
-        );
-      }
-    }
-  }],
   build: {
     outDir: "dist",
     rollupOptions: {
