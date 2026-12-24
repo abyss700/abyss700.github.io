@@ -25,6 +25,7 @@ export default defineConfig({
   base: "/",
   build: {
     outDir: "dist",
+    target: "es2020",
     rollupOptions: {
       input: Object.fromEntries(pages.map(path => [path.replace(/[^a-z0-9]+/gi, "-"), resolve(process.cwd(), path)]))
     }
