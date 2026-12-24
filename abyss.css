@@ -469,6 +469,18 @@ body {
     height: 74px;
   }
 }
+@media (max-height: 500px) {
+  .scene {
+    min-height: 0;
+  }
+  .flower-wrap {
+    width: 140px;
+    height: 140px;
+  }
+  .hint {
+    bottom: 12px;
+  }
+}
 @media (pointer: coarse) {
   body {
     cursor: auto;
