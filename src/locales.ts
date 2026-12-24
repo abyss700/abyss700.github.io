@@ -55,6 +55,7 @@ export type LocaleCopy = {
   sidebarNote: string;
   sidebarSections: string;
   homeLandingText: string;
+  homeLandingHighlights: string;
   homeLandingScroll: string;
   homeCardsLabel: string;
   homeCards: HomeCard[];
@@ -137,6 +138,7 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     sidebarNote: "Şəxsi layihələr",
     sidebarSections: "Səhifə bölmələri",
     homeLandingText: "Discord botları və rəqəmsal layihələr üçün qaranlığın içində yeni bir məkan.",
+    homeLandingHighlights: "BOTLAR · VEB LAYİHƏLƏRİ · AVTOMATLAŞDIRMA",
     homeLandingScroll: "Dərinliyə enmək üçün aşağı sürüşdür",
     homeCardsLabel: "Sayt bölmələri",
     homeCards: [
@@ -243,6 +245,7 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     sidebarNote: "Kişisel projeler",
     sidebarSections: "Sayfa bölümleri",
     homeLandingText: "Discord botları ve dijital projeler için karanlığın içinde yeni bir alan.",
+    homeLandingHighlights: "BOTLAR · WEB PROJELERİ · OTOMASYON",
     homeLandingScroll: "Derinliğe inmek için aşağı kaydır",
     homeCardsLabel: "Site bölümleri",
     homeCards: [
@@ -349,6 +352,7 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     sidebarNote: "Personal projects",
     sidebarSections: "Page sections",
     homeLandingText: "A new space in the dark for Discord bots and digital projects.",
+    homeLandingHighlights: "BOTS · WEB PROJECTS · AUTOMATION",
     homeLandingScroll: "Scroll down to enter the depths",
     homeCardsLabel: "Site sections",
     homeCards: [
