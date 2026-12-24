@@ -127,6 +127,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
   let idleTimer = 0;
   let animationTimer = 0;
   let bumpTimer = 0;
+  let dizzyTimer = 0;
   let frameTime = 0;
   let pauseUntil = performance.now() + 900;
   let collisionAt = 0;
@@ -202,6 +203,13 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     thoughtTimer = window.setTimeout(() => companion.classList.remove("is-speaking"), 15000);
   }
 
+  function showDizzyReaction(): void {
+    companion.classList.add("is-dizzy");
+    window.clearTimeout(dizzyTimer);
+    dizzyTimer = window.setTimeout(() => companion.classList.remove("is-dizzy"), 1800);
+    showThought(copy.shakenLine);
+  }
+
   function showGameOffer(): void {
     window.clearTimeout(thoughtTimer);
     thoughtText.textContent = copy.gamePrompt;
@@ -231,7 +239,9 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     companion.inert = !visible;
     if (!visible) {
       window.clearTimeout(idleTimer);
+      window.clearTimeout(dizzyTimer);
       offerShownForIdle = false;
+      companion.classList.remove("is-dizzy");
       clearThought();
       window.cancelAnimationFrame(roamFrame);
       return;
@@ -299,7 +309,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     drag.lastMoveAt = now;
     if (drag.shakeCount >= 3 && !drag.dizzy) {
       drag.dizzy = true;
-      showThought(copy.shakenLine);
+      showDizzyReaction();
     }
     setPosition(
       Math.max(bounds.minX, Math.min(bounds.maxX, requestedX)),

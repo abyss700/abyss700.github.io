@@ -818,6 +818,15 @@ body {
 .robot-companion.is-scared .robot-surprised-mouth {
   opacity: 1;
 }
+.robot-companion.is-dizzy .robot-ghost-eyes {
+  animation: robotGhostEyeSpin .45s linear infinite;
+}
+.robot-companion.is-dizzy .robot-mouth {
+  opacity: 0;
+}
+.robot-companion.is-dizzy .robot-surprised-mouth {
+  opacity: 1;
+}
 .robot-companion.is-celebrating .robot-shadow {
   transform: scaleX(.72);
 }
@@ -1129,6 +1138,9 @@ body {
 @keyframes robotGhostBlink {
   0%, 17%, 18%, 78%, 79%, 100% { transform: scaleY(1); }
   17.4%, 17.9%, 78.4%, 78.9% { transform: scaleY(.08); }
+}
+@keyframes robotGhostEyeSpin {
+  to { transform: rotate(360deg); }
 }
 @keyframes robotGhostTravel {
   from { transform: translateY(1px); }
@@ -1855,6 +1867,7 @@ body {
   .robot-ghost,
   .robot-ghost-eyes,
   .robot-ghost-eye-blink,
+  .robot-companion.is-dizzy .robot-ghost-eyes,
   .robot-hearts span,
   .robot-companion.is-speaking .robot-thought {
     animation: none;
