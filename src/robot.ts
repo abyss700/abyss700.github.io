@@ -50,10 +50,14 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
           <path d="M32 5C19.8 5 10 15.3 10 28.2V45c0 3.2 3.8 4.8 6.2 2.6l1.6-1.4c1.4-1.2 3.6-.9 4.7.6l1.6 2.1c1.4 1.9 4.3 1.9 5.8.1l1.2-1.4c1.1-1.3 3.2-1.3 4.4 0l1.2 1.4c1.5 1.7 4.3 1.6 5.7-.2l1.6-2.2c1.1-1.5 3.3-1.7 4.7-.5l1.1.9c1.8 1.7 4.7.3 4.7-2.3V28.2C54 15.3 44.2 5 32 5Z" class="robot-ghost-body"/>
           <path d="M11 28c1.2-12.5 10-21 21-21" class="robot-ghost-soft-highlight"/>
           <g class="robot-ghost-face">
-            <ellipse cx="23" cy="29" rx="1.8" ry="2.6" class="robot-ghost-eye"/>
-            <ellipse cx="41" cy="29" rx="1.8" ry="2.6" class="robot-ghost-eye"/>
-            <circle cx="23.6" cy="28.4" r=".55" class="robot-ghost-eye-glint"/>
-            <circle cx="41.6" cy="28.4" r=".55" class="robot-ghost-eye-glint"/>
+            <g class="robot-ghost-eyes">
+              <g class="robot-ghost-eye-blink">
+                <ellipse cx="23" cy="29" rx="1.8" ry="2.6" class="robot-ghost-eye"/>
+                <ellipse cx="41" cy="29" rx="1.8" ry="2.6" class="robot-ghost-eye"/>
+                <circle cx="23.6" cy="28.4" r=".55" class="robot-ghost-eye-glint"/>
+                <circle cx="41.6" cy="28.4" r=".55" class="robot-ghost-eye-glint"/>
+              </g>
+            </g>
             <path d="M30 39q2 1.2 4 0" class="robot-mouth"/>
             <ellipse cx="32" cy="39" rx="1.5" ry="2" class="robot-surprised-mouth"/>
           </g>

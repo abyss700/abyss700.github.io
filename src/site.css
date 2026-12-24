@@ -763,6 +763,16 @@ body {
 .robot-ghost-face {
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .35));
 }
+.robot-ghost-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: robotGhostLook 7.6s ease-in-out infinite;
+}
+.robot-ghost-eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: robotGhostBlink 6.4s ease-in-out infinite;
+}
 .robot-ghost-eye {
   fill: #343941;
 }
@@ -1110,6 +1120,15 @@ body {
 @keyframes robotGhostIdle {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-2px); }
+}
+@keyframes robotGhostLook {
+  0%, 12%, 34%, 57%, 100% { transform: translate(0, 0); }
+  20%, 27% { transform: translate(1px, .3px); }
+  72%, 79% { transform: translate(-.8px, -.2px); }
+}
+@keyframes robotGhostBlink {
+  0%, 17%, 18%, 78%, 79%, 100% { transform: scaleY(1); }
+  17.4%, 17.9%, 78.4%, 78.9% { transform: scaleY(.08); }
 }
 @keyframes robotGhostTravel {
   from { transform: translateY(1px); }
@@ -1834,6 +1853,8 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .robot-ghost,
+  .robot-ghost-eyes,
+  .robot-ghost-eye-blink,
   .robot-hearts span,
   .robot-companion.is-speaking .robot-thought {
     animation: none;
