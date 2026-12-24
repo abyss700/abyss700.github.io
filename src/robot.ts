@@ -36,10 +36,10 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
         <ellipse cx="32" cy="60" rx="19" ry="3" class="robot-shadow"/>
         <defs>
           <radialGradient id="robotGhostFill" cx="36%" cy="20%" r="84%">
-            <stop offset="0%" stop-color="#f0f1f3" stop-opacity=".96"/>
-            <stop offset="34%" stop-color="#d0d3d9" stop-opacity=".9"/>
-            <stop offset="72%" stop-color="#a4abb5" stop-opacity=".84"/>
-            <stop offset="100%" stop-color="#7c8490" stop-opacity=".78"/>
+            <stop offset="0%" stop-color="#fff8c7" stop-opacity=".98"/>
+            <stop offset="34%" stop-color="#ffe269" stop-opacity=".96"/>
+            <stop offset="72%" stop-color="#edb91c" stop-opacity=".9"/>
+            <stop offset="100%" stop-color="#b77c13" stop-opacity=".84"/>
           </linearGradient>
           <filter id="robotGhostBlur" x="-30%" y="-25%" width="160%" height="160%">
             <feGaussianBlur stdDeviation="3"/>
