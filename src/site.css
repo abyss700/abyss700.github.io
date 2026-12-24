@@ -311,6 +311,9 @@ body {
   line-height: 1.04;
   text-shadow: 0 0 40px rgba(255, 255, 255, .12);
 }
+.site-page.is-not-found .page-heading h1 {
+  font-size: clamp(44px, 7vw, 72px);
+}
 .page-description {
   max-width: 580px;
   margin: 0;
@@ -1504,6 +1507,9 @@ body {
   }
   .page-heading h1 {
     font-size: clamp(38px, 10vw, 54px);
+  }
+  .site-page.is-not-found .page-heading h1 {
+    font-size: clamp(38px, 11vw, 52px);
   }
   .page-description {
     font-size: 12px;

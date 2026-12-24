@@ -458,7 +458,7 @@ async function renderPage(path: string): Promise<void> {
     : selectedBot
       ? `<div class="aside-card"><p class="side-label">${copy.botCardLabel}</p><h2>${selectedBot.name}</h2><p>${selectedBot.description[language]}</p><a href="/bots/">${copy.botBackLink} <span>↗</span></a></div>`
       : `<div class="aside-card"><p class="side-label">${copy.aboutLabel}</p><h2>abyss700</h2><p>${copy.aboutRole}</p><a href="/about/">${copy.profileLink} <span>↗</span></a></div><div class="aside-card"><p class="side-label">${copy.projectLabel}</p><h2>abyssBOT</h2><p>${copy.projectText}</p><a href="/bots/abyssbot/">${copy.moreLink} <span>↗</span></a></div>`;
-  app.innerHTML = `<div class="site-page" id="scene" data-theme="${notFound ? "dark" : theme}">
+  app.innerHTML = `<div class="site-page${notFound ? " is-not-found" : ""}" id="scene" data-theme="${notFound ? "dark" : theme}">
     <header class="site-header">
       <a class="brand" href="/home/" aria-label="${copy.siteName}"><img class="brand-mark" src="/abyss-avatar.png?v=2" alt="" aria-hidden="true"><span class="brand-name">ABYSS</span></a>
       <div class="menu-panel" id="primaryMenuPanel">
