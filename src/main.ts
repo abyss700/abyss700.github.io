@@ -12,10 +12,6 @@ function readLanguage(): Language {
 function readTheme(): Theme {
   return window.localStorage.getItem("abyss-theme") === "light" ? "light" : "dark";
 }
-function readNewYearTheme(): boolean {
-  const saved = window.localStorage.getItem("abyss-new-year-theme");
-  return saved === null || saved === "on";
-}
 type NavigationItem = {
   href: string;
   label: string;
@@ -434,7 +430,6 @@ async function renderPage(path: string): Promise<void> {
   const app = document.querySelector<HTMLDivElement>("#app");
   if (!app) throw new Error("The page root element #app was not found.");
   const copy = localeCopy[language];
-  let newYearThemeEnabled = readNewYearTheme();
   const projectId = path === "/bots/" ? new URLSearchParams(window.location.search).get("project") : null;
   const selectedBot = botProjects.find(bot =>
     bot.details !== undefined && (path === `/bots/${bot.id}/` || bot.id === projectId)
@@ -488,13 +483,6 @@ async function renderPage(path: string): Promise<void> {
           </button>
         </div>
         <p class="menu-setting-hint" id="ambientMusicHint">${copy.ambientMusicGesture}</p>
-        <div class="menu-setting-row menu-setting-row--new-year">
-          <span>${copy.newYearThemeLabel}</span>
-          <button class="companion-switch" id="newYearThemeToggle" type="button" role="switch" aria-label="${copy.newYearThemeLabel}" aria-checked="${newYearThemeEnabled}" aria-controls="newYearDecorations">
-            <span class="companion-switch-track" aria-hidden="true"><span></span></span>
-            <span class="companion-switch-status" id="newYearThemeToggleStatus">${newYearThemeEnabled ? copy.newYearThemeOn : copy.newYearThemeOff}</span>
-          </button>
-        </div>
         <a class="menu-extra" href="https://discord.com/users/1437064118724071425" target="_blank" rel="noopener noreferrer">${copy.discordAction}<span>↗</span></a>
       </div>
       ${renderLanguageControls()}
@@ -513,12 +501,6 @@ async function renderPage(path: string): Promise<void> {
     </div>
     ${renderFooter()}
   </div>
-  <div class="new-year-decorations" id="newYearDecorations" aria-hidden="true"${newYearThemeEnabled ? "" : " hidden"}>
-    <div class="new-year-aurora"></div>
-    <div class="new-year-glow"></div>
-    <div class="new-year-snow new-year-snow-back"></div>
-    <div class="new-year-snow new-year-snow-front"></div>
-  </div>
   ${effectsMarkup()}
   ${renderRobotCompanion(copy.robot)}
   <button class="back-to-top" id="backToTop" type="button" aria-label="${copy.backToTop}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V8m-3 3 3-3 3 3"/></svg></button>
@@ -533,21 +515,11 @@ async function renderPage(path: string): Promise<void> {
   const ambientMusicToggle = app.querySelector<HTMLButtonElement>("#ambientMusicToggle");
   const ambientMusicToggleStatus = app.querySelector<HTMLElement>("#ambientMusicToggleStatus");
   const ambientMusicHint = app.querySelector<HTMLElement>("#ambientMusicHint");
-  const newYearThemeToggle = app.querySelector<HTMLButtonElement>("#newYearThemeToggle");
-  const newYearThemeToggleStatus = app.querySelector<HTMLElement>("#newYearThemeToggleStatus");
-  const newYearDecorations = app.querySelector<HTMLDivElement>("#newYearDecorations");
   const backgroundMusic = app.querySelector<HTMLAudioElement>("#backgroundMusic");
   const siteHeader = app.querySelector<HTMLElement>(".site-header");
-  if (!menuButton || !companionToggle || !companionToggleStatus || !ambientMusicToggle || !ambientMusicToggleStatus || !ambientMusicHint || !newYearThemeToggle || !newYearThemeToggleStatus || !newYearDecorations || !backgroundMusic || !siteHeader) {
-    throw new Error("The navigation menu, companion, music, and seasonal theme controls could not be initialized.");
+  if (!menuButton || !companionToggle || !companionToggleStatus || !ambientMusicToggle || !ambientMusicToggleStatus || !ambientMusicHint || !backgroundMusic || !siteHeader) {
+    throw new Error("The navigation menu, companion, and music controls could not be initialized.");
   }
-  const setNewYearTheme = (enabled: boolean) => {
-    newYearThemeEnabled = enabled;
-    newYearThemeToggle.setAttribute("aria-checked", String(enabled));
-    newYearThemeToggleStatus.textContent = enabled ? copy.newYearThemeOn : copy.newYearThemeOff;
-    newYearDecorations.hidden = !enabled;
-    window.localStorage.setItem("abyss-new-year-theme", enabled ? "on" : "off");
-  };
   let musicEnabled = true;
   backgroundMusic.volume = .8;
   const removeMusicGestureListeners = () => {
@@ -617,7 +589,6 @@ async function renderPage(path: string): Promise<void> {
     ambientMusicHint.hidden = false;
     startAmbientMusic();
   });
-  newYearThemeToggle.addEventListener("click", () => setNewYearTheme(!newYearThemeEnabled));
   if (path === "/bots/" && !selectedBot) {
     const pickerButton = app.querySelector<HTMLButtonElement>("#botPickerButton");
     const pickerResult = app.querySelector<HTMLAnchorElement>("#botPickerResult");

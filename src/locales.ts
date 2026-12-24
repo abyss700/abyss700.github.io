@@ -88,9 +88,6 @@ export type LocaleCopy = {
   ambientMusicOff: string;
   ambientMusicUnavailable: string;
   ambientMusicGesture: string;
-  newYearThemeLabel: string;
-  newYearThemeOn: string;
-  newYearThemeOff: string;
   otherAccounts: string;
   systemsLabel: string;
   footerBlurb: string;
@@ -200,9 +197,6 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     ambientMusicOff: "OFF",
     ambientMusicUnavailable: "MÖVCUD DEYİL",
     ambientMusicGesture: "Səs ilk toxunuşdan sonra başlayır",
-    newYearThemeLabel: "Yeni il rejimi",
-    newYearThemeOn: "ON",
-    newYearThemeOff: "OFF",
     otherAccounts: "DİGƏR HESABLAR",
     systemsLabel: "SİSTEMLƏR",
     lightMode: "Açıq rejim",
@@ -310,9 +304,6 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     ambientMusicOff: "OFF",
     ambientMusicUnavailable: "KULLANILAMIYOR",
     ambientMusicGesture: "Ses ilk dokunuştan sonra başlar",
-    newYearThemeLabel: "Yılbaşı modu",
-    newYearThemeOn: "ON",
-    newYearThemeOff: "OFF",
     otherAccounts: "DİĞER HESAPLAR",
     systemsLabel: "SİSTEMLER",
     lightMode: "Açık tema",
@@ -420,9 +411,6 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     ambientMusicOff: "OFF",
     ambientMusicUnavailable: "UNAVAILABLE",
     ambientMusicGesture: "Audio starts after your first click",
-    newYearThemeLabel: "New Year theme",
-    newYearThemeOn: "ON",
-    newYearThemeOff: "OFF",
     otherAccounts: "OTHER ACCOUNTS",
     systemsLabel: "SYSTEMS",
     lightMode: "Light mode",
