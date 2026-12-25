@@ -55,6 +55,9 @@ export type LocaleCopy = {
   sidebarNote: string;
   sidebarSections: string;
   homeLandingText: string;
+  homeProcessTitle: string;
+  homeProcessDescription: string;
+  homeProcessSteps: Array<{ title: string; description: string }>;
   homeCardsLabel: string;
   homeCards: HomeCard[];
   botCardLabel: string;
@@ -136,6 +139,13 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     sidebarNote: "Şəxsi layihələr",
     sidebarSections: "Səhifə bölmələri",
     homeLandingText: "Discord botları və rəqəmsal layihələr üçün qaranlığın içində yeni bir məkan.",
+    homeProcessTitle: "Bir layihə necə yaradılır?",
+    homeProcessDescription: "İstədiyin layihəni düşün, kodu yazıb sına, xətaları düzəlt və nəticəni paylaş.",
+    homeProcessSteps: [
+      { title: "İdeyanı düşün", description: "Nə yaratmaq istədiyini seç və məqsədini qısa yaz." },
+      { title: "Kodu yaz və sına", description: "Kiçik kod nümunələri yaz, işə sal və işlədiyini yoxla." },
+      { title: "Düzəlt və paylaş", description: "Xətaları tapıb düzəlt, hazır layihəni paylaş." }
+    ],
     homeCardsLabel: "Sayt bölmələri",
     homeCards: [
       { href: routes.about, id: "01", label: "PROFİL", title: "Haqqımda", text: "Mənim haqqımda və inkişaf etdirdiyim işlər." },
@@ -242,6 +252,13 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     sidebarNote: "Kişisel projeler",
     sidebarSections: "Sayfa bölümleri",
     homeLandingText: "Discord botları ve dijital projeler için karanlığın içinde yeni bir alan.",
+    homeProcessTitle: "Bir proje nasıl oluşturulur?",
+    homeProcessDescription: "Yapmak istediğin projeyi düşün, kodu yazıp dene, hataları düzelt ve sonucunu paylaş.",
+    homeProcessSteps: [
+      { title: "Fikrini belirle", description: "Ne yapmak istediğine karar ver ve amacını kısaca yaz." },
+      { title: "Kodu yaz ve test et", description: "Küçük kod örnekleri yaz, çalıştır ve kontrol et." },
+      { title: "Düzelt ve paylaş", description: "Hataları bulup düzelt, hazır projeni paylaş." }
+    ],
     homeCardsLabel: "Site bölümleri",
     homeCards: [
       { href: routes.about, id: "01", label: "PROFİL", title: "Hakkımda", text: "Ben ve geliştirdiğim işler hakkında." },
@@ -348,6 +365,13 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     sidebarNote: "Personal projects",
     sidebarSections: "Page sections",
     homeLandingText: "A new space in the dark for Discord bots and digital projects.",
+    homeProcessTitle: "How do you build a project?",
+    homeProcessDescription: "Think of the project you want to make, write and test code, fix issues, and share what you build.",
+    homeProcessSteps: [
+      { title: "Shape the idea", description: "Decide what you want to build and outline its goal." },
+      { title: "Write and test code", description: "Try small code examples, run them, and check the result." },
+      { title: "Fix and share", description: "Find and fix issues, then share the finished project." }
+    ],
     homeCardsLabel: "Site sections",
     homeCards: [
       { href: routes.about, id: "01", label: "PROFILE", title: "About", text: "A little about me and the work I build." },

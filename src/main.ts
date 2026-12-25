@@ -416,6 +416,23 @@ async function renderPage(path: string): Promise<void> {
         <p class="main-intro-description">${copy.homeLandingText}</p>
       </section>`
     : "";
+  const mainProcess = path === "/main/"
+    ? `<section class="main-process" aria-labelledby="mainProcessTitle">
+        <h2 class="main-process-title" id="mainProcessTitle">${copy.homeProcessTitle}</h2>
+        <p class="main-process-description">${copy.homeProcessDescription}</p>
+        <ol class="main-process-steps">
+          ${copy.homeProcessSteps.map((step, index) => `<li class="main-process-step">
+            <span class="main-process-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${[
+              '<path d="M5 5.5h14v10H9l-4 3v-13Z"/>',
+              '<path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-7-2 6"/>',
+              '<path d="M8 16 17 7M9 7h8v8"/>'
+            ][index]}</svg></span>
+            <h3 class="main-process-step-title">${step.title}</h3>
+            <p class="main-process-step-description">${step.description}</p>
+          </li>`).join("")}
+        </ol>
+      </section>`
+    : "";
   const sidebar = isBotPage
     ? renderBotNavigation(path)
     : `<section class="side-section"><p class="side-label">${copy.sidebarSite}</p>${renderNavigation(path, navigation, copy.sidebarSections, "side-nav")}</section>`;
@@ -450,7 +467,7 @@ async function renderPage(path: string): Promise<void> {
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="${copy.menuLabel}" aria-expanded="false" aria-controls="primaryMenuPanel"><span></span><span></span><span></span></button>
     </header>
     <div class="site-grid${hasProfilePanels ? " has-profile-panels" : ""}">
-      ${path === "/main/" ? `<div class="main-hero-stage">${mainIntro}</div>` : ""}
+      ${path === "/main/" ? `<div class="main-hero-stage">${mainIntro}${mainProcess}</div>` : ""}
       <aside class="site-sidebar">${sidebar}<div class="sidebar-note"><span class="status-dot"></span><span>${copy.sidebarNote}</span></div></aside>
       <main class="page-main">
         ${path === "/main/" ? "" : mainIntro}
