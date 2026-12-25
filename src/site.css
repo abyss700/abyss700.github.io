@@ -1144,10 +1144,6 @@ html.home-page .site-header {
   20%, 27% { transform: translate(1px, .3px); }
   72%, 79% { transform: translate(-.8px, -.2px); }
 }
-@keyframes robotGhostBlink {
-  0%, 17%, 18%, 78%, 79%, 100% { transform: scaleY(1); }
-  17.4%, 17.9%, 78.4%, 78.9% { transform: scaleY(.08); }
-}
 @keyframes robotGhostEyeSpin {
   to { transform: rotate(360deg); }
 }
@@ -1903,8 +1899,8 @@ html.home-page .site-header {
   font-family: "Outfit", "Segoe UI", sans-serif;
 }
 html.home-page .home-scene {
-  min-height: calc(100vh - 82px);
-  min-height: calc(100svh - 82px);
+  min-height: 100vh;
+  min-height: 100svh;
 }
 @media (min-width: 861px) {
   html.home-page .site-header .menu-panel {
@@ -2033,25 +2029,6 @@ html.home-page .home-scene {
   box-shadow: 0 0 12px rgba(226, 228, 233, .24);
   content: "";
 }
-.home-highlights {
-  position: absolute;
-  z-index: 2;
-  bottom: 88px;
-  left: 50%;
-  max-width: calc(100% - 32px);
-  margin: 0;
-  padding: 8px 14px;
-  transform: translateX(-50%);
-  border: 1px solid rgba(220, 223, 229, .12);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .025);
-  color: rgba(218, 220, 225, .55);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 1.15px;
-  text-align: center;
-  text-wrap: balance;
-}
 .home-scroll-hint {
   position: absolute;
   z-index: 2;
@@ -2096,11 +2073,6 @@ html.home-page .home-scene {
   .home-scroll-hint {
     bottom: 22px;
   }
-  .home-highlights {
-    bottom: 76px;
-    font-size: 8px;
-    letter-spacing: .9px;
-  }
 }
 @media (max-height: 500px) {
   .home-content {
@@ -2134,10 +2106,6 @@ html.home-page .home-scene {
   }
   .home-scroll-hint {
     bottom: 10px;
-  }
-  .home-highlights {
-    bottom: 52px;
-    padding: 6px 10px;
   }
   .home-scroll-hint::before {
     height: 10px;
