@@ -56,16 +56,16 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
         </defs>
         <g class="robot-ghost">
           <g class="robot-ghost-arms">
-            <path d="M20 50C10 49 4 55 5 63c1 7 8 11 17 9l8-5-3-13Z" class="robot-ghost-arm"/>
-            <path d="M80 50c10-1 16 5 15 13-1 7-8 11-17 9l-8-5 3-13Z" class="robot-ghost-arm"/>
+            <path d="M23 51c-9-3-17 2-18 10-1 7 4 12 12 12 8 0 14-7 18-12l-4-8Z" class="robot-ghost-arm"/>
+            <path d="M77 51c9-3 17 2 18 10 1 7-4 12-12 12-8 0-14-7-18-12l4-8Z" class="robot-ghost-arm"/>
           </g>
-          <path d="M50 7C29 7 14 23 14 45v49c0 5 5 8 9 5l6-4c3-2 7-1 9 3l3 5c2 4 7 4 10 1l3-4c2-3 6-3 8 0l4 5c3 3 8 2 10-2l3-6c2-4 6-5 9-2l3 3c4 3 9 0 9-5V45C86 23 71 7 50 7Z" class="robot-ghost-aura"/>
-          <path d="M50 7C29 7 14 23 14 45v49c0 5 5 8 9 5l6-4c3-2 7-1 9 3l3 5c2 4 7 4 10 1l3-4c2-3 6-3 8 0l4 5c3 3 8 2 10-2l3-6c2-4 6-5 9-2l3 3c4 3 9 0 9-5V45C86 23 71 7 50 7Z" class="robot-ghost-body"/>
+          <path d="M50 7C29 7 14 23 14 45v47c0 4 3 6 7 5 4-1 6-5 11-5 5 0 7 7 13 9 6 2 9-5 14-6 6-1 8 7 14 8 6 0 8-7 12-9 4-2 7 2 10 3 4 1 6-1 6-5V45C86 23 71 7 50 7Z" class="robot-ghost-aura"/>
+          <path d="M50 7C29 7 14 23 14 45v47c0 4 3 6 7 5 4-1 6-5 11-5 5 0 7 7 13 9 6 2 9-5 14-6 6-1 8 7 14 8 6 0 8-7 12-9 4-2 7 2 10 3 4 1 6-1 6-5V45C86 23 71 7 50 7Z" class="robot-ghost-body"/>
           <path d="M20 40C22 23 33 12 48 10" class="robot-ghost-soft-highlight"/>
           <g class="robot-ghost-face">
             <g class="robot-ghost-eyes">
-              <path d="M31 39c-6-2-10 5-9 13l1 10c1 7 7 10 12 6 5-4 6-14 3-22-1-4-4-6-7-7Z" class="robot-ghost-eye"/>
-              <path d="M65 43c-5-3-11 0-13 6-3 7-1 17 4 22 5 5 13 3 16-3 3-7 2-17-2-22-1-1-3-2-5-3Z" class="robot-ghost-eye"/>
+              <path d="M31 39c-6-2-10 4-10 12v10c0 7 5 11 10 9 6-2 9-10 8-19-1-7-4-11-8-12Z" class="robot-ghost-eye"/>
+              <path d="M65 42c-6-2-11 2-13 9-2 8 1 17 6 20 6 4 13 0 15-7 2-8 0-17-4-20-1-1-2-2-4-2Z" class="robot-ghost-eye"/>
             </g>
           </g>
         </g>

@@ -55,7 +55,6 @@ export type LocaleCopy = {
   sidebarNote: string;
   sidebarSections: string;
   homeLandingText: string;
-  homeLandingHighlights: string;
   homeCardsLabel: string;
   homeCards: HomeCard[];
   botCardLabel: string;
@@ -137,7 +136,6 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     sidebarNote: "Şəxsi layihələr",
     sidebarSections: "Səhifə bölmələri",
     homeLandingText: "Discord botları və rəqəmsal layihələr üçün qaranlığın içində yeni bir məkan.",
-    homeLandingHighlights: "BOTLAR · VEB LAYİHƏLƏRİ · AVTOMATLAŞDIRMA",
     homeCardsLabel: "Sayt bölmələri",
     homeCards: [
       { href: routes.about, id: "01", label: "PROFİL", title: "Haqqımda", text: "Mənim haqqımda və inkişaf etdirdiyim işlər." },
@@ -243,7 +241,6 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     sidebarNote: "Kişisel projeler",
     sidebarSections: "Sayfa bölümleri",
     homeLandingText: "Discord botları ve dijital projeler için karanlığın içinde yeni bir alan.",
-    homeLandingHighlights: "BOTLAR · WEB PROJELERİ · OTOMASYON",
     homeCardsLabel: "Site bölümleri",
     homeCards: [
       { href: routes.about, id: "01", label: "PROFİL", title: "Hakkımda", text: "Ben ve geliştirdiğim işler hakkında." },
@@ -349,7 +346,6 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     sidebarNote: "Personal projects",
     sidebarSections: "Page sections",
     homeLandingText: "A new space in the dark for Discord bots and digital projects.",
-    homeLandingHighlights: "BOTS · WEB PROJECTS · AUTOMATION",
     homeCardsLabel: "Site sections",
     homeCards: [
       { href: routes.about, id: "01", label: "PROFILE", title: "About", text: "A little about me and the work I build." },

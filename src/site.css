@@ -280,6 +280,12 @@ body {
   margin: 0 auto;
   padding: clamp(72px, 10vw, 126px) 0 112px;
 }
+.site-page.is-main-page .site-grid {
+  padding-top: clamp(44px, 5vw, 64px);
+}
+.site-page.is-main-page .site-aside {
+  padding-top: 240px;
+}
 .site-sidebar {
   position: relative;
   z-index: 2;
@@ -294,29 +300,48 @@ body {
 .main-intro {
   max-width: 640px;
   margin: 0 auto 34px;
-  padding: 12px 12px 4px;
+  padding: 6px 12px 0;
   text-align: center;
 }
-.main-intro-title {
-  margin: 0 0 9px;
-  color: #f5f6f9;
-  font-size: clamp(30px, 4vw, 42px);
+.main-intro-mark-wrap {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 5px;
+  place-items: center;
+  border: 1px solid rgba(220, 223, 230, .12);
+  border-radius: 21px;
+  background: rgba(255, 255, 255, .025);
+  box-shadow: 0 0 34px rgba(220, 223, 230, .07), inset 0 0 16px rgba(255, 255, 255, .025);
+}
+.main-intro-mark {
+  display: block;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+}
+.main-intro-eyebrow {
+  margin: 0 0 5px;
+  color: rgba(218, 220, 225, .5);
+  font-size: 8px;
   font-weight: 600;
-  letter-spacing: .14em;
+  letter-spacing: 2.5px;
+}
+.main-intro-title {
+  margin: 0;
+  color: #f5f6f9;
+  font-size: clamp(42px, 10vw, 72px);
+  font-weight: 800;
+  letter-spacing: -.075em;
+  line-height: .96;
+  text-shadow: 0 0 40px rgba(255, 255, 255, .12);
 }
 .main-intro-description {
   max-width: 520px;
-  margin: 0 auto;
+  margin: 16px auto 0;
   color: rgba(205, 211, 224, .66);
-  font-size: 14px;
-  line-height: 1.7;
-}
-.main-intro-highlights {
-  margin: 14px 0 0;
-  color: rgba(218, 220, 225, .48);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 1.3px;
+  font-size: 13px;
+  line-height: 1.55;
 }
 .page-heading {
   margin-bottom: 46px;
@@ -773,18 +798,18 @@ body {
 }
 .robot-ghost-body {
   fill: url(#robotGhostFill);
-  stroke: rgba(255, 255, 255, .86);
-  stroke-width: 1.1;
-  opacity: .96;
+  stroke: rgba(184, 188, 198, .42);
+  stroke-width: .8;
+  opacity: .99;
 }
 .robot-ghost-arm {
   fill: url(#robotGhostArmFill);
-  stroke: rgba(255, 255, 255, .75);
-  stroke-width: 1;
+  stroke: rgba(255, 255, 255, .58);
+  stroke-width: .8;
   filter: drop-shadow(0 2px 2px rgba(40, 42, 48, .16));
 }
 .robot-ghost-aura {
-  fill: rgba(225, 230, 240, .5);
+  fill: rgba(225, 230, 240, .28);
   filter: url(#robotGhostBlur);
 }
 .robot-ghost-soft-highlight {

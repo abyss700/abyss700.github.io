@@ -13,6 +13,16 @@ export function initCursor(): void {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   const root = document.documentElement;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const savedPosition = sessionStorage.getItem("abyss-cursor-position");
+  sessionStorage.removeItem("abyss-cursor-position");
+  const coordinates = savedPosition?.split(",").map(Number);
+  const initialX = coordinates && Number.isFinite(coordinates[0]) && coordinates[0] >= 0 && coordinates[0] <= window.innerWidth
+    ? coordinates[0]
+    : null;
+  const initialY = coordinates && Number.isFinite(coordinates[1]) && coordinates[1] >= 0 && coordinates[1] <= window.innerHeight
+    ? coordinates[1]
+    : null;
+  const hasSavedPosition = initialX !== null && initialY !== null;
   const trail = document.createElement("canvas");
   trail.className = "cursor-trail";
   trail.setAttribute("aria-hidden", "true");
@@ -30,12 +40,12 @@ export function initCursor(): void {
 
   const points: TrailPoint[] = [];
   const bounds: CursorBounds = { x: 0, y: 0, width: 46, height: 46 };
-  let x = 0;
-  let y = 0;
-  let previousX = 0;
+  let x = initialX ?? 0;
+  let y = initialY ?? 0;
+  let previousX = x;
   let tilt = 0;
   let angle = 0;
-  let active = false;
+  let active = hasSavedPosition;
   let pressed = false;
   let frame = 0;
   let lastFrameTime = 0;
@@ -46,6 +56,11 @@ export function initCursor(): void {
     trail.height = Math.round(window.innerHeight * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
   };
+  if (active) {
+    bounds.x = x - bounds.width / 2;
+    bounds.y = y - bounds.height / 2;
+    root.classList.add("cursor-active");
+  }
   const scheduleFrame = () => {
     if (!frame) frame = window.requestAnimationFrame(render);
   };
@@ -89,15 +104,14 @@ export function initCursor(): void {
     lastFrameTime = now;
     const target = document.elementFromPoint(x, y)?.closest("a, button, [role='button'], [role='switch'], input, select, textarea");
     root.classList.toggle("cursor-link", Boolean(target));
-    const rect = target?.getBoundingClientRect();
-    const goal: CursorBounds = rect
-      ? { x: rect.left - 7, y: rect.top - 7, width: rect.width + 14, height: rect.height + 14 }
-      : { x: x - (pressed ? 14 : 23), y: y - (pressed ? 14 : 23), width: pressed ? 28 : 46, height: pressed ? 28 : 46 };
+    const goal: CursorBounds = {
+      x: x - (pressed ? 14 : 23),
+      y: y - (pressed ? 14 : 23),
+      width: pressed ? 28 : 46,
+      height: pressed ? 28 : 46
+    };
     if (reducedMotion) {
       angle = Math.round(angle / 180) * 180;
-    } else if (target) {
-      const targetAngle = Math.round(angle / 180) * 180;
-      angle += (targetAngle - angle) * (1 - Math.exp(-14 * elapsed));
     } else {
       angle = (angle + 44 * elapsed) % 360;
     }
@@ -105,7 +119,7 @@ export function initCursor(): void {
     const startY = bounds.y;
     const startWidth = bounds.width;
     const startHeight = bounds.height;
-    const easing = reducedMotion ? 1 : 1 - Math.exp(-elapsed / .045);
+    const easing = reducedMotion ? 1 : 1 - Math.exp(-elapsed / .03);
     bounds.x += (goal.x - bounds.x) * easing;
     bounds.y += (goal.y - bounds.y) * easing;
     bounds.width += (goal.width - bounds.width) * easing;
@@ -172,6 +186,9 @@ export function initCursor(): void {
     scheduleFrame();
   }, { passive: true });
   window.addEventListener("scroll", scheduleFrame, { passive: true });
+  window.addEventListener("pointerover", event => {
+    if (event.pointerType === "mouse") trackPointer(event.clientX, event.clientY, false);
+  }, { passive: true });
   window.addEventListener("pointermove", event => {
     if (event.pointerType !== "mouse") return;
     trackPointer(event.clientX, event.clientY, true);
@@ -179,6 +196,7 @@ export function initCursor(): void {
   window.addEventListener("pointerdown", event => {
     if (event.pointerType !== "mouse") return;
     trackPointer(event.clientX, event.clientY, false);
+    sessionStorage.setItem("abyss-cursor-position", `${x},${y}`);
     pressed = true;
     root.classList.add("cursor-pressed");
     if (!reducedMotion) burst();
@@ -197,4 +215,8 @@ export function initCursor(): void {
   }, { passive: true });
   window.addEventListener("blur", hide);
   window.addEventListener("keydown", hide);
+  window.addEventListener("pagehide", () => {
+    if (active) sessionStorage.setItem("abyss-cursor-position", `${x},${y}`);
+  });
+  if (active) scheduleFrame();
 }
