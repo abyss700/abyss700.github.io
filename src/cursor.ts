@@ -34,6 +34,7 @@ export function initCursor(): void {
   let y = 0;
   let previousX = 0;
   let tilt = 0;
+  let angle = 0;
   let active = false;
   let pressed = false;
   let frame = 0;
@@ -76,11 +77,18 @@ export function initCursor(): void {
     const goal: CursorBounds = rect
       ? { x: rect.left - 7, y: rect.top - 7, width: rect.width + 14, height: rect.height + 14 }
       : { x: x - (pressed ? 14 : 23), y: y - (pressed ? 14 : 23), width: pressed ? 28 : 46, height: pressed ? 28 : 46 };
+    if (reducedMotion) {
+      angle = Math.round(angle / 180) * 180;
+    } else if (target) {
+      angle += (Math.round(angle / 180) * 180 - angle) * .25;
+    } else {
+      angle += 1.4;
+    }
     const startX = bounds.x;
     const startY = bounds.y;
     const startWidth = bounds.width;
     const startHeight = bounds.height;
-    const easing = reducedMotion ? 1 : target ? .22 : 1;
+    const easing = reducedMotion ? 1 : .22;
     bounds.x += (goal.x - bounds.x) * easing;
     bounds.y += (goal.y - bounds.y) * easing;
     bounds.width += (goal.width - bounds.width) * easing;
@@ -88,6 +96,7 @@ export function initCursor(): void {
     box.style.width = `${bounds.width}px`;
     box.style.height = `${bounds.height}px`;
     box.style.transform = `translate3d(${bounds.x}px, ${bounds.y}px, 0)`;
+    box.style.rotate = `${angle}deg`;
     const horizontalSpeed = x - previousX;
     const targetTilt = reducedMotion ? 0 : Math.max(-28, Math.min(28, horizontalSpeed * 1.6));
     tilt += (targetTilt - tilt) * .18;
