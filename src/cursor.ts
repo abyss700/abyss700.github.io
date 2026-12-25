@@ -147,21 +147,6 @@ export function initCursor(): void {
     context.clearRect(0, 0, window.innerWidth, window.innerHeight);
     root.classList.remove("cursor-active", "cursor-link", "cursor-pressed");
   };
-  const clickPulse = () => {
-    const pulse = document.createElement("span");
-    pulse.className = "cursor-pulse";
-    pulse.style.left = `${x}px`;
-    pulse.style.top = `${y}px`;
-    document.body.append(pulse);
-    pulse.animate(
-      [
-        { opacity: .46, transform: "translate(-50%, -50%) scale(.25)" },
-        { opacity: 0, transform: "translate(-50%, -50%) scale(1.35)" }
-      ],
-      { duration: 300, easing: "ease-out" }
-    ).onfinish = () => pulse.remove();
-  };
-
   resizeTrail();
   window.addEventListener("resize", () => {
     resizeTrail();
@@ -181,7 +166,6 @@ export function initCursor(): void {
     sessionStorage.setItem("abyss-cursor-position", `${x},${y}`);
     pressed = true;
     root.classList.add("cursor-pressed");
-    if (!reducedMotion) clickPulse();
     scheduleFrame();
   }, { passive: true });
   window.addEventListener("pointerup", event => {

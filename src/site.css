@@ -829,11 +829,34 @@ body {
   transform-origin: center;
   animation: robotGhostLook 7.6s ease-in-out infinite;
 }
+.robot-ghost-normal-eyes,
+.robot-ghost-spirals {
+  transition: opacity .16s ease;
+}
+.robot-ghost-spirals {
+  opacity: 0;
+}
 .robot-ghost-eye {
   fill: url(#robotGhostEyeFill);
   stroke: rgba(255, 255, 255, .92);
   stroke-width: 2;
   stroke-linejoin: round;
+}
+.robot-ghost-eye-highlight {
+  fill: rgba(255, 255, 255, .82);
+}
+.robot-ghost-spiral {
+  fill: none;
+  stroke: #35373e;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.robot-companion.is-dizzy .robot-ghost-normal-eyes {
+  opacity: 0;
+}
+.robot-companion.is-dizzy .robot-ghost-spirals {
+  opacity: 1;
 }
 .robot-eye-white {
   fill: #f2f3f2;
@@ -2210,8 +2233,7 @@ body {
   }
   .cursor-trail,
   .cursor-box,
-  .cursor-arrow,
-  .cursor-pulse {
+  .cursor-arrow {
     position: fixed;
     left: 0;
     top: 0;
@@ -2295,14 +2317,6 @@ body {
   }
   html.cursor-pressed .cursor-arrow {
     scale: .8;
-  }
-  .cursor-pulse {
-    z-index: 2147483646;
-    width: 60px;
-    height: 60px;
-    border: 1.5px solid rgba(230, 232, 236, .62);
-    border-radius: 50%;
-    box-shadow: 0 0 14px rgba(220, 223, 229, .3);
   }
   html.cursor-active .cursor-trail,
   html.cursor-active .cursor-box,

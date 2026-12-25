@@ -55,8 +55,8 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
           </filter>
         </defs>
         <g class="robot-ghost">
-          <path d="M50 7C29 7 14 23 14 45v47c0 4 3 6 7 5 4-1 6-5 11-5 5 0 7 7 13 9 6 2 9-5 14-6 6-1 8 7 14 8 6 0 8-7 12-9 4-2 7 2 10 3 4 1 6-1 6-5V45C86 23 71 7 50 7Z" class="robot-ghost-aura"/>
-          <path d="M50 7C29 7 14 23 14 45v47c0 4 3 6 7 5 4-1 6-5 11-5 5 0 7 7 13 9 6 2 9-5 14-6 6-1 8 7 14 8 6 0 8-7 12-9 4-2 7 2 10 3 4 1 6-1 6-5V45C86 23 71 7 50 7Z" class="robot-ghost-body"/>
+          <path d="M50 7C29 7 14 23 14 45v46c0 5 4 8 9 5 4-2 7-2 11 0 5 2 8 7 13 6 1 0 2-2 3-4 1 2 2 4 3 4 5 1 8-4 13-6 4-2 7-2 11 0 5 3 9 0 9-5V45C86 23 71 7 50 7Z" class="robot-ghost-aura"/>
+          <path d="M50 7C29 7 14 23 14 45v46c0 5 4 8 9 5 4-2 7-2 11 0 5 2 8 7 13 6 1 0 2-2 3-4 1 2 2 4 3 4 5 1 8-4 13-6 4-2 7-2 11 0 5 3 9 0 9-5V45C86 23 71 7 50 7Z" class="robot-ghost-body"/>
           <g class="robot-ghost-arms">
             <path d="M23 51c-9-3-17 2-18 10-1 7 4 12 12 12 8 0 14-7 18-12l-4-8Z" class="robot-ghost-arm"/>
             <path d="M77 51c9-3 17 2 18 10 1 7-4 12-12 12-8 0-14-7-18-12l4-8Z" class="robot-ghost-arm"/>
@@ -64,8 +64,16 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
           <path d="M20 40C22 23 33 12 48 10" class="robot-ghost-soft-highlight"/>
           <g class="robot-ghost-face">
             <g class="robot-ghost-eyes">
-              <path d="M31 39c-6-2-10 4-10 12v10c0 7 5 11 10 9 6-2 9-10 8-19-1-7-4-11-8-12Z" class="robot-ghost-eye"/>
-              <path d="M65 42c-6-2-11 2-13 9-2 8 1 17 6 20 6 4 13 0 15-7 2-8 0-17-4-20-1-1-2-2-4-2Z" class="robot-ghost-eye"/>
+              <g class="robot-ghost-normal-eyes">
+                <ellipse cx="34" cy="52" rx="8" ry="12" class="robot-ghost-eye"/>
+                <ellipse cx="66" cy="52" rx="8" ry="12" class="robot-ghost-eye"/>
+                <circle cx="31" cy="47" r="2" class="robot-ghost-eye-highlight"/>
+                <circle cx="63" cy="47" r="2" class="robot-ghost-eye-highlight"/>
+              </g>
+              <g class="robot-ghost-spirals">
+                <path d="M34 44c-5 0-9 4-9 9 0 5 4 9 9 9 5 0 9-4 9-9 0-4-3-7-7-7-4 0-7 3-7 7 0 3 2 5 5 5 2 0 4-2 4-4 0-2-1-3-3-3" class="robot-ghost-spiral"/>
+                <path d="M34 44c-5 0-9 4-9 9 0 5 4 9 9 9 5 0 9-4 9-9 0-4-3-7-7-7-4 0-7 3-7 7 0 3 2 5 5 5 2 0 4-2 4-4 0-2-1-3-3-3" class="robot-ghost-spiral" transform="translate(100 0) scale(-1 1)"/>
+              </g>
             </g>
           </g>
         </g>
