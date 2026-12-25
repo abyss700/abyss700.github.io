@@ -57,7 +57,7 @@ export type LocaleCopy = {
   homeLandingText: string;
   homeProcessTitle: string;
   homeProcessDescription: string;
-  homeProcessSteps: Array<{ title: string; description: string }>;
+  homeProcessSteps: Array<{ title: string; mobileTitle: string; description: string }>;
   homeCardsLabel: string;
   homeCards: HomeCard[];
   botCardLabel: string;
@@ -142,10 +142,10 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     homeProcessTitle: "Bir layihə necə yaradılır?",
     homeProcessDescription: "İstədiyin layihəni düşün, kodu yazıb sına, xətaları düzəlt və nəticəni paylaş.",
     homeProcessSteps: [
-      { title: "İdeya düşün", description: "Nə yaratmaq istədiyini müəyyən et." },
-      { title: "Kodu yaz", description: "İdeyanı kodla və ilk versiyanı hazırla." },
-      { title: "Test et və xətaları düzəlt", description: "Yoxla, xətaları tap və həll et." },
-      { title: "Paylaş", description: "Hazır layihəni paylaş, başqaları da istifadə etsin." }
+      { title: "İdeya düşün", mobileTitle: "İdeya", description: "Nə yaratmaq istədiyini müəyyən et." },
+      { title: "Kodu yaz", mobileTitle: "Kod", description: "İdeyanı kodla və ilk versiyanı hazırla." },
+      { title: "Test et və xətaları düzəlt", mobileTitle: "Test və düzəlt", description: "Yoxla, xətaları tap və həll et." },
+      { title: "Paylaş", mobileTitle: "Paylaş", description: "Hazır layihəni paylaş, başqaları da istifadə etsin." }
     ],
     homeCardsLabel: "Sayt bölmələri",
     homeCards: [
@@ -256,10 +256,10 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     homeProcessTitle: "Bir proje nasıl oluşturulur?",
     homeProcessDescription: "Yapmak istediğin projeyi düşün, kodu yazıp dene, hataları düzelt ve sonucunu paylaş.",
     homeProcessSteps: [
-      { title: "Bir fikir düşün", description: "Ne yapmak istediğine karar ver." },
-      { title: "Kodu yaz", description: "Fikrini kodla ve ilk sürümü hazırla." },
-      { title: "Test et ve hataları düzelt", description: "Kontrol et, hataları bul ve çöz." },
-      { title: "Paylaş", description: "Hazır projeni paylaş, başkaları da kullansın." }
+      { title: "Bir fikir düşün", mobileTitle: "Fikir", description: "Ne yapmak istediğine karar ver." },
+      { title: "Kodu yaz", mobileTitle: "Kod", description: "Fikrini kodla ve ilk sürümü hazırla." },
+      { title: "Test et ve hataları düzelt", mobileTitle: "Test ve düzelt", description: "Kontrol et, hataları bul ve çöz." },
+      { title: "Paylaş", mobileTitle: "Paylaş", description: "Hazır projeni paylaş, başkaları da kullansın." }
     ],
     homeCardsLabel: "Site bölümleri",
     homeCards: [
@@ -370,10 +370,10 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     homeProcessTitle: "How do you build a project?",
     homeProcessDescription: "Think of the project you want to make, write and test code, fix issues, and share what you build.",
     homeProcessSteps: [
-      { title: "Think of an idea", description: "Decide what you want to create." },
-      { title: "Write the code", description: "Turn your idea into code and make a first version." },
-      { title: "Test and fix errors", description: "Try it out, find errors, and fix them." },
-      { title: "Share", description: "Share the finished project so others can use it." }
+      { title: "Think of an idea", mobileTitle: "Idea", description: "Decide what you want to create." },
+      { title: "Write the code", mobileTitle: "Code", description: "Turn your idea into code and make a first version." },
+      { title: "Test and fix errors", mobileTitle: "Test & fix", description: "Try it out, find errors, and fix them." },
+      { title: "Share", mobileTitle: "Share", description: "Share the finished project so others can use it." }
     ],
     homeCardsLabel: "Site sections",
     homeCards: [

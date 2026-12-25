@@ -47,8 +47,8 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
           </filter>
         </defs>
         <g class="robot-ghost">
-          <path d="M50 7C29 7 14 23 14 45v7c-3-3-8-3-11 0s-3 8 0 11c2 2 5 3 8 2l3-1v26c0 5 4 7 8 5 5-3 10-3 15 1 4 3 8 8 13 11 5-3 9-8 13-11 5-4 10-4 15-1 4 2 8 0 8-5V64l3 1c3 1 6 0 8-2 3-3 3-8 0-11s-8-3-11 0v-7C86 23 71 7 50 7Z" class="robot-ghost-aura"/>
-          <path d="M50 7C29 7 14 23 14 45v7c-3-3-8-3-11 0s-3 8 0 11c2 2 5 3 8 2l3-1v26c0 5 4 7 8 5 5-3 10-3 15 1 4 3 8 8 13 11 5-3 9-8 13-11 5-4 10-4 15-1 4 2 8 0 8-5V64l3 1c3 1 6 0 8-2 3-3 3-8 0-11s-8-3-11 0v-7C86 23 71 7 50 7Z" class="robot-ghost-body"/>
+          <path d="M50 7C29 7 14 23 14 45v7c-5 1-8 5-8 9 0 4 3 7 7 8v8c0 2 2 4 4 4s4-2 4-4v-8c4-1 7-4 7-8 0-4-3-8-8-9v26c0 5 4 7 8 5 5-3 10-3 15 1 4 3 8 8 13 11 5-3 9-8 13-11 5-4 10-4 15-1 4 2 8 0 8-5V52c5 1 8 5 8 9 0 4-3 7-7 8v8c0 2-2 4-4 4s-4-2-4-4v-8c-4-1-7-4-7-8 0-4 3-8 8-9v-7C86 23 71 7 50 7Z" class="robot-ghost-aura"/>
+          <path d="M50 7C29 7 14 23 14 45v7c-5 1-8 5-8 9 0 4 3 7 7 8v8c0 2 2 4 4 4s4-2 4-4v-8c4-1 7-4 7-8 0-4-3-8-8-9v26c0 5 4 7 8 5 5-3 10-3 15 1 4 3 8 8 13 11 5-3 9-8 13-11 5-4 10-4 15-1 4 2 8 0 8-5V52c5 1 8 5 8 9 0 4-3 7-7 8v8c0 2-2 4-4 4s-4-2-4-4v-8c-4-1-7-4-7-8 0-4 3-8 8-9v-7C86 23 71 7 50 7Z" class="robot-ghost-body"/>
           <path d="M20 40C22 23 33 12 48 10" class="robot-ghost-soft-highlight"/>
           <g class="robot-ghost-face">
             <g class="robot-ghost-eyes">

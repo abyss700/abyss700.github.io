@@ -428,7 +428,10 @@ async function renderPage(path: string): Promise<void> {
               '<path d="m5 12 4 4L19 6"/>',
               '<path d="M12 5h7v7m-1-6-9 9m-4-7v10h10"/>'
             ][index]}</svg></span>
-            <h3 class="main-process-step-title">${step.title}</h3>
+            <h3 class="main-process-step-title" aria-label="${step.title}">
+              <span class="main-process-step-title-full" aria-hidden="true">${step.title}</span>
+              <span class="main-process-step-title-short" aria-hidden="true">${step.mobileTitle}</span>
+            </h3>
             <p class="main-process-step-description">${step.description}</p>
           </li>`).join("")}
         </ol>
