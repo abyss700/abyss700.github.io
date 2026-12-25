@@ -307,11 +307,13 @@ body {
 }
 .site-page.is-main-page .main-hero-stage {
   display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   grid-column: 1 / -1;
   grid-row: 1;
   min-height: calc(100vh - 82px);
   min-height: calc(100svh - 82px);
-  padding: 24px 20px;
+  padding: 24px 20px 34px;
+  row-gap: clamp(24px, 4vh, 40px);
   place-items: center;
 }
 .site-sidebar {
@@ -326,27 +328,27 @@ body {
   animation: pageReveal .45s ease both;
 }
 .main-intro {
-  max-width: 640px;
+  max-width: 680px;
   margin: 0 auto;
   padding: 6px 12px 0;
   text-align: center;
 }
 .main-intro-mark-wrap {
   display: grid;
-  width: 80px;
-  height: 80px;
+  width: 92px;
+  height: 92px;
   margin: 0 auto 7px;
   place-items: center;
   border: 1px solid rgba(220, 223, 230, .12);
-  border-radius: 21px;
+  border-radius: 24px;
   background: rgba(255, 255, 255, .025);
   box-shadow: 0 0 34px rgba(220, 223, 230, .07), inset 0 0 16px rgba(255, 255, 255, .025);
 }
 .main-intro-mark {
   display: block;
-  width: 64px;
-  height: 64px;
-  border-radius: 18px;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
 }
 .main-intro-eyebrow {
   margin: 0 0 5px;
@@ -361,7 +363,7 @@ body {
   width: 100%;
   margin: 0;
   color: #f5f6f9;
-  font-size: clamp(50px, 7vw, 68px);
+  font-size: clamp(50px, 7vw, 72px);
   font-weight: 800;
   letter-spacing: -.075em;
   line-height: .96;
@@ -425,6 +427,86 @@ body {
   font-size: 14px;
   line-height: 1.55;
 }
+.main-process {
+  width: min(100%, 1000px);
+  padding: 0 12px;
+  text-align: center;
+}
+.main-process-title {
+  margin: 0 0 10px;
+  color: #f1f3f7;
+  font-size: clamp(28px, 3.8vw, 36px);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+.main-process-description {
+  max-width: 720px;
+  margin: 0 auto;
+  color: rgba(205, 211, 224, .72);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.main-process-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.main-process-steps::before {
+  position: absolute;
+  top: 29px;
+  right: 16.666%;
+  left: 16.666%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(75, 141, 255, .48) 18%, rgba(75, 141, 255, .48) 82%, transparent);
+  content: "";
+}
+.main-process-step {
+  position: relative;
+  min-width: 0;
+  text-align: center;
+}
+.main-process-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 15px;
+  place-items: center;
+  border: 1px solid rgba(75, 141, 255, .42);
+  border-radius: 50%;
+  background: #10131b;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+  color: #4b8dff;
+}
+.main-process-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+.main-process-step-title {
+  margin: 0 0 8px;
+  color: #e8eaf0;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+.main-process-step-description {
+  max-width: 300px;
+  margin: 0 auto;
+  color: rgba(205, 211, 224, .66);
+  font-size: 14px;
+  line-height: 1.55;
+}
 .site-page.is-main-page .main-page-content {
   width: min(860px, calc(100% - 40px));
   margin: 0 auto;
@@ -443,6 +525,22 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .main-intro-word-part > span {
     animation: none;
+  }
+}
+@media (max-width: 700px) {
+  .site-page.is-main-page .main-hero-stage {
+    grid-template-rows: auto auto;
+    row-gap: 38px;
+    min-height: 0;
+    padding: 42px 12px 48px;
+  }
+  .main-process-steps {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 28px;
+  }
+  .main-process-steps::before {
+    display: none;
   }
 }
 .page-heading {
@@ -903,18 +1001,6 @@ body {
   stroke: rgba(184, 188, 198, .42);
   stroke-width: .8;
   opacity: .99;
-}
-.robot-ghost-arm {
-  fill: url(#robotGhostArmFill);
-  stroke: rgba(255, 255, 255, .58);
-  stroke-width: .8;
-  filter: drop-shadow(0 2px 2px rgba(40, 42, 48, .16));
-}
-.robot-ghost-hand-lines {
-  fill: none;
-  stroke: rgba(164, 168, 178, .68);
-  stroke-linecap: round;
-  stroke-width: 1;
 }
 .robot-ghost-aura {
   fill: rgba(225, 230, 240, .28);

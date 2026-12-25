@@ -42,43 +42,28 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
             <stop offset="68%" stop-color="#e2e3e8" stop-opacity=".98"/>
             <stop offset="100%" stop-color="#b8bbc4" stop-opacity=".96"/>
           </linearGradient>
-          <linearGradient id="robotGhostArmFill" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fff"/>
-            <stop offset="58%" stop-color="#e7e8ed"/>
-            <stop offset="100%" stop-color="#bfc2cb"/>
-          </linearGradient>
           <filter id="robotGhostBlur" x="-30%" y="-25%" width="160%" height="160%">
             <feGaussianBlur stdDeviation="2.5"/>
           </filter>
         </defs>
         <g class="robot-ghost">
-          <path d="M50 7C29 7 14 23 14 45v46c0 5 4 8 9 5 4-2 7-2 11 0 5 2 8 7 13 6 1 0 2-2 3-4 1 2 2 4 3 4 5 1 8-4 13-6 4-2 7-2 11 0 5 3 9 0 9-5V45C86 23 71 7 50 7Z" class="robot-ghost-aura"/>
-          <path d="M50 7C29 7 14 23 14 45v46c0 5 4 8 9 5 4-2 7-2 11 0 5 2 8 7 13 6 1 0 2-2 3-4 1 2 2 4 3 4 5 1 8-4 13-6 4-2 7-2 11 0 5 3 9 0 9-5V45C86 23 71 7 50 7Z" class="robot-ghost-body"/>
-          <g class="robot-ghost-arms">
-            <g class="robot-ghost-hand">
-              <path d="M28 52c-6-4-14-5-19-2-4 2-6 6-4 9-3 3-2 8 2 10-1 4 3 7 7 7 5 0 8-4 12-8l9-10-4-7Z" class="robot-ghost-arm"/>
-              <path d="M7 58c-2-2-5-1-5 2 0 2 2 4 5 4m1 2c-3-1-5 2-3 5 1 2 4 3 7 1" class="robot-ghost-hand-lines"/>
-            </g>
-            <g class="robot-ghost-hand" transform="translate(100 0) scale(-1 1)">
-              <path d="M28 52c-6-4-14-5-19-2-4 2-6 6-4 9-3 3-2 8 2 10-1 4 3 7 7 7 5 0 8-4 12-8l9-10-4-7Z" class="robot-ghost-arm"/>
-              <path d="M7 58c-2-2-5-1-5 2 0 2 2 4 5 4m1 2c-3-1-5 2-3 5 1 2 4 3 7 1" class="robot-ghost-hand-lines"/>
-            </g>
-          </g>
+          <path d="M50 7C29 7 14 23 14 45v7c-3-3-8-3-11 0s-3 8 0 11c2 2 5 3 8 2l3-1v26c0 5 4 7 8 5 5-3 10-3 15 1 4 3 8 8 13 11 5-3 9-8 13-11 5-4 10-4 15-1 4 2 8 0 8-5V64l3 1c3 1 6 0 8-2 3-3 3-8 0-11s-8-3-11 0v-7C86 23 71 7 50 7Z" class="robot-ghost-aura"/>
+          <path d="M50 7C29 7 14 23 14 45v7c-3-3-8-3-11 0s-3 8 0 11c2 2 5 3 8 2l3-1v26c0 5 4 7 8 5 5-3 10-3 15 1 4 3 8 8 13 11 5-3 9-8 13-11 5-4 10-4 15-1 4 2 8 0 8-5V64l3 1c3 1 6 0 8-2 3-3 3-8 0-11s-8-3-11 0v-7C86 23 71 7 50 7Z" class="robot-ghost-body"/>
           <path d="M20 40C22 23 33 12 48 10" class="robot-ghost-soft-highlight"/>
           <g class="robot-ghost-face">
             <g class="robot-ghost-eyes">
               <g class="robot-ghost-normal-eyes">
-                <ellipse cx="34" cy="52" rx="8" ry="12" class="robot-ghost-eye"/>
-                <ellipse cx="66" cy="52" rx="8" ry="12" class="robot-ghost-eye"/>
-                <circle cx="31" cy="47" r="1.2" class="robot-ghost-eye-highlight"/>
-                <circle cx="63" cy="47" r="1.2" class="robot-ghost-eye-highlight"/>
+                <ellipse cx="36" cy="52" rx="6" ry="9" class="robot-ghost-eye"/>
+                <ellipse cx="64" cy="52" rx="6" ry="9" class="robot-ghost-eye"/>
+                <circle cx="33" cy="47" r="1.2" class="robot-ghost-eye-highlight"/>
+                <circle cx="67" cy="47" r="1.2" class="robot-ghost-eye-highlight"/>
               </g>
               <g class="robot-ghost-spirals">
                 <g class="robot-ghost-spiral-eye">
-                  <path d="M34 44c-5 0-9 4-9 9 0 5 4 9 9 9 5 0 9-4 9-9 0-4-3-7-7-7-4 0-7 3-7 7 0 3 2 5 5 5 2 0 4-2 4-4 0-2-1-3-3-3" class="robot-ghost-spiral"/>
+                  <path d="M36 44c-5 0-9 4-9 9 0 5 4 9 9 9 5 0 9-4 9-9 0-4-3-7-7-7-4 0-7 3-7 7 0 3 2 5 5 5 2 0 4-2 4-4 0-2-1-3-3-3" class="robot-ghost-spiral"/>
                 </g>
                 <g class="robot-ghost-spiral-eye" transform="translate(100 0) scale(-1 1)">
-                  <path d="M34 44c-5 0-9 4-9 9 0 5 4 9 9 9 5 0 9-4 9-9 0-4-3-7-7-7-4 0-7 3-7 7 0 3 2 5 5 5 2 0 4-2 4-4 0-2-1-3-3-3" class="robot-ghost-spiral"/>
+                  <path d="M36 44c-5 0-9 4-9 9 0 5 4 9 9 9 5 0 9-4 9-9 0-4-3-7-7-7-4 0-7 3-7 7 0 3 2 5 5 5 2 0 4-2 4-4 0-2-1-3-3-3" class="robot-ghost-spiral"/>
                 </g>
               </g>
             </g>
