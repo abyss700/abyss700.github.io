@@ -844,8 +844,8 @@ body {
   top: 0;
   left: 0;
   display: grid;
-  width: 68px;
-  height: 82px;
+  width: 82px;
+  height: 98px;
   place-items: center;
   will-change: transform;
 }
@@ -858,8 +858,8 @@ body {
   position: relative;
   z-index: 2;
   display: grid;
-  width: 64px;
-  height: 64px;
+  width: 76px;
+  height: 76px;
   padding: 0;
   place-items: center;
   border: 0;
@@ -886,8 +886,8 @@ body {
 }
 .robot-illustration {
   display: block;
-  width: 68px;
-  height: 82px;
+  width: 82px;
+  height: 98px;
   overflow: visible;
   filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .28));
   transform-box: fill-box;
@@ -2468,6 +2468,9 @@ body {
   html.cursor-active .cursor-box,
   html.cursor-active .cursor-arrow {
     opacity: 1;
+  }
+  html.cursor-robot .cursor-arrow {
+    opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

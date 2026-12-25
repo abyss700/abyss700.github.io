@@ -106,6 +106,7 @@ export function initCursor(): void {
     if (target !== hoveredTarget) {
       hoveredTarget = target;
       root.classList.toggle("cursor-link", Boolean(target));
+      root.classList.toggle("cursor-robot", target?.id === "robotButton");
       const style = target ? window.getComputedStyle(target) : null;
       box.style.setProperty("--cursor-radius-top-left", style?.borderTopLeftRadius ?? "7px");
       box.style.setProperty("--cursor-radius-top-right", style?.borderTopRightRadius ?? "7px");
@@ -166,7 +167,7 @@ export function initCursor(): void {
     frame = 0;
     lastFrameTime = 0;
     context.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    root.classList.remove("cursor-active", "cursor-link", "cursor-pressed");
+    root.classList.remove("cursor-active", "cursor-link", "cursor-pressed", "cursor-robot");
   };
   resizeTrail();
   window.addEventListener("resize", () => {

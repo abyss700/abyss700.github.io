@@ -2,7 +2,8 @@ export type RobotCompanionCopy = {
   buttonLabel: string;
   dragLine: string;
   shakenLine: string;
-  collisionLine: string;
+  collisionLines: string[];
+  allWallsLine: string;
   scaredLine: string;
   gamePrompt: string;
   gameYes: string;
@@ -132,6 +133,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
   type Direction = "up" | "down" | "left" | "right";
   type CellPosition = { x: number; y: number };
   type RobotCorner = "top-left" | "top-right" | "bottom-left" | "bottom-right";
+  type RobotWall = "left" | "right" | "top" | "bottom";
   type DragState = {
     pointerId: number;
     offsetX: number;
@@ -160,6 +162,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
   let collisionAt = 0;
   let roamFrame = 0;
   let gameTimer = 0;
+  let collisionLineIndex = 0;
   let suppressNextClick = false;
   let offerShownForIdle = false;
   let gameOpen = false;
@@ -169,6 +172,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
   let direction: Direction = "right";
   let nextDirection: Direction = "right";
   let food: CellPosition | null = null;
+  const wallHits = new Set<RobotWall>();
   const gameCells: HTMLSpanElement[] = [];
   for (let index = 0; index < boardSize * boardSize; index += 1) {
     const cell = document.createElement("span");
@@ -323,7 +327,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     }
   }
 
-  function bump(axis: "horizontal" | "vertical"): void {
+  function bump(axis: "horizontal" | "vertical", wall: RobotWall): void {
     const now = performance.now();
     if (now - collisionAt < 850) return;
     collisionAt = now;
@@ -336,7 +340,16 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
       companion.classList.remove("is-bumped");
       delete companion.dataset.squish;
     }, 560);
-    showThought(copy.collisionLine);
+    wallHits.add(wall);
+    if (wallHits.size === 4) {
+      wallHits.clear();
+      showThought(copy.allWallsLine);
+      return;
+    }
+    const line = copy.collisionLines[collisionLineIndex % copy.collisionLines.length];
+    if (!line) throw new Error("The robot companion needs at least one wall reaction.");
+    collisionLineIndex += 1;
+    showThought(line);
   }
 
   function onPointerMove(event: PointerEvent): void {
@@ -381,7 +394,11 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     if (hitHorizontalWall || hitVerticalWall) {
       const horizontalOverflow = Math.max(bounds.minX - requestedX, requestedX - bounds.maxX, 0);
       const verticalOverflow = Math.max(bounds.minY - requestedY, requestedY - bounds.maxY, 0);
-      bump(horizontalOverflow >= verticalOverflow ? "horizontal" : "vertical");
+      const horizontalHit = horizontalOverflow >= verticalOverflow;
+      const wall: RobotWall = horizontalHit
+        ? requestedX < bounds.minX ? "left" : "right"
+        : requestedY < bounds.minY ? "top" : "bottom";
+      bump(horizontalHit ? "horizontal" : "vertical", wall);
     }
     setScaredState();
   }
