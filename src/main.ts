@@ -393,6 +393,7 @@ async function renderPage(path: string): Promise<void> {
   const content = selectedBot ? "" : localizedContent[language][path] ?? copy.notFoundContent;
   const html = content ? DOMPurify.sanitize(await marked.parse(content)) : "";
   const notFound = !selectedBot && !copy.pages[path];
+  const companionVisible = window.localStorage.getItem("abyss-robot-visible") === "true";
   const isBotPage = path.startsWith("/bots/abyssbot/") || Boolean(selectedBot);
   const hasProfilePanels = path === "/team/plythonic/" || path === "/about/";
   const cards = path === "/main/" ? renderMainCards() : "";
@@ -425,8 +426,8 @@ async function renderPage(path: string): Promise<void> {
             <span class="main-process-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${[
               '<path d="M5 5.5h14v10H9l-4 3v-13Z"/>',
               '<path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-7-2 6"/>',
-              '<path d="M12 8v10m-3-11L7.5 5m7.5 2L16.5 5M8 11H5m3 4H4m12-4h3m-3 4h4m-9 2-2 2m8-2 2 2"/><path d="M8 11c0-2 1.8-3.5 4-3.5s4 1.5 4 3.5v4a4 4 0 0 1-8 0v-4Z"/>',
-              '<path d="M12 5h7v7m-1-6-9 9m-4-7v10h10"/>'
+              '<path d="M12 8v10M9 5l1.5 3M15 5l-1.5 3M8 10H5m3 4H4m12-4h3m-3 4h4M10 17l-2 2m6-2 2 2"/><path d="M8 11c0-2 1.8-3.5 4-3.5s4 1.5 4 3.5v4a4 4 0 0 1-8 0v-4Z"/>',
+              '<path d="M12 14V3m-5 5 5-5 5 5"/><path d="M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/>'
             ][index]}</svg></span>
             <h3 class="main-process-step-title" aria-label="${step.title}">
               <span class="main-process-step-title-full" aria-hidden="true">${step.title}</span>
@@ -452,9 +453,9 @@ async function renderPage(path: string): Promise<void> {
         ${renderNavigation(path, navigation, copy.navLabel, "site-nav")}
         <div class="menu-setting-row">
           <span>${copy.companionLabel}</span>
-          <button class="companion-switch" id="companionToggle" type="button" role="switch" aria-label="${copy.companionLabel}" aria-checked="false" aria-controls="robotCompanion">
+          <button class="companion-switch" id="companionToggle" type="button" role="switch" aria-label="${copy.companionLabel}" aria-checked="${companionVisible}" aria-controls="robotCompanion">
             <span class="companion-switch-track" aria-hidden="true"><span></span></span>
-            <span class="companion-switch-status" id="companionToggleStatus">${copy.companionOff}</span>
+            <span class="companion-switch-status" id="companionToggleStatus">${companionVisible ? copy.companionOn : copy.companionOff}</span>
           </button>
         </div>
         <div class="menu-setting-row">
@@ -495,6 +496,7 @@ async function renderPage(path: string): Promise<void> {
   document.documentElement.lang = language;
   document.title = selectedBot ? `${selectedBot.name} - abyss700` : "abyss700 - Developer";
   const setRobotCompanionVisible = initRobotCompanion(app, copy.robot);
+  setRobotCompanionVisible(companionVisible);
   const menuButton = app.querySelector<HTMLButtonElement>("#menuToggle");
   const companionToggle = app.querySelector<HTMLButtonElement>("#companionToggle");
   const companionToggleStatus = app.querySelector<HTMLElement>("#companionToggleStatus");
@@ -549,9 +551,11 @@ async function renderPage(path: string): Promise<void> {
   });
   companionToggle.addEventListener("click", () => {
     const visible = companionToggle.getAttribute("aria-checked") === "true";
-    companionToggle.setAttribute("aria-checked", String(!visible));
-    companionToggleStatus.textContent = visible ? copy.companionOff : copy.companionOn;
-    setRobotCompanionVisible(!visible);
+    const nextVisible = !visible;
+    companionToggle.setAttribute("aria-checked", String(nextVisible));
+    companionToggleStatus.textContent = nextVisible ? copy.companionOn : copy.companionOff;
+    window.localStorage.setItem("abyss-robot-visible", String(nextVisible));
+    setRobotCompanionVisible(nextVisible);
   });
   document.addEventListener("pointerdown", startMusicOnGesture, true);
   document.addEventListener("keydown", startMusicOnGesture, true);

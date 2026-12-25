@@ -1016,11 +1016,12 @@ body {
 .robot-illustration {
   display: block;
   width: 82px;
-  height: 98px;
+  height: 104px;
   overflow: visible;
   filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .28));
   transform-box: fill-box;
   transform-origin: center;
+  transform: translateY(-3px);
 }
 .robot-ghost {
   transform-box: fill-box;
@@ -1232,6 +1233,42 @@ body {
 }
 .robot-companion.is-game-offer .robot-thought {
   pointer-events: auto;
+}
+.robot-thought.is-floating-offer {
+  position: fixed;
+  z-index: 1000;
+  right: auto;
+  bottom: auto;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  visibility: visible;
+}
+.robot-thought.is-floating-offer.is-floating-right {
+  border-radius: 14px 14px 5px 14px;
+  transform-origin: bottom right;
+}
+.robot-thought.is-floating-offer.is-floating-right::after {
+  right: 14px;
+  left: auto;
+}
+.robot-thought.is-floating-offer.is-floating-near-top {
+  transform-origin: top left;
+}
+.robot-thought.is-floating-offer.is-floating-near-top::after {
+  top: -8px;
+  right: auto;
+  bottom: auto;
+  left: 14px;
+  transform: rotate(225deg);
+  border-color: #25292e;
+}
+.robot-thought.is-floating-offer.is-floating-right.is-floating-near-top {
+  transform-origin: top right;
+}
+.robot-thought.is-floating-offer.is-floating-right.is-floating-near-top::after {
+  right: 14px;
+  left: auto;
 }
 .robot-offer-actions {
   display: flex;
@@ -1459,9 +1496,11 @@ body {
   50% { transform: translateY(-2px); }
 }
 @keyframes robotGhostLook {
-  0%, 12%, 34%, 57%, 100% { transform: translate(0, 0); }
-  20%, 27% { transform: translate(1px, .3px); }
-  72%, 79% { transform: translate(-.8px, -.2px); }
+  0%, 10%, 28%, 48%, 68%, 88%, 100% { transform: translate(0, 0); }
+  16%, 22% { transform: translate(-2px, .2px); }
+  36%, 42% { transform: translate(2px, .3px); }
+  56%, 62% { transform: translate(-1px, -1.2px); }
+  76%, 82% { transform: translate(1px, -.6px); }
 }
 @keyframes robotGhostEyeSpin {
   to { transform: rotate(360deg); }
@@ -2223,6 +2262,16 @@ body {
   color: #1d2b45;
 }
 .site-page[data-theme="light"] ~ .robot-companion .robot-thought::after {
+  border-color: rgba(31, 44, 66, .14);
+  background: #e7eaf0;
+}
+.site-page[data-theme="light"] ~ .robot-thought.is-floating-offer {
+  border-color: rgba(31, 44, 66, .14);
+  background: rgba(231, 234, 240, .98);
+  box-shadow: 0 10px 28px rgba(31, 44, 66, .17);
+  color: #1d2b45;
+}
+.site-page[data-theme="light"] ~ .robot-thought.is-floating-offer::after {
   border-color: rgba(31, 44, 66, .14);
   background: #e7eaf0;
 }

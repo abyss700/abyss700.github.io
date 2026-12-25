@@ -1,5 +1,6 @@
 export type RobotCompanionCopy = {
   buttonLabel: string;
+  welcomeLine: string;
   dragLine: string;
   shakenLine: string;
   collisionLines: string[];
@@ -23,6 +24,7 @@ export type RobotCompanionCopy = {
 };
 
 export function renderRobotCompanion(copy: RobotCompanionCopy): string {
+  const ghostPath = "M50 7C29 7 14 23 14 45v4c-5 3-8 7-8 13 0 5 3 9 8 11v5c0 3 2 5 5 4 4-1 6-4 9-5 4 0 8 2 12 7 3 4 7 9 10 11 3-2 7-7 10-11 4-5 8-7 12-7 3 1 5 4 9 5 3 1 5-1 5-4v-5c5-2 8-6 8-11 0-6-3-10-8-13v-4C86 23 71 7 50 7Z";
   return `<div class="robot-companion is-hidden" id="robotCompanion" data-face="normal" aria-hidden="true" inert>
     <div class="robot-thought" id="robotThought">
       <span class="robot-thought-text" id="robotThoughtText" role="status" aria-live="polite" aria-atomic="true"></span>
@@ -34,7 +36,7 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
     <div class="robot-hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div>
     <button class="robot-button" id="robotButton" type="button" aria-label="${copy.buttonLabel}">
       <svg class="robot-illustration" viewBox="0 0 100 120" aria-hidden="true">
-        <ellipse cx="50" cy="115" rx="28" ry="3" class="robot-shadow"/>
+        <ellipse cx="50" cy="106" rx="26" ry="2.5" class="robot-shadow"/>
         <defs>
           <radialGradient id="robotGhostFill" cx="33%" cy="18%" r="86%">
             <stop offset="0%" stop-color="#fff" stop-opacity=".99"/>
@@ -47,50 +49,52 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
           </filter>
         </defs>
         <g class="robot-ghost">
-          <path d="M50 7C29 7 14 23 14 45v3c-5 3-8 7-8 11 0 4 2 8 5 10v8c0 2 2 4 4 4s4-2 4-4v-8c3-1 5-4 5-7 0-3-2-6-5-8 1 0 2 0 3 0v24c0 5 4 7 8 5 5-3 10-3 15 1 4 3 8 8 13 11 5-3 9-8 13-11 5-4 10-4 15-1 4 2 8 0 8-5V54c1 0 2 0 3 0-3 2-5 5-5 8 0 3 2 6 5 7v8c0 2 2 4 4 4s4-2 4-4v-8c3-2 5-6 5-10 0-4-3-8-8-11v-3C86 23 71 7 50 7Z" class="robot-ghost-aura"/>
-          <path d="M50 7C29 7 14 23 14 45v3c-5 3-8 7-8 11 0 4 2 8 5 10v8c0 2 2 4 4 4s4-2 4-4v-8c3-1 5-4 5-7 0-3-2-6-5-8 1 0 2 0 3 0v24c0 5 4 7 8 5 5-3 10-3 15 1 4 3 8 8 13 11 5-3 9-8 13-11 5-4 10-4 15-1 4 2 8 0 8-5V54c1 0 2 0 3 0-3 2-5 5-5 8 0 3 2 6 5 7v8c0 2 2 4 4 4s4-2 4-4v-8c3-2 5-6 5-10 0-4-3-8-8-11v-3C86 23 71 7 50 7Z" class="robot-ghost-body"/>
-          <path d="M20 40C22 23 33 12 48 10" class="robot-ghost-soft-highlight"/>
-          <g class="robot-ghost-face">
-            <g class="robot-ghost-eyes">
-              <g class="robot-ghost-normal-eyes">
-                <ellipse cx="36" cy="52" rx="6" ry="9" class="robot-ghost-eye"/>
-                <ellipse cx="64" cy="52" rx="6" ry="9" class="robot-ghost-eye"/>
-                <circle cx="33" cy="47" r="1.2" class="robot-ghost-eye-highlight"/>
-                <circle cx="67" cy="47" r="1.2" class="robot-ghost-eye-highlight"/>
-              </g>
-              <g class="robot-ghost-smile-eyes">
-                <path d="m29 54 7-7 7 7m14 0 7-7 7 7" class="robot-ghost-smile-eye"/>
-              </g>
-              <g class="robot-ghost-fear-eyes">
-                <ellipse cx="36" cy="52" rx="7" ry="10" class="robot-ghost-eye"/>
-                <ellipse cx="64" cy="52" rx="7" ry="10" class="robot-ghost-eye"/>
-                <path d="M29 42q7-4 14 0m14 0q7-4 14 0" class="robot-ghost-expression-line"/>
-                <ellipse cx="50" cy="72" rx="3" ry="4" class="robot-ghost-expression-mouth"/>
-              </g>
-              <g class="robot-ghost-pain-eyes">
-                <path d="m30 48 11 11m0-11L30 59m28-11 11 11m0-11L58 59M45 72q2-3 5 0t5 0" class="robot-ghost-expression-line"/>
-              </g>
-              <g class="robot-ghost-annoyed-eyes">
-                <ellipse cx="36" cy="54" rx="5" ry="7" class="robot-ghost-eye"/>
-                <ellipse cx="64" cy="54" rx="5" ry="7" class="robot-ghost-eye"/>
-                <path d="m28 46 14 5m30-5-14 5M46 73h8" class="robot-ghost-expression-line"/>
-              </g>
-              <g class="robot-ghost-curious-eyes">
-                <ellipse cx="36" cy="52" rx="5" ry="8" class="robot-ghost-eye"/>
-                <ellipse cx="64" cy="51" rx="7" ry="10" class="robot-ghost-eye"/>
-                <path d="M29 42q7-5 14-1" class="robot-ghost-expression-line"/>
-                <ellipse cx="50" cy="72" rx="2.5" ry="3" class="robot-ghost-expression-mouth"/>
-              </g>
-              <g class="robot-ghost-spirals">
-                <g class="robot-ghost-spiral-eye">
-                  <path d="M36 44c-5 0-9 4-9 9 0 5 4 9 9 9 5 0 9-4 9-9 0-4-3-7-7-7-4 0-7 3-7 7 0 3 2 5 5 5 2 0 4-2 4-4 0-2-1-3-3-3" class="robot-ghost-spiral"/>
+            <g class="robot-ghost-shape" transform="translate(0 -6)">
+              <path d="${ghostPath}" class="robot-ghost-aura"/>
+              <path d="${ghostPath}" class="robot-ghost-body"/>
+              <path d="M20 40C22 23 33 12 48 10" class="robot-ghost-soft-highlight"/>
+              <g class="robot-ghost-face">
+                <g class="robot-ghost-eyes">
+                  <g class="robot-ghost-normal-eyes">
+                    <ellipse cx="36" cy="52" rx="6" ry="9" class="robot-ghost-eye"/>
+                    <ellipse cx="64" cy="52" rx="6" ry="9" class="robot-ghost-eye"/>
+                    <circle cx="33" cy="47" r="1.2" class="robot-ghost-eye-highlight"/>
+                    <circle cx="67" cy="47" r="1.2" class="robot-ghost-eye-highlight"/>
+                  </g>
+                  <g class="robot-ghost-smile-eyes">
+                    <path d="m29 54 7-7 7 7m14 0 7-7 7 7" class="robot-ghost-smile-eye"/>
+                  </g>
+                  <g class="robot-ghost-fear-eyes">
+                    <ellipse cx="36" cy="52" rx="7" ry="10" class="robot-ghost-eye"/>
+                    <ellipse cx="64" cy="52" rx="7" ry="10" class="robot-ghost-eye"/>
+                    <path d="M29 42q7-4 14 0m14 0q7-4 14 0" class="robot-ghost-expression-line"/>
+                    <ellipse cx="50" cy="72" rx="3" ry="4" class="robot-ghost-expression-mouth"/>
+                  </g>
+                  <g class="robot-ghost-pain-eyes">
+                    <path d="m30 48 11 11m0-11L30 59m28-11 11 11m0-11L58 59M45 72q2-3 5 0t5 0" class="robot-ghost-expression-line"/>
+                  </g>
+                  <g class="robot-ghost-annoyed-eyes">
+                    <ellipse cx="36" cy="54" rx="5" ry="7" class="robot-ghost-eye"/>
+                    <ellipse cx="64" cy="54" rx="5" ry="7" class="robot-ghost-eye"/>
+                    <path d="m28 46 14 5m30-5-14 5M46 73h8" class="robot-ghost-expression-line"/>
+                  </g>
+                  <g class="robot-ghost-curious-eyes">
+                    <ellipse cx="36" cy="52" rx="5" ry="8" class="robot-ghost-eye"/>
+                    <ellipse cx="64" cy="51" rx="7" ry="10" class="robot-ghost-eye"/>
+                    <path d="M29 42q7-5 14-1" class="robot-ghost-expression-line"/>
+                    <ellipse cx="50" cy="72" rx="2.5" ry="3" class="robot-ghost-expression-mouth"/>
+                  </g>
+                  <g class="robot-ghost-spirals">
+                    <g class="robot-ghost-spiral-eye">
+                      <path d="M36 44c-5 0-9 4-9 9 0 5 4 9 9 9 5 0 9-4 9-9 0-4-3-7-7-7-4 0-7 3-7 7 0 3 2 5 5 5 2 0 4-2 4-4 0-2-1-3-3-3" class="robot-ghost-spiral"/>
+                    </g>
+                    <g class="robot-ghost-spiral-eye" transform="translate(100 0) scale(-1 1)">
+                      <path d="M36 44c-5 0-9 4-9 9 0 5 4 9 9 9 5 0 9-4 9-9 0-4-3-7-7-7-4 0-7 3-7 7 0 3 2 5 5 5 2 0 4-2 4-4 0-2-1-3-3-3" class="robot-ghost-spiral"/>
+                    </g>
                 </g>
-                <g class="robot-ghost-spiral-eye" transform="translate(100 0) scale(-1 1)">
-                  <path d="M36 44c-5 0-9 4-9 9 0 5 4 9 9 9 5 0 9-4 9-9 0-4-3-7-7-7-4 0-7 3-7 7 0 3 2 5 5 5 2 0 4-2 4-4 0-2-1-3-3-3" class="robot-ghost-spiral"/>
-                </g>
+              </g>
               </g>
             </g>
-          </g>
         </g>
       </svg>
     </button>
@@ -123,6 +127,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
   };
   const companion = required<HTMLElement>("#robotCompanion");
   const button = required<HTMLButtonElement>("#robotButton");
+  const thought = required<HTMLElement>("#robotThought");
   const thoughtText = required<HTMLElement>("#robotThoughtText");
   const gameOffer = required<HTMLDivElement>("#robotGameOffer");
   const gameYes = required<HTMLButtonElement>("#robotGameYes");
@@ -168,13 +173,13 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
   let bumpTimer = 0;
   let dizzyTimer = 0;
   let frameTime = 0;
-  let pauseUntil = performance.now() + 900;
   let collisionAt = 0;
   let roamFrame = 0;
   let gameTimer = 0;
   let collisionLineIndex = 0;
   let suppressNextClick = false;
   let offerShownForIdle = false;
+  let welcomeShown = window.sessionStorage.getItem("abyss-robot-welcome-shown") === "true";
   let gameOpen = false;
   let gameEnded = false;
   let score = 0;
@@ -241,9 +246,15 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
   ];
   const grabHoldDuration = 340;
   const grabTolerance = 18;
+  const initialBounds = roamBounds();
+  const initialXInset = Math.min(40, (initialBounds.maxX - initialBounds.minX) / 2);
+  const initialYInset = Math.min(40, (initialBounds.maxY - initialBounds.minY) / 2);
   const initialPosition = pinnedCorner
     ? cornerPosition(pinnedCorner)
-    : { x: screenBounds().minX, y: screenBounds().maxY };
+    : {
+      x: initialBounds.minX + initialXInset + Math.random() * Math.max(0, initialBounds.maxX - initialBounds.minX - initialXInset * 2),
+      y: initialBounds.minY + initialYInset + Math.random() * Math.max(0, initialBounds.maxY - initialBounds.minY - initialYInset * 2)
+    };
   let x = initialPosition.x;
   let y = initialPosition.y;
   let targetX = x;
@@ -259,11 +270,10 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     companion.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   }
 
-  function chooseDestination(now = performance.now()): void {
+  function chooseDestination(): void {
     const bounds = roamBounds();
     targetX = bounds.minX + Math.random() * Math.max(0, bounds.maxX - bounds.minX);
     targetY = bounds.minY + Math.random() * Math.max(0, bounds.maxY - bounds.minY);
-    pauseUntil = now + 650 + Math.random() * 900;
   }
 
   function clearThought(): void {
@@ -271,10 +281,19 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     thoughtText.textContent = "";
     gameOffer.hidden = true;
     companion.classList.remove("is-speaking", "is-game-offer");
+    restoreThought();
+  }
+
+  function restoreThought(): void {
+    thought.classList.remove("is-floating-offer", "is-floating-right", "is-floating-near-top");
+    thought.style.removeProperty("left");
+    thought.style.removeProperty("top");
+    if (thought.parentElement !== companion) companion.insertBefore(thought, companion.firstChild);
   }
 
   function showThought(message: string): void {
     window.clearTimeout(thoughtTimer);
+    restoreThought();
     thoughtText.textContent = message;
     gameOffer.hidden = true;
     companion.classList.remove("is-game-offer");
@@ -306,6 +325,15 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
 
   function showGameOffer(): void {
     window.clearTimeout(thoughtTimer);
+    const bounds = thought.getBoundingClientRect();
+    const left = Math.max(12, Math.min(bounds.left, window.innerWidth - bounds.width - 12));
+    const top = Math.max(12, Math.min(bounds.top, window.innerHeight - bounds.height - 12));
+    root.appendChild(thought);
+    thought.classList.add("is-floating-offer");
+    thought.classList.toggle("is-floating-right", companion.classList.contains("is-right-side"));
+    thought.classList.toggle("is-floating-near-top", companion.classList.contains("is-near-top"));
+    thought.style.left = `${left}px`;
+    thought.style.top = `${top}px`;
     thoughtText.textContent = copy.gamePrompt;
     gameOffer.hidden = false;
     companion.classList.add("is-speaking", "is-game-offer");
@@ -342,6 +370,11 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
       return;
     }
     scheduleIdleOffer();
+    if (!welcomeShown) {
+      welcomeShown = true;
+      window.sessionStorage.setItem("abyss-robot-welcome-shown", "true");
+      showThought(copy.welcomeLine);
+    }
     if (!prefersReducedMotion) roamFrame = window.requestAnimationFrame(roam);
   }
 
@@ -727,7 +760,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     if (!frameTime) frameTime = now;
     const elapsed = Math.min((now - frameTime) / 1000, .05);
     frameTime = now;
-    if ((!drag || !drag.grabbed) && !pinnedCorner && !gameOpen && !companion.classList.contains("is-game-offer")) {
+    if ((!drag || !drag.grabbed) && !pinnedCorner && !gameOpen) {
       const bounds = roamBounds();
       const size = dimensions();
       const centerX = x + size.width / 2;
@@ -763,7 +796,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
       }
       if (pointerOverButton) {
         curious = true;
-      } else if (hasPointer) {
+      } else if (hasPointer && !companion.classList.contains("is-game-offer")) {
         const awayX = centerX - pointerX;
         const awayY = centerY - pointerY;
         const distance = Math.hypot(awayX, awayY);
@@ -784,7 +817,6 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
               targetY = candidateY;
             }
           }
-          pauseUntil = now;
           evading = true;
         } else if (distance < 280) {
           curious = true;
@@ -794,26 +826,17 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
       companion.classList.toggle("is-evading", evading);
       companion.classList.toggle("is-curious", curious);
       updateFace();
-      if (!evading && wasEvading) chooseDestination(now);
-      if (pointerOverButton) pauseUntil = now;
-      if (now >= pauseUntil) {
-        const dx = targetX - x;
-        const dy = targetY - y;
-        const distance = Math.hypot(dx, dy);
-        const speed = evading ? 240 : 58;
-        const step = Math.min(distance, speed * elapsed);
-        if (distance < 2) {
-          setPosition(targetX, targetY);
-          companion.classList.remove("is-walking");
-          chooseDestination(now);
-        } else {
-          setPosition(x + dx / distance * step, y + dy / distance * step);
-          companion.classList.add("is-walking");
-        }
-      } else {
-        companion.classList.remove("is-walking", "is-evading", "is-curious");
-        updateFace();
+      if (!evading && wasEvading) chooseDestination();
+      if (Math.hypot(targetX - x, targetY - y) < 2) chooseDestination();
+      const dx = targetX - x;
+      const dy = targetY - y;
+      const distance = Math.hypot(dx, dy);
+      const speed = evading ? 240 : 58;
+      const step = Math.min(distance, speed * elapsed);
+      if (distance > 0) {
+        setPosition(x + dx / distance * step, y + dy / distance * step);
       }
+      companion.classList.add("is-walking");
     } else {
       companion.classList.remove("is-walking");
     }

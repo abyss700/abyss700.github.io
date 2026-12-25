@@ -157,6 +157,7 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     botCardLabel: "BOT LAYİHƏSİ",
     robot: {
       buttonLabel: "Balaca robota toxun",
+      welcomeLine: "Salam! Sənə necə kömək edə bilərəm?",
       dragLine: "Ay... özüm gəzirdim axı.",
       shakenLine: "Ay, başım fırlandı, eləmə!",
       collisionLines: ["Hop! Divara dəydim.", "Bu divar məni artıq tanıyır.", "Divar da bezdi, mən də."],
@@ -271,6 +272,7 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     botCardLabel: "BOT PROJESİ",
     robot: {
       buttonLabel: "Küçük robota dokun",
+      welcomeLine: "Merhaba! Sana nasıl yardımcı olabilirim?",
       dragLine: "Ah... kendi kendime geziyordum.",
       shakenLine: "Ay, başım döndü, yapma!",
       collisionLines: ["Hop! Duvara çarptım.", "Bu duvar artık beni tanıyor.", "Duvar da bıktı, ben de."],
@@ -385,6 +387,7 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     botCardLabel: "BOT PROJECT",
     robot: {
       buttonLabel: "Tap the little robot",
+      welcomeLine: "Hi! How can I help you?",
       dragLine: "Oh... I was exploring on my own.",
       shakenLine: "Whoa, I'm dizzy—please stop!",
       collisionLines: ["Boop! I bumped into a wall.", "This wall knows me by now.", "I think the wall and I need some space."],
