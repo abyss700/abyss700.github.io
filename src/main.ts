@@ -358,6 +358,12 @@ async function renderPage(path: string): Promise<void> {
   const app = document.querySelector<HTMLDivElement>("#app");
   if (!app) throw new Error("The page root element #app was not found.");
   const copy = localeCopy[language];
+  const homeDescription = document.getElementById("homeDescription");
+  if (homeDescription) homeDescription.textContent = copy.homeLandingText;
+  const homeHighlights = document.getElementById("homeHighlights");
+  if (homeHighlights) homeHighlights.textContent = copy.homeLandingHighlights;
+  const homeScrollHint = document.getElementById("homeScrollHint");
+  if (homeScrollHint) homeScrollHint.textContent = copy.homeLandingScroll;
   const projectId = path === "/bots/" ? new URLSearchParams(window.location.search).get("project") : null;
   const selectedBot = botProjects.find(bot =>
     bot.details !== undefined && (path === `/bots/${bot.id}/` || bot.id === projectId)

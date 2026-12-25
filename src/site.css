@@ -735,28 +735,30 @@ body {
   width: 58px;
   height: 58px;
   overflow: visible;
-  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .32));
+  filter: drop-shadow(0 0 8px rgba(151, 187, 238, .32)) drop-shadow(0 5px 8px rgba(0, 0, 0, .24));
   transform-box: fill-box;
   transform-origin: center;
+  transform: rotate(var(--ghost-lean, 0deg));
+  transition: transform .24s ease;
 }
 .robot-ghost {
   transform-box: fill-box;
   transform-origin: center;
-  animation: robotGhostIdle 2.8s ease-in-out infinite;
+  animation: robotGhostIdle 3.2s ease-in-out infinite;
 }
 .robot-ghost-body {
   fill: url(#robotGhostFill);
-  stroke: rgba(255, 244, 182, .48);
-  stroke-width: .5;
+  stroke: rgba(230, 239, 251, .78);
+  stroke-width: .9;
   opacity: .96;
 }
 .robot-ghost-aura {
-  fill: rgba(255, 208, 55, .38);
+  fill: rgba(132, 166, 207, .38);
   filter: url(#robotGhostBlur);
 }
 .robot-ghost-soft-highlight {
   fill: none;
-  stroke: rgba(255, 255, 225, .74);
+  stroke: rgba(248, 251, 255, .86);
   stroke-linecap: round;
   stroke-width: 1.25;
 }
@@ -774,10 +776,10 @@ body {
   animation: robotGhostBlink 6.4s ease-in-out infinite;
 }
 .robot-ghost-eye {
-  fill: #343941;
+  fill: #202a39;
 }
 .robot-ghost-eye-glint {
-  fill: rgba(236, 239, 242, .72);
+  fill: rgba(255, 255, 255, .92);
 }
 .robot-eye-white {
   fill: #f2f3f2;
@@ -797,11 +799,11 @@ body {
   transition: opacity .16s ease;
 }
 .robot-shadow {
-  fill: rgba(0, 0, 0, .42);
+  fill: rgba(91, 112, 143, .25);
   transition: transform .3s ease;
 }
 .robot-companion.is-walking .robot-ghost {
-  animation: robotGhostTravel .6s ease-in-out infinite alternate;
+  animation: robotGhostTravel .72s ease-in-out infinite alternate;
 }
 .robot-companion.is-bumped[data-squish="horizontal"] .robot-ghost {
   animation: robotSquishHorizontal .56s cubic-bezier(.2, .75, .3, 1);
@@ -1127,8 +1129,8 @@ body {
   display: none;
 }
 @keyframes robotGhostIdle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2px); }
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
 }
 @keyframes robotGhostLook {
   0%, 12%, 34%, 57%, 100% { transform: translate(0, 0); }
@@ -1143,8 +1145,8 @@ body {
   to { transform: rotate(360deg); }
 }
 @keyframes robotGhostTravel {
-  from { transform: translateY(1px); }
-  to { transform: translateY(-2px); }
+  from { transform: translateY(1px) rotate(-4deg) scaleX(.94); }
+  to { transform: translateY(-4px) rotate(4deg) scaleX(1.02); }
 }
 @keyframes robotSquishHorizontal {
   0%, 100% { transform: scale(1); }
@@ -1875,11 +1877,13 @@ body {
   }
 }
 .home-scene {
-  position: fixed;
-  z-index: 200;
-  inset: 0;
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
   overflow: hidden;
   isolation: isolate;
   background:
@@ -2050,36 +2054,6 @@ body {
     radial-gradient(circle at 52% 15%, #fff 0 1px, transparent 2px),
     radial-gradient(circle at 62% 83%, rgba(220, 222, 226, .95) 0 1.5px, transparent 2.5px);
 }
-.home-scene.is-opening {
-  cursor: wait;
-}
-.home-scene.is-opening .home-content {
-  animation: homeContentExit .56s ease-in both;
-}
-.home-scene.is-opening .home-light {
-  animation: homeLightBloom 1s ease-in both;
-}
-.home-scene.is-opening .home-sparkles {
-  animation: homeSparkleFlash .78s ease-out both;
-}
-@keyframes homeContentExit {
-  to {
-    opacity: 0;
-    filter: blur(9px);
-    transform: translateY(-26px) scale(.96);
-  }
-}
-@keyframes homeLightBloom {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(.02); }
-  18% { opacity: 1; transform: translate(-50%, -50%) scale(.9); }
-  58% { opacity: .9; transform: translate(-50%, -50%) scale(5.5); }
-  100% { opacity: 1; transform: translate(-50%, -50%) scale(11); }
-}
-@keyframes homeSparkleFlash {
-  0% { opacity: 0; transform: scale(.7); }
-  25% { opacity: 1; }
-  100% { opacity: .08; transform: scale(1.12); }
-}
 @keyframes homeScrollGuide {
   0%, 100% { opacity: .4; transform: scaleY(.72); }
   50% { opacity: .9; transform: scaleY(1); }
@@ -2154,11 +2128,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .home-scroll-hint::before {
     transition-duration: .01ms;
-    animation-duration: .01ms;
-  }
-  .home-scene.is-opening .home-content,
-  .home-scene.is-opening .home-light,
-  .home-scene.is-opening .home-sparkles {
     animation-duration: .01ms;
   }
 }

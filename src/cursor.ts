@@ -88,7 +88,6 @@ export function initCursor(): void {
     box.style.width = `${bounds.width}px`;
     box.style.height = `${bounds.height}px`;
     box.style.transform = `translate3d(${bounds.x}px, ${bounds.y}px, 0)`;
-    arrow.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${tilt}deg)`;
     const horizontalSpeed = x - previousX;
     const targetTilt = reducedMotion ? 0 : Math.max(-28, Math.min(28, horizontalSpeed * 1.6));
     tilt += (targetTilt - tilt) * .18;
