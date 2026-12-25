@@ -283,6 +283,9 @@ body {
 .site-page.is-main-page .site-grid {
   padding-top: clamp(44px, 5vw, 64px);
 }
+.site-page.is-main-page .site-sidebar {
+  padding-top: 240px;
+}
 .site-page.is-main-page .site-aside {
   padding-top: 240px;
 }
@@ -1472,6 +1475,9 @@ body {
   }
 }
 @media (max-width: 860px) {
+  .site-page.is-main-page .site-sidebar {
+    padding-top: 5px;
+  }
   .site-header {
     width: calc(100% - 40px);
     gap: 18px;

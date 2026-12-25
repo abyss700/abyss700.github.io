@@ -97,6 +97,26 @@ export function initCursor(): void {
       context.lineTo(end.x, end.y);
       context.stroke();
     }
+    if (points.length > 1) {
+      const end = points[points.length - 1];
+      const start = points[points.length - 2];
+      const speed = Math.hypot(end.x - start.x, end.y - start.y) / Math.max(end.time - start.time, 1);
+      const fade = Math.max(0, 1 - (now - end.time) / 180);
+      const intensity = Math.min(1, Math.max(0, (speed - .3) / 1.2)) * fade;
+      if (intensity > .01) {
+        context.save();
+        context.globalCompositeOperation = "screen";
+        const glow = context.createRadialGradient(x, y + 20, 0, x, y + 20, 42);
+        glow.addColorStop(0, `rgba(225, 233, 255, ${.28 * intensity})`);
+        glow.addColorStop(.45, `rgba(177, 195, 239, ${.12 * intensity})`);
+        glow.addColorStop(1, "rgba(177, 195, 239, 0)");
+        context.fillStyle = glow;
+        context.beginPath();
+        context.ellipse(x, y + 20, 38, 24, 0, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      }
+    }
   };
   function render(now: number): void {
     frame = 0;
@@ -115,15 +135,13 @@ export function initCursor(): void {
     } else {
       angle = (angle + 44 * elapsed) % 360;
     }
-    const startX = bounds.x;
-    const startY = bounds.y;
     const startWidth = bounds.width;
     const startHeight = bounds.height;
     const easing = reducedMotion ? 1 : 1 - Math.exp(-elapsed / .03);
-    bounds.x += (goal.x - bounds.x) * easing;
-    bounds.y += (goal.y - bounds.y) * easing;
     bounds.width += (goal.width - bounds.width) * easing;
     bounds.height += (goal.height - bounds.height) * easing;
+    bounds.x = x - bounds.width / 2;
+    bounds.y = y - bounds.height / 2;
     box.style.width = `${bounds.width}px`;
     box.style.height = `${bounds.height}px`;
     box.style.transform = `translate3d(${bounds.x}px, ${bounds.y}px, 0)`;
@@ -134,8 +152,7 @@ export function initCursor(): void {
     arrow.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${tilt}deg)`;
     previousX = x;
     if (!reducedMotion) drawTrail(now);
-    const easingPending = Math.abs(bounds.x - startX) + Math.abs(bounds.y - startY)
-      + Math.abs(bounds.width - startWidth) + Math.abs(bounds.height - startHeight) > .3;
+    const easingPending = Math.abs(bounds.width - startWidth) + Math.abs(bounds.height - startHeight) > .3;
     if (easingPending || (active && !reducedMotion) || (!reducedMotion && points.length > 1)) scheduleFrame();
   }
   const hide = () => {
