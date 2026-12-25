@@ -356,9 +356,12 @@ body {
   letter-spacing: 2.5px;
 }
 .main-intro-title {
+  display: flex;
+  justify-content: center;
+  width: 100%;
   margin: 0;
   color: #f5f6f9;
-  font-size: clamp(50px, 8vw, 70px);
+  font-size: clamp(50px, 7vw, 68px);
   font-weight: 800;
   letter-spacing: -.075em;
   line-height: .96;
@@ -366,6 +369,7 @@ body {
 }
 .main-intro-word {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: baseline;
   gap: .22em;
   white-space: nowrap;
