@@ -2358,10 +2358,6 @@ body {
   html.cursor-active * {
     cursor: none !important;
   }
-  html.cursor-dragging,
-  html.cursor-dragging * {
-    user-select: none !important;
-  }
   .cursor-trail,
   .cursor-box,
   .cursor-arrow {
@@ -2381,9 +2377,6 @@ body {
     z-index: 2147483645;
     filter: drop-shadow(0 0 5px rgba(220, 223, 229, .48));
     will-change: width, height, transform;
-  }
-  html.cursor-dragging .cursor-box {
-    filter: drop-shadow(0 0 8px rgba(235, 238, 245, .72));
   }
   .cursor-box i {
     position: absolute;
