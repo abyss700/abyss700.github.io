@@ -175,10 +175,17 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     const bounds = screenBounds();
     return { ...bounds, minY: Math.min(88, bounds.maxY) };
   };
+  const escapeDirections: Array<[number, number]> = [
+    [0, -1], [1, 0], [0, 1], [-1, 0],
+    [.707, -.707], [.707, .707], [-.707, .707], [-.707, -.707]
+  ];
   let x = screenBounds().minX;
   let y = screenBounds().maxY;
   let targetX = x;
   let targetY = y;
+  let pointerX = -1000;
+  let pointerY = -1000;
+  let hasPointer = false;
 
   function setPosition(nextX: number, nextY: number): void {
     x = nextX;
@@ -580,11 +587,25 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
   window.addEventListener("touchstart", handleActivity, { passive: true });
   let lastPointerActivity = 0;
   window.addEventListener("pointermove", event => {
+    if (event.pointerType === "mouse") {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      hasPointer = true;
+    }
     if (isRobotInterface(event.target)) return;
     const now = performance.now();
     if (now - lastPointerActivity < 900) return;
     lastPointerActivity = now;
     registerActivity();
+  }, { passive: true });
+  window.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "mouse") return;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    hasPointer = true;
+  }, { passive: true });
+  window.addEventListener("pointerout", event => {
+    if (event.pointerType === "mouse" && !event.relatedTarget) hasPointer = false;
   }, { passive: true });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) window.clearTimeout(idleTimer);
@@ -596,11 +617,45 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     const elapsed = Math.min((now - frameTime) / 1000, .05);
     frameTime = now;
     if (!drag && !gameOpen && !companion.classList.contains("is-game-offer")) {
+      const bounds = roamBounds();
+      const size = dimensions();
+      const centerX = x + size.width / 2;
+      const centerY = y + size.height / 2;
+      let evading = false;
+      if (hasPointer) {
+        const awayX = centerX - pointerX;
+        const awayY = centerY - pointerY;
+        const distance = Math.hypot(awayX, awayY);
+        if (distance < 165) {
+          const directDirection: [number, number] = distance > 1
+            ? [awayX / distance, awayY / distance]
+            : [1, 0];
+          let bestDistance = distance;
+          targetX = x;
+          targetY = y;
+          for (const [directionX, directionY] of [directDirection, ...escapeDirections]) {
+            const candidateX = Math.max(bounds.minX, Math.min(bounds.maxX, x + directionX * 210));
+            const candidateY = Math.max(bounds.minY, Math.min(bounds.maxY, y + directionY * 210));
+            const candidateDistance = Math.hypot(candidateX + size.width / 2 - pointerX, candidateY + size.height / 2 - pointerY);
+            if (candidateDistance > bestDistance) {
+              bestDistance = candidateDistance;
+              targetX = candidateX;
+              targetY = candidateY;
+            }
+          }
+          pauseUntil = now;
+          evading = true;
+        }
+      }
+      const wasEvading = companion.classList.contains("is-evading");
+      companion.classList.toggle("is-evading", evading);
+      if (!evading && wasEvading) chooseDestination(now);
       if (now >= pauseUntil) {
         const dx = targetX - x;
         const dy = targetY - y;
         const distance = Math.hypot(dx, dy);
-        const step = Math.min(distance, 38 * elapsed);
+        const speed = evading ? 180 : 58;
+        const step = Math.min(distance, speed * elapsed);
         if (distance < 2) {
           setPosition(targetX, targetY);
           companion.classList.remove("is-walking");
@@ -611,6 +666,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
         }
       } else {
         companion.classList.remove("is-walking");
+        companion.classList.remove("is-evading");
       }
     } else {
       companion.classList.remove("is-walking");

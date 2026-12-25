@@ -38,6 +38,7 @@ export function initCursor(): void {
   let active = false;
   let pressed = false;
   let frame = 0;
+  let lastFrameTime = 0;
 
   const resizeTrail = () => {
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -47,6 +48,19 @@ export function initCursor(): void {
   };
   const scheduleFrame = () => {
     if (!frame) frame = window.requestAnimationFrame(render);
+  };
+  const trackPointer = (clientX: number, clientY: number, addTrailPoint: boolean) => {
+    x = clientX;
+    y = clientY;
+    if (!active) {
+      active = true;
+      previousX = x;
+      bounds.x = x - bounds.width / 2;
+      bounds.y = y - bounds.height / 2;
+      root.classList.add("cursor-active");
+    }
+    if (addTrailPoint && !reducedMotion) points.push({ x, y, time: performance.now() });
+    scheduleFrame();
   };
   const drawTrail = (now: number) => {
     for (let index = points.length - 1; index >= 0; index--) {
@@ -71,6 +85,8 @@ export function initCursor(): void {
   };
   function render(now: number): void {
     frame = 0;
+    const elapsed = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, .05) : 1 / 60;
+    lastFrameTime = now;
     const target = document.elementFromPoint(x, y)?.closest("a, button, [role='button'], [role='switch'], input, select, textarea");
     root.classList.toggle("cursor-link", Boolean(target));
     const rect = target?.getBoundingClientRect();
@@ -80,15 +96,16 @@ export function initCursor(): void {
     if (reducedMotion) {
       angle = Math.round(angle / 180) * 180;
     } else if (target) {
-      angle += (Math.round(angle / 180) * 180 - angle) * .25;
+      const targetAngle = Math.round(angle / 180) * 180;
+      angle += (targetAngle - angle) * (1 - Math.exp(-14 * elapsed));
     } else {
-      angle += 1.4;
+      angle = (angle + 44 * elapsed) % 360;
     }
     const startX = bounds.x;
     const startY = bounds.y;
     const startWidth = bounds.width;
     const startHeight = bounds.height;
-    const easing = reducedMotion ? 1 : .22;
+    const easing = reducedMotion ? 1 : 1 - Math.exp(-elapsed / .045);
     bounds.x += (goal.x - bounds.x) * easing;
     bounds.y += (goal.y - bounds.y) * easing;
     bounds.width += (goal.width - bounds.width) * easing;
@@ -113,6 +130,7 @@ export function initCursor(): void {
     points.length = 0;
     if (frame) window.cancelAnimationFrame(frame);
     frame = 0;
+    lastFrameTime = 0;
     context.clearRect(0, 0, window.innerWidth, window.innerHeight);
     root.classList.remove("cursor-active", "cursor-link", "cursor-pressed");
   };
@@ -156,20 +174,11 @@ export function initCursor(): void {
   window.addEventListener("scroll", scheduleFrame, { passive: true });
   window.addEventListener("pointermove", event => {
     if (event.pointerType !== "mouse") return;
-    x = event.clientX;
-    y = event.clientY;
-    if (!active) {
-      active = true;
-      previousX = x;
-      bounds.x = x - bounds.width / 2;
-      bounds.y = y - bounds.height / 2;
-      root.classList.add("cursor-active");
-    }
-    if (!reducedMotion) points.push({ x, y, time: performance.now() });
-    scheduleFrame();
+    trackPointer(event.clientX, event.clientY, true);
   }, { passive: true });
   window.addEventListener("pointerdown", event => {
     if (event.pointerType !== "mouse") return;
+    trackPointer(event.clientX, event.clientY, false);
     pressed = true;
     root.classList.add("cursor-pressed");
     if (!reducedMotion) burst();
@@ -177,6 +186,7 @@ export function initCursor(): void {
   }, { passive: true });
   window.addEventListener("pointerup", event => {
     if (event.pointerType !== "mouse") return;
+    trackPointer(event.clientX, event.clientY, false);
     pressed = false;
     root.classList.remove("cursor-pressed");
     scheduleFrame();

@@ -292,30 +292,31 @@ body {
   animation: pageReveal .45s ease both;
 }
 .main-intro {
-  margin: 0 0 36px;
-  padding: 0 0 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, .09);
+  max-width: 640px;
+  margin: 0 auto 34px;
+  padding: 12px 12px 4px;
+  text-align: center;
 }
 .main-intro-title {
-  margin: 0 0 8px;
+  margin: 0 0 9px;
   color: #f5f6f9;
-  font-size: clamp(24px, 3vw, 32px);
-  font-weight: 500;
-  letter-spacing: .12em;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 600;
+  letter-spacing: .14em;
 }
 .main-intro-description {
-  max-width: 560px;
-  margin: 0;
+  max-width: 520px;
+  margin: 0 auto;
   color: rgba(205, 211, 224, .66);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.7;
 }
 .main-intro-highlights {
-  margin: 13px 0 0;
+  margin: 14px 0 0;
   color: rgba(218, 220, 225, .48);
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 1.1px;
+  letter-spacing: 1.3px;
 }
 .page-heading {
   margin-bottom: 46px;
@@ -717,7 +718,7 @@ body {
   left: 0;
   display: grid;
   width: 68px;
-  height: 68px;
+  height: 82px;
   place-items: center;
   will-change: transform;
 }
@@ -818,6 +819,12 @@ body {
 }
 .robot-companion.is-walking .robot-ghost {
   animation: robotGhostTravel .6s ease-in-out infinite alternate;
+}
+.robot-companion.is-evading .robot-ghost {
+  animation: robotGhostEscape .34s cubic-bezier(.25, .75, .35, 1) infinite alternate;
+}
+.robot-companion.is-evading .robot-shadow {
+  transform: scaleX(.68);
 }
 .robot-companion.is-bumped[data-squish="horizontal"] .robot-ghost {
   animation: robotSquishHorizontal .56s cubic-bezier(.2, .75, .3, 1);
@@ -1145,6 +1152,10 @@ body {
 @keyframes robotGhostTravel {
   from { transform: translateY(1px); }
   to { transform: translateY(-2px); }
+}
+@keyframes robotGhostEscape {
+  from { transform: translateY(2px) rotate(-5deg) scaleX(.92); }
+  to { transform: translateY(-4px) rotate(5deg) scaleX(1.02); }
 }
 @keyframes robotSquishHorizontal {
   0%, 100% { transform: scale(1); }
