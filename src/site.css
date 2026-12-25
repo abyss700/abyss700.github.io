@@ -25,26 +25,6 @@ body {
   margin: 0 auto;
   border-bottom: 1px solid rgba(255, 255, 255, .09);
 }
-html.home-page .site-page {
-  overflow: visible;
-  padding-top: 82px;
-}
-html.home-page .site-header {
-  position: fixed;
-  top: 12px;
-  left: 50%;
-  z-index: 120;
-  width: min(1120px, calc(100% - 32px));
-  min-height: 60px;
-  margin: 0;
-  padding: 8px 14px;
-  border: 1px solid rgba(255, 255, 255, .12);
-  border-radius: 999px;
-  background: rgba(12, 14, 20, .82);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, .24);
-  backdrop-filter: blur(16px);
-  transform: translateX(-50%);
-}
 .brand {
   display: inline-flex;
   align-items: center;
@@ -753,39 +733,30 @@ html.home-page .site-header {
 .robot-illustration {
   display: block;
   width: 58px;
-  height: 72px;
+  height: 58px;
   overflow: visible;
-  filter: drop-shadow(0 0 8px rgba(151, 187, 238, .32)) drop-shadow(0 5px 8px rgba(0, 0, 0, .24));
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .32));
   transform-box: fill-box;
   transform-origin: center;
-  transform: rotate(var(--ghost-lean, 0deg));
-  transition: transform .24s ease;
 }
 .robot-ghost {
   transform-box: fill-box;
   transform-origin: center;
-  animation: robotGhostIdle 3.2s ease-in-out infinite;
+  animation: robotGhostIdle 2.8s ease-in-out infinite;
 }
 .robot-ghost-body {
   fill: url(#robotGhostFill);
-  stroke: rgba(230, 239, 251, .78);
-  stroke-width: .9;
+  stroke: rgba(255, 244, 182, .48);
+  stroke-width: .5;
   opacity: .96;
 }
-.robot-ghost-limbs {
-  fill: none;
-  stroke: rgba(192, 211, 239, .86);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 .robot-ghost-aura {
-  fill: rgba(132, 166, 207, .38);
+  fill: rgba(255, 208, 55, .38);
   filter: url(#robotGhostBlur);
 }
 .robot-ghost-soft-highlight {
   fill: none;
-  stroke: rgba(248, 251, 255, .86);
+  stroke: rgba(255, 255, 225, .74);
   stroke-linecap: round;
   stroke-width: 1.25;
 }
@@ -800,16 +771,13 @@ html.home-page .site-header {
 .robot-ghost-eye-blink {
   transform-box: fill-box;
   transform-origin: center;
-  transition: transform 110ms ease-in-out;
-}
-.robot-ghost-eye-blink.is-blinking {
-  transform: scaleY(.08);
+  animation: robotGhostBlink 6.4s ease-in-out infinite;
 }
 .robot-ghost-eye {
-  fill: #202a39;
+  fill: #343941;
 }
 .robot-ghost-eye-glint {
-  fill: rgba(255, 255, 255, .92);
+  fill: rgba(236, 239, 242, .72);
 }
 .robot-eye-white {
   fill: #f2f3f2;
@@ -817,12 +785,23 @@ html.home-page .site-header {
 .robot-pupil {
   fill: #141619;
 }
+.robot-mouth {
+  fill: none;
+  stroke: #363b43;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+.robot-surprised-mouth {
+  fill: #30353d;
+  opacity: 0;
+  transition: opacity .16s ease;
+}
 .robot-shadow {
-  fill: rgba(91, 112, 143, .25);
+  fill: rgba(0, 0, 0, .42);
   transition: transform .3s ease;
 }
 .robot-companion.is-walking .robot-ghost {
-  animation: robotGhostTravel .72s ease-in-out infinite alternate;
+  animation: robotGhostTravel .6s ease-in-out infinite alternate;
 }
 .robot-companion.is-bumped[data-squish="horizontal"] .robot-ghost {
   animation: robotSquishHorizontal .56s cubic-bezier(.2, .75, .3, 1);
@@ -833,8 +812,20 @@ html.home-page .site-header {
 .robot-companion.is-bumped .robot-shadow {
   transform: scaleX(.82);
 }
+.robot-companion.is-scared .robot-mouth {
+  opacity: 0;
+}
+.robot-companion.is-scared .robot-surprised-mouth {
+  opacity: 1;
+}
 .robot-companion.is-dizzy .robot-ghost-eyes {
   animation: robotGhostEyeSpin .45s linear infinite;
+}
+.robot-companion.is-dizzy .robot-mouth {
+  opacity: 0;
+}
+.robot-companion.is-dizzy .robot-surprised-mouth {
+  opacity: 1;
 }
 .robot-companion.is-celebrating .robot-shadow {
   transform: scaleX(.72);
@@ -1136,20 +1127,24 @@ html.home-page .site-header {
   display: none;
 }
 @keyframes robotGhostIdle {
-  0%, 100% { transform: translateY(0) rotate(-1deg); }
-  50% { transform: translateY(-5px) rotate(1deg); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
 }
 @keyframes robotGhostLook {
   0%, 12%, 34%, 57%, 100% { transform: translate(0, 0); }
   20%, 27% { transform: translate(1px, .3px); }
   72%, 79% { transform: translate(-.8px, -.2px); }
 }
+@keyframes robotGhostBlink {
+  0%, 17%, 18%, 78%, 79%, 100% { transform: scaleY(1); }
+  17.4%, 17.9%, 78.4%, 78.9% { transform: scaleY(.08); }
+}
 @keyframes robotGhostEyeSpin {
   to { transform: rotate(360deg); }
 }
 @keyframes robotGhostTravel {
-  from { transform: translateY(1px) rotate(-4deg) scaleX(.94); }
-  to { transform: translateY(-4px) rotate(4deg) scaleX(1.02); }
+  from { transform: translateY(1px); }
+  to { transform: translateY(-2px); }
 }
 @keyframes robotSquishHorizontal {
   0%, 100% { transform: scale(1); }
@@ -1871,24 +1866,20 @@ html.home-page .site-header {
 @media (prefers-reduced-motion: reduce) {
   .robot-ghost,
   .robot-ghost-eyes,
+  .robot-ghost-eye-blink,
   .robot-companion.is-dizzy .robot-ghost-eyes,
   .robot-hearts span,
   .robot-companion.is-speaking .robot-thought {
     animation: none;
     transition-duration: .01ms;
   }
-  .robot-ghost-eye-blink {
-    transition: none;
-  }
 }
 .home-scene {
-  position: relative;
-  z-index: 1;
+  position: fixed;
+  z-index: 200;
+  inset: 0;
   display: grid;
   place-items: center;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
   overflow: hidden;
   isolation: isolate;
   background:
@@ -1897,45 +1888,6 @@ html.home-page .site-header {
     #030406;
   color: #f5f7fb;
   font-family: "Outfit", "Segoe UI", sans-serif;
-}
-html.home-page .home-scene {
-  min-height: 100vh;
-  min-height: 100svh;
-}
-@media (min-width: 861px) {
-  html.home-page .site-header .menu-panel {
-    position: static;
-    display: flex;
-    flex: 1;
-    align-items: center;
-    gap: 18px;
-    width: auto;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    backdrop-filter: none;
-  }
-  html.home-page .site-header .site-nav {
-    flex: 1;
-    flex-direction: row;
-    justify-content: flex-end;
-    gap: 4px;
-  }
-  html.home-page .site-header .menu-setting-row:first-of-type {
-    display: flex;
-    align-items: center;
-    padding: 0;
-    border: 0;
-  }
-  html.home-page .site-header .menu-setting-row:first-of-type > span,
-  html.home-page .site-header .menu-setting-row:nth-of-type(2),
-  html.home-page .site-header .menu-setting-hint,
-  html.home-page .site-header .menu-extra,
-  html.home-page .site-header .menu-toggle {
-    display: none;
-  }
 }
 .home-orbit {
   position: absolute;
@@ -2029,6 +1981,25 @@ html.home-page .home-scene {
   box-shadow: 0 0 12px rgba(226, 228, 233, .24);
   content: "";
 }
+.home-highlights {
+  position: absolute;
+  z-index: 2;
+  bottom: 88px;
+  left: 50%;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 8px 14px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(220, 223, 229, .12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .025);
+  color: rgba(218, 220, 225, .55);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.15px;
+  text-align: center;
+  text-wrap: balance;
+}
 .home-scroll-hint {
   position: absolute;
   z-index: 2;
@@ -2049,6 +2020,65 @@ html.home-page .home-scene {
   background: linear-gradient(to bottom, transparent, rgba(218, 220, 225, .62));
   animation: homeScrollGuide 1.7s ease-in-out infinite;
   content: "";
+}
+.home-light,
+.home-sparkles {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.home-light {
+  z-index: 4;
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: min(42vmax, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, rgba(248, 249, 251, .98) 8%, rgba(224, 226, 230, .78) 23%, rgba(167, 171, 180, .28) 43%, transparent 70%);
+  filter: blur(4px);
+  transform: translate(-50%, -50%) scale(.02);
+}
+.home-sparkles {
+  background-image:
+    radial-gradient(circle at 18% 24%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 28% 72%, rgba(224, 226, 230, .95) 0 1px, transparent 2px),
+    radial-gradient(circle at 74% 21%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 82% 66%, rgba(206, 209, 216, .92) 0 1px, transparent 2px),
+    radial-gradient(circle at 52% 15%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 62% 83%, rgba(220, 222, 226, .95) 0 1.5px, transparent 2.5px);
+}
+.home-scene.is-opening {
+  cursor: wait;
+}
+.home-scene.is-opening .home-content {
+  animation: homeContentExit .56s ease-in both;
+}
+.home-scene.is-opening .home-light {
+  animation: homeLightBloom 1s ease-in both;
+}
+.home-scene.is-opening .home-sparkles {
+  animation: homeSparkleFlash .78s ease-out both;
+}
+@keyframes homeContentExit {
+  to {
+    opacity: 0;
+    filter: blur(9px);
+    transform: translateY(-26px) scale(.96);
+  }
+}
+@keyframes homeLightBloom {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.02); }
+  18% { opacity: 1; transform: translate(-50%, -50%) scale(.9); }
+  58% { opacity: .9; transform: translate(-50%, -50%) scale(5.5); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(11); }
+}
+@keyframes homeSparkleFlash {
+  0% { opacity: 0; transform: scale(.7); }
+  25% { opacity: 1; }
+  100% { opacity: .08; transform: scale(1.12); }
 }
 @keyframes homeScrollGuide {
   0%, 100% { opacity: .4; transform: scaleY(.72); }
@@ -2072,6 +2102,11 @@ html.home-page .home-scene {
   }
   .home-scroll-hint {
     bottom: 22px;
+  }
+  .home-highlights {
+    bottom: 76px;
+    font-size: 8px;
+    letter-spacing: .9px;
   }
 }
 @media (max-height: 500px) {
@@ -2107,6 +2142,10 @@ html.home-page .home-scene {
   .home-scroll-hint {
     bottom: 10px;
   }
+  .home-highlights {
+    bottom: 52px;
+    padding: 6px 10px;
+  }
   .home-scroll-hint::before {
     height: 10px;
     margin-bottom: 4px;
@@ -2115,6 +2154,11 @@ html.home-page .home-scene {
 @media (prefers-reduced-motion: reduce) {
   .home-scroll-hint::before {
     transition-duration: .01ms;
+    animation-duration: .01ms;
+  }
+  .home-scene.is-opening .home-content,
+  .home-scene.is-opening .home-light,
+  .home-scene.is-opening .home-sparkles {
     animation-duration: .01ms;
   }
 }

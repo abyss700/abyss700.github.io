@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="az" class="no-js home-page">
+<html lang="az">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,7 +29,7 @@
   <title>ABYSS — Beyond the Darkness</title>
 </head>
 <body>
-  <main class="home-scene" id="homeHero">
+  <main class="home-scene" id="scene">
     <div class="home-orbit home-orbit-outer" aria-hidden="true"></div>
     <div class="home-orbit home-orbit-inner" aria-hidden="true"></div>
     <section class="home-content" aria-labelledby="homeTitle">
@@ -40,9 +40,13 @@
       <h1 class="home-title" id="homeTitle">ABYSS</h1>
       <p class="home-description" id="homeDescription">Discord botları və rəqəmsal layihələr üçün qaranlığın içində yeni bir məkan.</p>
     </section>
+    <p class="home-highlights" id="homeHighlights">BOTLAR · VEB LAYİHƏLƏRİ · AVTOMATLAŞDIRMA</p>
     <p class="home-scroll-hint" id="homeScrollHint">Dərinliyə enmək üçün aşağı sürüşdür</p>
+    <div class="home-light" aria-hidden="true"></div>
+    <div class="home-sparkles" aria-hidden="true"></div>
+    <div class="click-flash" id="clickFlash"></div>
+    <div class="heart-particles" id="heartParticles" aria-hidden="true"></div>
   </main>
-  <div id="app"></div>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

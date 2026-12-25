@@ -32,32 +32,33 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
     </div>
     <div class="robot-hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div>
     <button class="robot-button" id="robotButton" type="button" aria-label="${copy.buttonLabel}">
-      <svg class="robot-illustration" viewBox="0 0 64 78" aria-hidden="true">
-        <ellipse cx="32" cy="72" rx="18" ry="3" class="robot-shadow"/>
+      <svg class="robot-illustration" viewBox="0 0 64 64" aria-hidden="true">
+        <ellipse cx="32" cy="60" rx="19" ry="3" class="robot-shadow"/>
         <defs>
-          <radialGradient id="robotGhostFill" cx="36%" cy="16%" r="92%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity=".98"/>
-            <stop offset="32%" stop-color="#dce8f8" stop-opacity=".96"/>
-            <stop offset="72%" stop-color="#8fa9cc" stop-opacity=".9"/>
-            <stop offset="100%" stop-color="#627b9f" stop-opacity=".8"/>
+          <radialGradient id="robotGhostFill" cx="36%" cy="20%" r="84%">
+            <stop offset="0%" stop-color="#fff8c7" stop-opacity=".98"/>
+            <stop offset="34%" stop-color="#ffe269" stop-opacity=".96"/>
+            <stop offset="72%" stop-color="#edb91c" stop-opacity=".9"/>
+            <stop offset="100%" stop-color="#b77c13" stop-opacity=".84"/>
           </linearGradient>
           <filter id="robotGhostBlur" x="-30%" y="-25%" width="160%" height="160%">
             <feGaussianBlur stdDeviation="3"/>
           </filter>
         </defs>
         <g class="robot-ghost">
-          <path d="M11 33c-7 0-9 9-4 13 3 2 6 1 8-1m38-12c7 0 9 9 4 13-3 2-6 1-8-1M22 58c-3 4-4 8-2 11 3-1 5-4 6-7m16-4c3 4 4 8 2 11-3-1-5-4-6-7" class="robot-ghost-limbs"/>
-          <path d="M32 5C18.5 5 8 16.2 8 31v21c0 3 3.4 4.7 5.8 2.8l2.2-1.7c1.4-1.1 3.4-.8 4.5.7l2 2.8c1.4 2 4.3 2.1 5.8.2l1.6-2c1.2-1.5 3.3-1.5 4.5 0l1.7 2c1.5 1.9 4.3 1.8 5.7-.2l2.1-2.9c1.1-1.5 3.1-1.8 4.6-.7l2.1 1.7c2.4 1.9 5.8.2 5.8-2.8V31C56 16.2 45.5 5 32 5Z" class="robot-ghost-aura"/>
-          <path d="M32 5C18.5 5 8 16.2 8 31v21c0 3 3.4 4.7 5.8 2.8l2.2-1.7c1.4-1.1 3.4-.8 4.5.7l2 2.8c1.4 2 4.3 2.1 5.8.2l1.6-2c1.2-1.5 3.3-1.5 4.5 0l1.7 2c1.5 1.9 4.3 1.8 5.7-.2l2.1-2.9c1.1-1.5 3.1-1.8 4.6-.7l2.1 1.7c2.4 1.9 5.8.2 5.8-2.8V31C56 16.2 45.5 5 32 5Z" class="robot-ghost-body"/>
-          <path d="M10 29C11.3 15.6 20.4 7 32 7" class="robot-ghost-soft-highlight"/>
+          <path d="M32 5C19.8 5 10 15.3 10 28.2V45c0 3.2 3.8 4.8 6.2 2.6l1.6-1.4c1.4-1.2 3.6-.9 4.7.6l1.6 2.1c1.4 1.9 4.3 1.9 5.8.1l1.2-1.4c1.1-1.3 3.2-1.3 4.4 0l1.2 1.4c1.5 1.7 4.3 1.6 5.7-.2l1.6-2.2c1.1-1.5 3.3-1.7 4.7-.5l1.1.9c1.8 1.7 4.7.3 4.7-2.3V28.2C54 15.3 44.2 5 32 5Z" class="robot-ghost-aura"/>
+          <path d="M32 5C19.8 5 10 15.3 10 28.2V45c0 3.2 3.8 4.8 6.2 2.6l1.6-1.4c1.4-1.2 3.6-.9 4.7.6l1.6 2.1c1.4 1.9 4.3 1.9 5.8.1l1.2-1.4c1.1-1.3 3.2-1.3 4.4 0l1.2 1.4c1.5 1.7 4.3 1.6 5.7-.2l1.6-2.2c1.1-1.5 3.3-1.7 4.7-.5l1.1.9c1.8 1.7 4.7.3 4.7-2.3V28.2C54 15.3 44.2 5 32 5Z" class="robot-ghost-body"/>
+          <path d="M11 28c1.2-12.5 10-21 21-21" class="robot-ghost-soft-highlight"/>
           <g class="robot-ghost-face">
             <g class="robot-ghost-eyes">
               <g class="robot-ghost-eye-blink">
-                <ellipse cx="23" cy="32" rx="2.4" ry="3.3" class="robot-ghost-eye"/>
-                <ellipse cx="41" cy="32" rx="2.4" ry="3.3" class="robot-ghost-eye"/>
-                <circle cx="23.8" cy="31" r=".7" class="robot-ghost-eye-glint"/>
-                <circle cx="41.8" cy="31" r=".7" class="robot-ghost-eye-glint"/>
+                <ellipse cx="23" cy="29" rx="1.8" ry="2.6" class="robot-ghost-eye"/>
+                <ellipse cx="41" cy="29" rx="1.8" ry="2.6" class="robot-ghost-eye"/>
+                <circle cx="23.6" cy="28.4" r=".55" class="robot-ghost-eye-glint"/>
+                <circle cx="41.6" cy="28.4" r=".55" class="robot-ghost-eye-glint"/>
               </g>
+              <path d="M30 39q2 1.2 4 0" class="robot-mouth"/>
+              <ellipse cx="32" cy="39" rx="1.5" ry="2" class="robot-surprised-mouth"/>
             </g>
           </g>
         </g>
@@ -92,7 +93,6 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
   };
   const companion = required<HTMLElement>("#robotCompanion");
   const button = required<HTMLButtonElement>("#robotButton");
-  const eyeBlink = required<SVGGElement>(".robot-ghost-eye-blink");
   const thoughtText = required<HTMLElement>("#robotThoughtText");
   const gameOffer = required<HTMLDivElement>("#robotGameOffer");
   const gameYes = required<HTMLButtonElement>("#robotGameYes");
@@ -128,7 +128,6 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
   let animationTimer = 0;
   let bumpTimer = 0;
   let dizzyTimer = 0;
-  let blinkTimer = 0;
   let frameTime = 0;
   let pauseUntil = performance.now() + 900;
   let collisionAt = 0;
@@ -173,24 +172,19 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
   let y = screenBounds().maxY;
   let targetX = x;
   let targetY = y;
-  let velocityX = 0;
-  let velocityY = 0;
-  let pointerX = -1000;
-  let pointerY = -1000;
 
   function setPosition(nextX: number, nextY: number): void {
     x = nextX;
     y = nextY;
     companion.classList.toggle("is-right-side", x + dimensions().width / 2 > window.innerWidth / 2);
     companion.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    companion.style.setProperty("--ghost-lean", `${Math.max(-18, Math.min(18, velocityX * .12))}deg`);
   }
 
   function chooseDestination(now = performance.now()): void {
     const bounds = roamBounds();
     targetX = bounds.minX + Math.random() * Math.max(0, bounds.maxX - bounds.minX);
     targetY = bounds.minY + Math.random() * Math.max(0, bounds.maxY - bounds.minY);
-    pauseUntil = now + 250 + Math.random() * 300;
+    pauseUntil = now + 650 + Math.random() * 900;
   }
 
   function clearThought(): void {
@@ -207,15 +201,6 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     companion.classList.remove("is-game-offer");
     companion.classList.add("is-speaking");
     thoughtTimer = window.setTimeout(() => companion.classList.remove("is-speaking"), 15000);
-  }
-
-  function scheduleGhostBlink(): void {
-    if (prefersReducedMotion || companion.classList.contains("is-hidden")) return;
-    blinkTimer = window.setTimeout(() => {
-      eyeBlink.classList.add("is-blinking");
-      window.setTimeout(() => eyeBlink.classList.remove("is-blinking"), 110);
-      scheduleGhostBlink();
-    }, 2600 + Math.random() * 3000);
   }
 
   function showDizzyReaction(): void {
@@ -255,18 +240,13 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     if (!visible) {
       window.clearTimeout(idleTimer);
       window.clearTimeout(dizzyTimer);
-      window.clearTimeout(blinkTimer);
       offerShownForIdle = false;
       companion.classList.remove("is-dizzy");
-      eyeBlink.classList.remove("is-blinking");
       clearThought();
-      velocityX = 0;
-      velocityY = 0;
       window.cancelAnimationFrame(roamFrame);
       return;
     }
     scheduleIdleOffer();
-    scheduleGhostBlink();
     if (!prefersReducedMotion) roamFrame = window.requestAnimationFrame(roam);
   }
 
@@ -355,8 +335,6 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     if (!wasDizzy && !companion.classList.contains("is-scared") && performance.now() - collisionAt > 850) {
       showThought(copy.dragLine);
     }
-    velocityX = 0;
-    velocityY = 0;
     chooseDestination();
   }
 
@@ -595,20 +573,12 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
   window.addEventListener("touchstart", handleActivity, { passive: true });
   let lastPointerActivity = 0;
   window.addEventListener("pointermove", event => {
-    if (event.pointerType === "mouse") {
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-    }
     if (isRobotInterface(event.target)) return;
     const now = performance.now();
     if (now - lastPointerActivity < 900) return;
     lastPointerActivity = now;
     registerActivity();
   }, { passive: true });
-  document.documentElement.addEventListener("mouseleave", () => {
-    pointerX = -1000;
-    pointerY = -1000;
-  });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) window.clearTimeout(idleTimer);
     else registerActivity();
@@ -623,43 +593,16 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
         const dx = targetX - x;
         const dy = targetY - y;
         const distance = Math.hypot(dx, dy);
-        if (distance < 10) {
+        const step = Math.min(distance, 38 * elapsed);
+        if (distance < 2) {
           setPosition(targetX, targetY);
-          velocityX = 0;
-          velocityY = 0;
           companion.classList.remove("is-walking");
           chooseDestination(now);
         } else {
-          let desiredX = dx / distance * 72;
-          let desiredY = dy / distance * 72;
-          const centerX = x + dimensions().width / 2;
-          const centerY = y + dimensions().height / 2;
-          const awayX = centerX - pointerX;
-          const awayY = centerY - pointerY;
-          const pointerDistance = Math.hypot(awayX, awayY);
-          if (pointerDistance < 150 && pointerDistance > 0) {
-            const push = (150 - pointerDistance) / 150 * 110;
-            desiredX += awayX / pointerDistance * push;
-            desiredY += awayY / pointerDistance * push;
-          }
-          const easing = 1 - Math.exp(-4.5 * elapsed);
-          velocityX += (desiredX - velocityX) * easing;
-          velocityY += (desiredY - velocityY) * easing;
-          const speed = Math.hypot(velocityX, velocityY);
-          const step = Math.min(distance, speed * elapsed);
-          if (speed > 0) {
-            const bounds = screenBounds();
-            const nextX = Math.max(bounds.minX, Math.min(bounds.maxX, x + velocityX / speed * step));
-            const nextY = Math.max(bounds.minY, Math.min(bounds.maxY, y + velocityY / speed * step));
-            if (nextX === bounds.minX || nextX === bounds.maxX) velocityX *= -.28;
-            if (nextY === bounds.minY || nextY === bounds.maxY) velocityY *= -.28;
-            setPosition(nextX, nextY);
-          }
+          setPosition(x + dx / distance * step, y + dy / distance * step);
           companion.classList.add("is-walking");
         }
       } else {
-        velocityX *= Math.exp(-5 * elapsed);
-        velocityY *= Math.exp(-5 * elapsed);
         companion.classList.remove("is-walking");
       }
     } else {

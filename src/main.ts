@@ -262,6 +262,45 @@ function initLanding(): void {
     enterButton?.click();
   });
 }
+function initHomeLanding(): void {
+  const scene = document.querySelector<HTMLElement>(".home-scene");
+  const description = document.getElementById("homeDescription");
+  const highlights = document.getElementById("homeHighlights");
+  const scrollHint = document.getElementById("homeScrollHint");
+  if (!scene || !description || !highlights || !scrollHint) {
+    throw new Error("The Abyss home screen could not be initialized.");
+  }
+  const copy = localeCopy[language];
+  document.documentElement.lang = language;
+  description.textContent = copy.homeLandingText;
+  highlights.textContent = copy.homeLandingHighlights;
+  scrollHint.textContent = copy.homeLandingScroll;
+  let opening = false;
+  let touchStartY: number | null = null;
+  const openMain = () => {
+    if (opening) return;
+    opening = true;
+    scene.classList.add("is-opening");
+    const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1050;
+    window.setTimeout(() => window.location.assign("/main/"), duration);
+  };
+  window.addEventListener("wheel", event => {
+    if (event.deltaY > 8) openMain();
+  }, { passive: true });
+  scene.addEventListener("touchstart", event => {
+    touchStartY = event.touches[0]?.clientY ?? null;
+  }, { passive: true });
+  scene.addEventListener("touchend", event => {
+    const endY = event.changedTouches[0]?.clientY;
+    if (touchStartY !== null && endY !== undefined && touchStartY - endY > 30) openMain();
+    touchStartY = null;
+  }, { passive: true });
+  window.addEventListener("keydown", event => {
+    if (event.key !== "ArrowDown" && event.key !== "PageDown" && event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    openMain();
+  });
+}
 function effectsMarkup(): string {
   return `<div class="click-flash" id="clickFlash"></div><div class="heart-particles" id="heartParticles" aria-hidden="true"></div>`;
 }
@@ -383,10 +422,6 @@ async function renderPage(path: string): Promise<void> {
   const app = document.querySelector<HTMLDivElement>("#app");
   if (!app) throw new Error("The page root element #app was not found.");
   const copy = localeCopy[language];
-  const homeDescription = document.getElementById("homeDescription");
-  if (homeDescription) homeDescription.textContent = copy.homeLandingText;
-  const homeScrollHint = document.getElementById("homeScrollHint");
-  if (homeScrollHint) homeScrollHint.textContent = copy.homeLandingScroll;
   const projectId = path === "/bots/" ? new URLSearchParams(window.location.search).get("project") : null;
   const selectedBot = botProjects.find(bot =>
     bot.details !== undefined && (path === `/bots/${bot.id}/` || bot.id === projectId)
@@ -623,9 +658,13 @@ async function initializePage(): Promise<void> {
     initLanding();
     initInteractions();
     return;
+  } else if (path === "/home/") {
+    initHomeLanding();
+    initInteractions({ hearts: false });
+  } else {
+    document.querySelector(".scene")?.remove();
+    await renderPage(path);
+    initInteractions({ hearts: false });
   }
-  document.querySelector(".scene")?.remove();
-  await renderPage(path === "/home/" ? "/main/" : path);
-  initInteractions({ hearts: false });
 }
 void initializePage();
