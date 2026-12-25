@@ -450,8 +450,8 @@ body {
 .main-process-steps {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
   margin: 36px 0 0;
   padding: 0;
   list-style: none;
@@ -459,10 +459,10 @@ body {
 .main-process-steps::before {
   position: absolute;
   top: 29px;
-  right: 16.666%;
-  left: 16.666%;
+  right: 12.5%;
+  left: 12.5%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(75, 141, 255, .48) 18%, rgba(75, 141, 255, .48) 82%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(245, 246, 249, .42) 15%, rgba(245, 246, 249, .42) 85%, transparent);
   content: "";
 }
 .main-process-step {
@@ -478,11 +478,11 @@ body {
   height: 58px;
   margin: 0 auto 15px;
   place-items: center;
-  border: 1px solid rgba(75, 141, 255, .42);
+  border: 1px solid rgba(245, 246, 249, .36);
   border-radius: 50%;
   background: #10131b;
   box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
-  color: #4b8dff;
+  color: #f5f6f9;
 }
 .main-process-icon svg {
   width: 23px;
@@ -1429,7 +1429,7 @@ body {
 @keyframes robotHeartPop {
   0% { opacity: 0; transform: translate(0, 0) scale(.3); }
   22% { opacity: 1; }
-  100% { opacity: .82; transform: translate(var(--heart-dx), -45px) scale(1.22) rotate(18deg); }
+  100% { opacity: .82; transform: translate(var(--heart-dx), -30px) scale(1.22) rotate(18deg); }
 }
 .bot-details {
   margin: 0 0 38px;

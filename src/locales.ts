@@ -142,9 +142,10 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     homeProcessTitle: "Bir layihə necə yaradılır?",
     homeProcessDescription: "İstədiyin layihəni düşün, kodu yazıb sına, xətaları düzəlt və nəticəni paylaş.",
     homeProcessSteps: [
-      { title: "İdeyanı düşün", description: "Nə yaratmaq istədiyini seç və məqsədini qısa yaz." },
-      { title: "Kodu yaz və sına", description: "Kiçik kod nümunələri yaz, işə sal və işlədiyini yoxla." },
-      { title: "Düzəlt və paylaş", description: "Xətaları tapıb düzəlt, hazır layihəni paylaş." }
+      { title: "İdeya düşün", description: "Nə yaratmaq istədiyini müəyyən et." },
+      { title: "Kodu yaz", description: "İdeyanı kodla və ilk versiyanı hazırla." },
+      { title: "Test et və xətaları düzəlt", description: "Yoxla, xətaları tap və həll et." },
+      { title: "Paylaş", description: "Hazır layihəni paylaş, başqaları da istifadə etsin." }
     ],
     homeCardsLabel: "Sayt bölmələri",
     homeCards: [
@@ -255,9 +256,10 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     homeProcessTitle: "Bir proje nasıl oluşturulur?",
     homeProcessDescription: "Yapmak istediğin projeyi düşün, kodu yazıp dene, hataları düzelt ve sonucunu paylaş.",
     homeProcessSteps: [
-      { title: "Fikrini belirle", description: "Ne yapmak istediğine karar ver ve amacını kısaca yaz." },
-      { title: "Kodu yaz ve test et", description: "Küçük kod örnekleri yaz, çalıştır ve kontrol et." },
-      { title: "Düzelt ve paylaş", description: "Hataları bulup düzelt, hazır projeni paylaş." }
+      { title: "Bir fikir düşün", description: "Ne yapmak istediğine karar ver." },
+      { title: "Kodu yaz", description: "Fikrini kodla ve ilk sürümü hazırla." },
+      { title: "Test et ve hataları düzelt", description: "Kontrol et, hataları bul ve çöz." },
+      { title: "Paylaş", description: "Hazır projeni paylaş, başkaları da kullansın." }
     ],
     homeCardsLabel: "Site bölümleri",
     homeCards: [
@@ -368,9 +370,10 @@ export const localeCopy: Record<Language, LocaleCopy> = {
     homeProcessTitle: "How do you build a project?",
     homeProcessDescription: "Think of the project you want to make, write and test code, fix issues, and share what you build.",
     homeProcessSteps: [
-      { title: "Shape the idea", description: "Decide what you want to build and outline its goal." },
-      { title: "Write and test code", description: "Try small code examples, run them, and check the result." },
-      { title: "Fix and share", description: "Find and fix issues, then share the finished project." }
+      { title: "Think of an idea", description: "Decide what you want to create." },
+      { title: "Write the code", description: "Turn your idea into code and make a first version." },
+      { title: "Test and fix errors", description: "Try it out, find errors, and fix them." },
+      { title: "Share", description: "Share the finished project so others can use it." }
     ],
     homeCardsLabel: "Site sections",
     homeCards: [
