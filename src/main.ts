@@ -262,45 +262,6 @@ function initLanding(): void {
     enterButton?.click();
   });
 }
-function initHomeLanding(): void {
-  const scene = document.querySelector<HTMLElement>(".home-scene");
-  const description = document.getElementById("homeDescription");
-  const highlights = document.getElementById("homeHighlights");
-  const scrollHint = document.getElementById("homeScrollHint");
-  if (!scene || !description || !highlights || !scrollHint) {
-    throw new Error("The Abyss home screen could not be initialized.");
-  }
-  const copy = localeCopy[language];
-  document.documentElement.lang = language;
-  description.textContent = copy.homeLandingText;
-  highlights.textContent = copy.homeLandingHighlights;
-  scrollHint.textContent = copy.homeLandingScroll;
-  let opening = false;
-  let touchStartY: number | null = null;
-  const openMain = () => {
-    if (opening) return;
-    opening = true;
-    scene.classList.add("is-opening");
-    const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1050;
-    window.setTimeout(() => window.location.assign("/main/"), duration);
-  };
-  window.addEventListener("wheel", event => {
-    if (event.deltaY > 8) openMain();
-  }, { passive: true });
-  scene.addEventListener("touchstart", event => {
-    touchStartY = event.touches[0]?.clientY ?? null;
-  }, { passive: true });
-  scene.addEventListener("touchend", event => {
-    const endY = event.changedTouches[0]?.clientY;
-    if (touchStartY !== null && endY !== undefined && touchStartY - endY > 30) openMain();
-    touchStartY = null;
-  }, { passive: true });
-  window.addEventListener("keydown", event => {
-    if (event.key !== "ArrowDown" && event.key !== "PageDown" && event.key !== "Enter" && event.key !== " ") return;
-    event.preventDefault();
-    openMain();
-  });
-}
 function effectsMarkup(): string {
   return `<div class="click-flash" id="clickFlash"></div><div class="heart-particles" id="heartParticles" aria-hidden="true"></div>`;
 }
@@ -396,7 +357,7 @@ function renderFooter(): string {
   return `<footer class="site-footer">
     <div class="footer-main">
       <div class="footer-intro">
-        <a class="footer-brand" href="/home/"><img src="/abyss-avatar.png?v=2" alt="" aria-hidden="true"><span>ABYSS</span></a>
+        <a class="footer-brand" href="/main/"><img src="/abyss-avatar.png?v=2" alt="" aria-hidden="true"><span>ABYSS</span></a>
         <p>${copy.footerBlurb}</p>
       </div>
       <div class="footer-column"><h2>${copy.footerPlatform}</h2>${platformLinks}</div>
@@ -447,6 +408,13 @@ async function renderPage(path: string): Promise<void> {
   const notFoundActions = notFound
     ? `<div class="not-found-actions"><a class="action-link" href="/main/">${copy.returnHome} <span>↗</span></a><a class="action-link" href="/bots/">${copy.botBackLink} <span>↗</span></a></div>`
     : "";
+  const mainIntro = path === "/main/"
+    ? `<section class="main-intro" aria-label="${copy.siteName}">
+        <p class="main-intro-title">ABYSS</p>
+        <p class="main-intro-description">${copy.homeLandingText}</p>
+        <p class="main-intro-highlights">${copy.homeLandingHighlights}</p>
+      </section>`
+    : "";
   const sidebar = isBotPage
     ? renderBotNavigation(path)
     : `<section class="side-section"><p class="side-label">${copy.sidebarSite}</p>${renderNavigation(path, navigation, copy.sidebarSections, "side-nav")}</section>`;
@@ -457,7 +425,7 @@ async function renderPage(path: string): Promise<void> {
       : `<div class="aside-card"><p class="side-label">${copy.aboutLabel}</p><h2>abyss700</h2><p>${copy.aboutRole}</p><a href="/about/">${copy.profileLink} <span>↗</span></a></div><div class="aside-card"><p class="side-label">${copy.projectLabel}</p><h2>abyssBOT</h2><p>${copy.projectText}</p><a href="/bots/abyssbot/">${copy.moreLink} <span>↗</span></a></div>`;
   app.innerHTML = `<div class="site-page${notFound ? " is-not-found" : ""}" id="scene" data-theme="${notFound ? "dark" : theme}">
     <header class="site-header">
-      <a class="brand" href="/home/" aria-label="${copy.siteName}"><img class="brand-mark" src="/abyss-avatar.png?v=2" alt="" aria-hidden="true"><span class="brand-name">ABYSS</span></a>
+      <a class="brand" href="/main/" aria-label="${copy.siteName}"><img class="brand-mark" src="/abyss-avatar.png?v=2" alt="" aria-hidden="true"><span class="brand-name">ABYSS</span></a>
       <div class="menu-panel" id="primaryMenuPanel">
         ${renderNavigation(path, navigation, copy.navLabel, "site-nav")}
         <div class="menu-setting-row">
@@ -483,6 +451,7 @@ async function renderPage(path: string): Promise<void> {
     <div class="site-grid${hasProfilePanels ? " has-profile-panels" : ""}">
       <aside class="site-sidebar">${sidebar}<div class="sidebar-note"><span class="status-dot"></span><span>${copy.sidebarNote}</span></div></aside>
       <main class="page-main">
+        ${mainIntro}
         <div class="page-heading"><p class="page-eyebrow">${page.eyebrow}</p><h1>${page.title}</h1><p class="page-description">${page.description}</p></div>
         ${cards}${botLinks}${botPicker}${botDetails}${pageCards}
         ${selectedBot ? "" : `<article class="markdown-body">${html}</article>`}
@@ -659,8 +628,7 @@ async function initializePage(): Promise<void> {
     initInteractions();
     return;
   } else if (path === "/home/") {
-    initHomeLanding();
-    initInteractions({ hearts: false });
+    window.location.replace("/main/");
   } else {
     document.querySelector(".scene")?.remove();
     await renderPage(path);

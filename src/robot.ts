@@ -32,33 +32,40 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
     </div>
     <div class="robot-hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div>
     <button class="robot-button" id="robotButton" type="button" aria-label="${copy.buttonLabel}">
-      <svg class="robot-illustration" viewBox="0 0 64 64" aria-hidden="true">
-        <ellipse cx="32" cy="60" rx="19" ry="3" class="robot-shadow"/>
+      <svg class="robot-illustration" viewBox="0 0 100 120" aria-hidden="true">
+        <ellipse cx="50" cy="115" rx="28" ry="3" class="robot-shadow"/>
         <defs>
-          <radialGradient id="robotGhostFill" cx="36%" cy="20%" r="84%">
-            <stop offset="0%" stop-color="#fff8c7" stop-opacity=".98"/>
-            <stop offset="34%" stop-color="#ffe269" stop-opacity=".96"/>
-            <stop offset="72%" stop-color="#edb91c" stop-opacity=".9"/>
-            <stop offset="100%" stop-color="#b77c13" stop-opacity=".84"/>
+          <radialGradient id="robotGhostFill" cx="33%" cy="18%" r="86%">
+            <stop offset="0%" stop-color="#fff" stop-opacity=".99"/>
+            <stop offset="30%" stop-color="#f8f8fb" stop-opacity=".99"/>
+            <stop offset="68%" stop-color="#e2e3e8" stop-opacity=".98"/>
+            <stop offset="100%" stop-color="#b8bbc4" stop-opacity=".96"/>
+          </linearGradient>
+          <linearGradient id="robotGhostArmFill" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff"/>
+            <stop offset="58%" stop-color="#e7e8ed"/>
+            <stop offset="100%" stop-color="#bfc2cb"/>
+          </linearGradient>
+          <linearGradient id="robotGhostEyeFill" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#25262b"/>
+            <stop offset="100%" stop-color="#484952"/>
           </linearGradient>
           <filter id="robotGhostBlur" x="-30%" y="-25%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="3"/>
+            <feGaussianBlur stdDeviation="2.5"/>
           </filter>
         </defs>
         <g class="robot-ghost">
-          <path d="M32 5C19.8 5 10 15.3 10 28.2V45c0 3.2 3.8 4.8 6.2 2.6l1.6-1.4c1.4-1.2 3.6-.9 4.7.6l1.6 2.1c1.4 1.9 4.3 1.9 5.8.1l1.2-1.4c1.1-1.3 3.2-1.3 4.4 0l1.2 1.4c1.5 1.7 4.3 1.6 5.7-.2l1.6-2.2c1.1-1.5 3.3-1.7 4.7-.5l1.1.9c1.8 1.7 4.7.3 4.7-2.3V28.2C54 15.3 44.2 5 32 5Z" class="robot-ghost-aura"/>
-          <path d="M32 5C19.8 5 10 15.3 10 28.2V45c0 3.2 3.8 4.8 6.2 2.6l1.6-1.4c1.4-1.2 3.6-.9 4.7.6l1.6 2.1c1.4 1.9 4.3 1.9 5.8.1l1.2-1.4c1.1-1.3 3.2-1.3 4.4 0l1.2 1.4c1.5 1.7 4.3 1.6 5.7-.2l1.6-2.2c1.1-1.5 3.3-1.7 4.7-.5l1.1.9c1.8 1.7 4.7.3 4.7-2.3V28.2C54 15.3 44.2 5 32 5Z" class="robot-ghost-body"/>
-          <path d="M11 28c1.2-12.5 10-21 21-21" class="robot-ghost-soft-highlight"/>
+          <g class="robot-ghost-arms">
+            <path d="M20 50C10 49 4 55 5 63c1 7 8 11 17 9l8-5-3-13Z" class="robot-ghost-arm"/>
+            <path d="M80 50c10-1 16 5 15 13-1 7-8 11-17 9l-8-5 3-13Z" class="robot-ghost-arm"/>
+          </g>
+          <path d="M50 7C29 7 14 23 14 45v49c0 5 5 8 9 5l6-4c3-2 7-1 9 3l3 5c2 4 7 4 10 1l3-4c2-3 6-3 8 0l4 5c3 3 8 2 10-2l3-6c2-4 6-5 9-2l3 3c4 3 9 0 9-5V45C86 23 71 7 50 7Z" class="robot-ghost-aura"/>
+          <path d="M50 7C29 7 14 23 14 45v49c0 5 5 8 9 5l6-4c3-2 7-1 9 3l3 5c2 4 7 4 10 1l3-4c2-3 6-3 8 0l4 5c3 3 8 2 10-2l3-6c2-4 6-5 9-2l3 3c4 3 9 0 9-5V45C86 23 71 7 50 7Z" class="robot-ghost-body"/>
+          <path d="M20 40C22 23 33 12 48 10" class="robot-ghost-soft-highlight"/>
           <g class="robot-ghost-face">
             <g class="robot-ghost-eyes">
-              <g class="robot-ghost-eye-blink">
-                <ellipse cx="23" cy="29" rx="1.8" ry="2.6" class="robot-ghost-eye"/>
-                <ellipse cx="41" cy="29" rx="1.8" ry="2.6" class="robot-ghost-eye"/>
-                <circle cx="23.6" cy="28.4" r=".55" class="robot-ghost-eye-glint"/>
-                <circle cx="41.6" cy="28.4" r=".55" class="robot-ghost-eye-glint"/>
-              </g>
-              <path d="M30 39q2 1.2 4 0" class="robot-mouth"/>
-              <ellipse cx="32" cy="39" rx="1.5" ry="2" class="robot-surprised-mouth"/>
+              <path d="M31 39c-6-2-10 5-9 13l1 10c1 7 7 10 12 6 5-4 6-14 3-22-1-4-4-6-7-7Z" class="robot-ghost-eye"/>
+              <path d="M65 43c-5-3-11 0-13 6-3 7-1 17 4 22 5 5 13 3 16-3 3-7 2-17-2-22-1-1-3-2-5-3Z" class="robot-ghost-eye"/>
             </g>
           </g>
         </g>
