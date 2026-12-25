@@ -46,10 +46,6 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
             <stop offset="58%" stop-color="#e7e8ed"/>
             <stop offset="100%" stop-color="#bfc2cb"/>
           </linearGradient>
-          <linearGradient id="robotGhostEyeFill" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#25262b"/>
-            <stop offset="100%" stop-color="#484952"/>
-          </linearGradient>
           <filter id="robotGhostBlur" x="-30%" y="-25%" width="160%" height="160%">
             <feGaussianBlur stdDeviation="2.5"/>
           </filter>
@@ -58,8 +54,14 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
           <path d="M50 7C29 7 14 23 14 45v46c0 5 4 8 9 5 4-2 7-2 11 0 5 2 8 7 13 6 1 0 2-2 3-4 1 2 2 4 3 4 5 1 8-4 13-6 4-2 7-2 11 0 5 3 9 0 9-5V45C86 23 71 7 50 7Z" class="robot-ghost-aura"/>
           <path d="M50 7C29 7 14 23 14 45v46c0 5 4 8 9 5 4-2 7-2 11 0 5 2 8 7 13 6 1 0 2-2 3-4 1 2 2 4 3 4 5 1 8-4 13-6 4-2 7-2 11 0 5 3 9 0 9-5V45C86 23 71 7 50 7Z" class="robot-ghost-body"/>
           <g class="robot-ghost-arms">
-            <path d="M23 51c-9-3-17 2-18 10-1 7 4 12 12 12 8 0 14-7 18-12l-4-8Z" class="robot-ghost-arm"/>
-            <path d="M77 51c9-3 17 2 18 10 1 7-4 12-12 12-8 0-14-7-18-12l4-8Z" class="robot-ghost-arm"/>
+            <g class="robot-ghost-hand">
+              <path d="M28 52c-6-4-14-5-19-2-4 2-6 6-4 9-3 3-2 8 2 10-1 4 3 7 7 7 5 0 8-4 12-8l9-10-4-7Z" class="robot-ghost-arm"/>
+              <path d="M7 58c-2-2-5-1-5 2 0 2 2 4 5 4m1 2c-3-1-5 2-3 5 1 2 4 3 7 1" class="robot-ghost-hand-lines"/>
+            </g>
+            <g class="robot-ghost-hand" transform="translate(100 0) scale(-1 1)">
+              <path d="M28 52c-6-4-14-5-19-2-4 2-6 6-4 9-3 3-2 8 2 10-1 4 3 7 7 7 5 0 8-4 12-8l9-10-4-7Z" class="robot-ghost-arm"/>
+              <path d="M7 58c-2-2-5-1-5 2 0 2 2 4 5 4m1 2c-3-1-5 2-3 5 1 2 4 3 7 1" class="robot-ghost-hand-lines"/>
+            </g>
           </g>
           <path d="M20 40C22 23 33 12 48 10" class="robot-ghost-soft-highlight"/>
           <g class="robot-ghost-face">
@@ -67,12 +69,16 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
               <g class="robot-ghost-normal-eyes">
                 <ellipse cx="34" cy="52" rx="8" ry="12" class="robot-ghost-eye"/>
                 <ellipse cx="66" cy="52" rx="8" ry="12" class="robot-ghost-eye"/>
-                <circle cx="31" cy="47" r="2" class="robot-ghost-eye-highlight"/>
-                <circle cx="63" cy="47" r="2" class="robot-ghost-eye-highlight"/>
+                <circle cx="31" cy="47" r="1.2" class="robot-ghost-eye-highlight"/>
+                <circle cx="63" cy="47" r="1.2" class="robot-ghost-eye-highlight"/>
               </g>
               <g class="robot-ghost-spirals">
-                <path d="M34 44c-5 0-9 4-9 9 0 5 4 9 9 9 5 0 9-4 9-9 0-4-3-7-7-7-4 0-7 3-7 7 0 3 2 5 5 5 2 0 4-2 4-4 0-2-1-3-3-3" class="robot-ghost-spiral"/>
-                <path d="M34 44c-5 0-9 4-9 9 0 5 4 9 9 9 5 0 9-4 9-9 0-4-3-7-7-7-4 0-7 3-7 7 0 3 2 5 5 5 2 0 4-2 4-4 0-2-1-3-3-3" class="robot-ghost-spiral" transform="translate(100 0) scale(-1 1)"/>
+                <g class="robot-ghost-spiral-eye">
+                  <path d="M34 44c-5 0-9 4-9 9 0 5 4 9 9 9 5 0 9-4 9-9 0-4-3-7-7-7-4 0-7 3-7 7 0 3 2 5 5 5 2 0 4-2 4-4 0-2-1-3-3-3" class="robot-ghost-spiral"/>
+                </g>
+                <g class="robot-ghost-spiral-eye" transform="translate(100 0) scale(-1 1)">
+                  <path d="M34 44c-5 0-9 4-9 9 0 5 4 9 9 9 5 0 9-4 9-9 0-4-3-7-7-7-4 0-7 3-7 7 0 3 2 5 5 5 2 0 4-2 4-4 0-2-1-3-3-3" class="robot-ghost-spiral"/>
+                </g>
               </g>
             </g>
           </g>
@@ -120,9 +126,12 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
   const gameResult = required<HTMLElement>("#robotGameResult");
   const gameAgain = required<HTMLButtonElement>("#robotGameAgain");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const savedCorner = localStorage.getItem("abyss-robot-pinned-corner");
+  let pinnedCorner: RobotCorner | null = isRobotCorner(savedCorner) ? savedCorner : null;
   const boardSize = 16;
   type Direction = "up" | "down" | "left" | "right";
   type CellPosition = { x: number; y: number };
+  type RobotCorner = "top-left" | "top-right" | "bottom-left" | "bottom-right";
   type DragState = {
     pointerId: number;
     offsetX: number;
@@ -138,6 +147,9 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     shakeCount: number;
     dizzy: boolean;
   };
+  function isRobotCorner(value: string | null): value is RobotCorner {
+    return value === "top-left" || value === "top-right" || value === "bottom-left" || value === "bottom-right";
+  }
   let thoughtTimer = 0;
   let idleTimer = 0;
   let animationTimer = 0;
@@ -183,12 +195,41 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     const bounds = screenBounds();
     return { ...bounds, minY: Math.min(88, bounds.maxY) };
   };
+  const cornerPosition = (corner: RobotCorner) => {
+    const bounds = screenBounds();
+    return {
+      x: corner.endsWith("left") ? bounds.minX : bounds.maxX,
+      y: corner.startsWith("top") ? bounds.minY : bounds.maxY
+    };
+  };
+  const findCorner = (positionX: number, positionY: number): RobotCorner | null => {
+    const bounds = screenBounds();
+    const corners: Array<{ corner: RobotCorner; x: number; y: number }> = [
+      { corner: "top-left", x: bounds.minX, y: bounds.minY },
+      { corner: "top-right", x: bounds.maxX, y: bounds.minY },
+      { corner: "bottom-left", x: bounds.minX, y: bounds.maxY },
+      { corner: "bottom-right", x: bounds.maxX, y: bounds.maxY }
+    ];
+    let nearest: RobotCorner | null = null;
+    let nearestDistance = 72;
+    for (const corner of corners) {
+      const distance = Math.hypot(positionX - corner.x, positionY - corner.y);
+      if (distance <= nearestDistance) {
+        nearest = corner.corner;
+        nearestDistance = distance;
+      }
+    }
+    return nearest;
+  };
   const escapeDirections: Array<[number, number]> = [
     [0, -1], [1, 0], [0, 1], [-1, 0],
     [.707, -.707], [.707, .707], [-.707, .707], [-.707, -.707]
   ];
-  let x = screenBounds().minX;
-  let y = screenBounds().maxY;
+  const initialPosition = pinnedCorner
+    ? cornerPosition(pinnedCorner)
+    : { x: screenBounds().minX, y: screenBounds().maxY };
+  let x = initialPosition.x;
+  let y = initialPosition.y;
   let targetX = x;
   let targetY = y;
   let pointerX = -1000;
@@ -354,10 +395,18 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     if (!wasDragged) return;
     suppressNextClick = true;
     window.setTimeout(() => { suppressNextClick = false; }, 0);
+    pinnedCorner = findCorner(x, y);
+    if (pinnedCorner) {
+      localStorage.setItem("abyss-robot-pinned-corner", pinnedCorner);
+      const position = cornerPosition(pinnedCorner);
+      setPosition(position.x, position.y);
+    } else {
+      localStorage.removeItem("abyss-robot-pinned-corner");
+    }
     if (!wasDizzy && !companion.classList.contains("is-scared") && performance.now() - collisionAt > 850) {
       showThought(copy.dragLine);
     }
-    chooseDestination();
+    if (!pinnedCorner) chooseDestination();
   }
 
   function updateGameScore(): void {
@@ -624,7 +673,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     if (!frameTime) frameTime = now;
     const elapsed = Math.min((now - frameTime) / 1000, .05);
     frameTime = now;
-    if (!drag && !gameOpen && !companion.classList.contains("is-game-offer")) {
+    if (!drag && !pinnedCorner && !gameOpen && !companion.classList.contains("is-game-offer")) {
       const bounds = roamBounds();
       const size = dimensions();
       const centerX = x + size.width / 2;
@@ -684,13 +733,18 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
   }
 
   setPosition(x, y);
-  chooseDestination();
+  if (!pinnedCorner) chooseDestination();
   resetGame();
   window.addEventListener("resize", () => {
     const bounds = screenBounds();
-    setPosition(Math.max(bounds.minX, Math.min(x, bounds.maxX)), Math.max(bounds.minY, Math.min(y, bounds.maxY)));
+    if (pinnedCorner) {
+      const position = cornerPosition(pinnedCorner);
+      setPosition(position.x, position.y);
+    } else {
+      setPosition(Math.max(bounds.minX, Math.min(x, bounds.maxX)), Math.max(bounds.minY, Math.min(y, bounds.maxY)));
+    }
     setScaredState();
-    chooseDestination();
+    if (!pinnedCorner) chooseDestination();
   });
   return setVisible;
 }
