@@ -294,12 +294,13 @@ body {
 .site-page.is-main-page .site-sidebar {
   grid-column: 1;
   grid-row: 2;
-  padding-top: 5px;
+  padding-top: 72px;
 }
 .site-page.is-main-page .site-aside {
   display: block;
   grid-column: 3;
   grid-row: 2;
+  padding-top: 72px;
 }
 .site-page.is-main-page .main-hero-stage {
   display: grid;
@@ -353,8 +354,9 @@ body {
 }
 .main-intro-title {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  align-items: baseline;
+  justify-content: center;
+  gap: .2em;
   margin: 0;
   color: #f5f6f9;
   font-size: clamp(50px, 11vw, 86px);
@@ -384,12 +386,11 @@ body {
   animation-delay: .48s;
 }
 .main-intro-suffix {
-  display: block;
-  margin-top: .18em;
+  display: inline-block;
   color: rgba(218, 220, 225, .62);
   font-size: .28em;
   font-weight: 600;
-  letter-spacing: .34em;
+  letter-spacing: .18em;
   line-height: 1;
   text-shadow: none;
 }
@@ -1658,10 +1659,18 @@ body {
   .site-page.is-main-page .site-sidebar {
     grid-column: 1;
     grid-row: 3;
+    padding-top: 5px;
   }
   .site-page.is-main-page .main-hero-stage {
     min-height: calc(100vh - 96px);
     min-height: calc(100svh - 96px);
+  }
+  .site-page.is-main-page .main-intro-title {
+    font-size: clamp(40px, 11vw, 64px);
+  }
+  .site-page.is-main-page .main-intro-suffix {
+    font-size: .25em;
+    letter-spacing: .1em;
   }
   .site-sidebar {
     order: 2;
