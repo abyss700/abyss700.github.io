@@ -47,8 +47,8 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
           </filter>
         </defs>
         <g class="robot-ghost">
-          <path d="M50 7C29 7 14 23 14 45v7c-5 1-8 5-8 9 0 4 3 7 7 8v8c0 2 2 4 4 4s4-2 4-4v-8c4-1 7-4 7-8 0-4-3-8-8-9v26c0 5 4 7 8 5 5-3 10-3 15 1 4 3 8 8 13 11 5-3 9-8 13-11 5-4 10-4 15-1 4 2 8 0 8-5V52c5 1 8 5 8 9 0 4-3 7-7 8v8c0 2-2 4-4 4s-4-2-4-4v-8c-4-1-7-4-7-8 0-4 3-8 8-9v-7C86 23 71 7 50 7Z" class="robot-ghost-aura"/>
-          <path d="M50 7C29 7 14 23 14 45v7c-5 1-8 5-8 9 0 4 3 7 7 8v8c0 2 2 4 4 4s4-2 4-4v-8c4-1 7-4 7-8 0-4-3-8-8-9v26c0 5 4 7 8 5 5-3 10-3 15 1 4 3 8 8 13 11 5-3 9-8 13-11 5-4 10-4 15-1 4 2 8 0 8-5V52c5 1 8 5 8 9 0 4-3 7-7 8v8c0 2-2 4-4 4s-4-2-4-4v-8c-4-1-7-4-7-8 0-4 3-8 8-9v-7C86 23 71 7 50 7Z" class="robot-ghost-body"/>
+          <path d="M50 7C29 7 14 23 14 45v3c-5 3-8 7-8 11 0 4 2 8 5 10v8c0 2 2 4 4 4s4-2 4-4v-8c3-1 5-4 5-7 0-3-2-6-5-8 1 0 2 0 3 0v24c0 5 4 7 8 5 5-3 10-3 15 1 4 3 8 8 13 11 5-3 9-8 13-11 5-4 10-4 15-1 4 2 8 0 8-5V54c1 0 2 0 3 0-3 2-5 5-5 8 0 3 2 6 5 7v8c0 2 2 4 4 4s4-2 4-4v-8c3-2 5-6 5-10 0-4-3-8-8-11v-3C86 23 71 7 50 7Z" class="robot-ghost-aura"/>
+          <path d="M50 7C29 7 14 23 14 45v3c-5 3-8 7-8 11 0 4 2 8 5 10v8c0 2 2 4 4 4s4-2 4-4v-8c3-1 5-4 5-7 0-3-2-6-5-8 1 0 2 0 3 0v24c0 5 4 7 8 5 5-3 10-3 15 1 4 3 8 8 13 11 5-3 9-8 13-11 5-4 10-4 15-1 4 2 8 0 8-5V54c1 0 2 0 3 0-3 2-5 5-5 8 0 3 2 6 5 7v8c0 2 2 4 4 4s4-2 4-4v-8c3-2 5-6 5-10 0-4-3-8-8-11v-3C86 23 71 7 50 7Z" class="robot-ghost-body"/>
           <path d="M20 40C22 23 33 12 48 10" class="robot-ghost-soft-highlight"/>
           <g class="robot-ghost-face">
             <g class="robot-ghost-eyes">
@@ -57,6 +57,9 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
                 <ellipse cx="64" cy="52" rx="6" ry="9" class="robot-ghost-eye"/>
                 <circle cx="33" cy="47" r="1.2" class="robot-ghost-eye-highlight"/>
                 <circle cx="67" cy="47" r="1.2" class="robot-ghost-eye-highlight"/>
+              </g>
+              <g class="robot-ghost-smile-eyes">
+                <path d="m29 54 7-7 7 7m14 0 7-7 7 7" class="robot-ghost-smile-eye"/>
               </g>
               <g class="robot-ghost-spirals">
                 <g class="robot-ghost-spiral-eye">
@@ -126,6 +129,8 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     startX: number;
     startY: number;
     moved: boolean;
+    grabbed: boolean;
+    grabStartedAt: number | null;
     lastX: number;
     lastY: number;
     lastMoveX: number;
@@ -214,6 +219,8 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     [0, -1], [1, 0], [0, 1], [-1, 0],
     [.707, -.707], [.707, .707], [-.707, .707], [-.707, -.707]
   ];
+  const grabHoldDuration = 340;
+  const grabTolerance = 18;
   const initialPosition = pinnedCorner
     ? cornerPosition(pinnedCorner)
     : { x: screenBounds().minX, y: screenBounds().maxY };
@@ -338,7 +345,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
   }
 
   function onPointerMove(event: PointerEvent): void {
-    if (!drag || drag.pointerId !== event.pointerId) return;
+    if (!drag || drag.pointerId !== event.pointerId || !drag.grabbed) return;
     const requestedX = event.clientX - drag.offsetX;
     const requestedY = event.clientY - drag.offsetY;
     const bounds = screenBounds();
@@ -554,6 +561,8 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
       startX: event.clientX,
       startY: event.clientY,
       moved: false,
+      grabbed: event.pointerType !== "mouse" || pinnedCorner !== null,
+      grabStartedAt: null,
       lastX: event.clientX,
       lastY: event.clientY,
       lastMoveX: 0,
@@ -675,22 +684,41 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     if (!frameTime) frameTime = now;
     const elapsed = Math.min((now - frameTime) / 1000, .05);
     frameTime = now;
-    if (!drag && !pinnedCorner && !gameOpen && !companion.classList.contains("is-game-offer")) {
+    if ((!drag || !drag.grabbed) && !pinnedCorner && !gameOpen && !companion.classList.contains("is-game-offer")) {
       const bounds = roamBounds();
       const size = dimensions();
       const centerX = x + size.width / 2;
       const centerY = y + size.height / 2;
       let evading = false;
       const buttonBounds = button.getBoundingClientRect();
+      const buttonCenterX = (buttonBounds.left + buttonBounds.right) / 2;
+      const buttonCenterY = (buttonBounds.top + buttonBounds.bottom) / 2;
       const pointerOverButton = hasPointer
         && pointerX >= buttonBounds.left
         && pointerX <= buttonBounds.right
         && pointerY >= buttonBounds.top
         && pointerY <= buttonBounds.bottom;
+      if (drag && !drag.grabbed) {
+        const closeToCenter = hasPointer
+          && Math.hypot(pointerX - buttonCenterX, pointerY - buttonCenterY) <= grabTolerance;
+        if (closeToCenter) {
+          if (drag.grabStartedAt === null) drag.grabStartedAt = now;
+          if (now - drag.grabStartedAt >= grabHoldDuration) {
+            drag.grabbed = true;
+            drag.grabStartedAt = null;
+            drag.offsetX = pointerX - x;
+            drag.offsetY = pointerY - y;
+            drag.startX = pointerX;
+            drag.startY = pointerY;
+            drag.lastX = pointerX;
+            drag.lastY = pointerY;
+          }
+        } else {
+          drag.grabStartedAt = null;
+        }
+      }
       if (pointerOverButton) {
-        targetX = x;
-        targetY = y;
-        pauseUntil = now + 120;
+        evading = false;
       } else if (hasPointer) {
         const awayX = centerX - pointerX;
         const awayY = centerY - pointerY;
@@ -718,12 +746,13 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
       }
       const wasEvading = companion.classList.contains("is-evading");
       companion.classList.toggle("is-evading", evading);
-      if (!evading && wasEvading && !pointerOverButton) chooseDestination(now);
+      if (!evading && wasEvading) chooseDestination(now);
+      if (pointerOverButton) pauseUntil = now;
       if (now >= pauseUntil) {
         const dx = targetX - x;
         const dy = targetY - y;
         const distance = Math.hypot(dx, dy);
-        const speed = evading ? 180 : 58;
+        const speed = evading ? 240 : 58;
         const step = Math.min(distance, speed * elapsed);
         if (distance < 2) {
           setPosition(targetX, targetY);

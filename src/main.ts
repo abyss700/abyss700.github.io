@@ -425,7 +425,7 @@ async function renderPage(path: string): Promise<void> {
             <span class="main-process-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${[
               '<path d="M5 5.5h14v10H9l-4 3v-13Z"/>',
               '<path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-7-2 6"/>',
-              '<path d="m5 12 4 4L19 6"/>',
+              '<path d="M12 8v10m-3-11L7.5 5m7.5 2L16.5 5M8 11H5m3 4H4m12-4h3m-3 4h4m-9 2-2 2m8-2 2 2"/><path d="M8 11c0-2 1.8-3.5 4-3.5s4 1.5 4 3.5v4a4 4 0 0 1-8 0v-4Z"/>',
               '<path d="M12 5h7v7m-1-6-9 9m-4-7v10h10"/>'
             ][index]}</svg></span>
             <h3 class="main-process-step-title" aria-label="${step.title}">

@@ -1048,8 +1048,24 @@ body {
   animation: robotGhostLook 7.6s ease-in-out infinite;
 }
 .robot-ghost-normal-eyes,
+.robot-ghost-smile-eyes,
 .robot-ghost-spirals {
   transition: opacity .16s ease;
+}
+.robot-ghost-normal-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: robotGhostBlink 6.2s ease-in-out infinite;
+}
+.robot-ghost-smile-eyes {
+  opacity: 0;
+}
+.robot-ghost-smile-eye {
+  fill: none;
+  stroke: #202229;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
 }
 .robot-ghost-spirals {
   opacity: 0;
@@ -1076,6 +1092,12 @@ body {
   opacity: 0;
 }
 .robot-companion.is-dizzy .robot-ghost-spirals {
+  opacity: 1;
+}
+.robot-companion.is-celebrating .robot-ghost-normal-eyes {
+  opacity: 0;
+}
+.robot-companion.is-celebrating .robot-ghost-smile-eyes {
   opacity: 1;
 }
 .robot-eye-white {
@@ -1426,6 +1448,10 @@ body {
 }
 @keyframes robotGhostEyeSpin {
   to { transform: rotate(360deg); }
+}
+@keyframes robotGhostBlink {
+  0%, 88%, 91%, 100% { transform: scaleY(1); }
+  89.5% { transform: scaleY(.08); }
 }
 @keyframes robotGhostTravel {
   from { transform: translateY(1px); }
