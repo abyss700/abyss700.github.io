@@ -28,49 +28,23 @@
   <link rel="stylesheet" href="./src/site.css">
 </head>
 <body>
-  <main class="scene" id="scene">
-    <div class="flower-wrap" id="flowerWrap" aria-hidden="true">
-      <div class="flower">
-        <div class="petal back" style="--angle: 0deg; --delay: .08s"></div>
-        <div class="petal back" style="--angle: 60deg; --delay: .16s"></div>
-        <div class="petal back" style="--angle: 120deg; --delay: .24s"></div>
-        <div class="petal back" style="--angle: 180deg; --delay: .32s"></div>
-        <div class="petal back" style="--angle: 240deg; --delay: .40s"></div>
-        <div class="petal back" style="--angle: 300deg; --delay: .48s"></div>
-        <div class="petal front" style="--angle: 30deg; --delay: .62s"></div>
-        <div class="petal front" style="--angle: 150deg; --delay: .72s"></div>
-        <div class="petal front" style="--angle: 270deg; --delay: .82s"></div>
-        <div class="flower-center"></div>
-        <i class="stamen" style="--a: 0deg"></i>
-        <i class="stamen" style="--a: 45deg"></i>
-        <i class="stamen" style="--a: 90deg"></i>
-        <i class="stamen" style="--a: 135deg"></i>
-        <i class="stamen" style="--a: 180deg"></i>
-        <i class="stamen" style="--a: 225deg"></i>
-        <i class="stamen" style="--a: 270deg"></i>
-        <i class="stamen" style="--a: 315deg"></i>
+  <main class="home-scene" id="homeHero">
+    <div class="home-orbit home-orbit-outer" aria-hidden="true"></div>
+    <div class="home-orbit home-orbit-inner" aria-hidden="true"></div>
+    <section class="home-content" aria-labelledby="homeTitle">
+      <div class="home-mark-wrap">
+        <img class="home-mark" src="/abyss-avatar.png?v=2" alt="" aria-hidden="true">
       </div>
-    </div>
-    <section class="abyss-wrap" id="abyssWrap" aria-label="Abyss">
-      <div class="abyss" id="abyss">
-        <span>a</span><span>b</span><span>y</span><span>s</span><span>s</span>
-      </div>
-      <div class="light-line"></div>
-      <div class="subtitle">THERE IS A LIGHT AT THE END OF EVERY DARKNESS.</div>
-      <a class="enter-link" href="/home/" id="enterButton">DAXİL OL</a>
+      <p class="home-eyebrow">abyss700</p>
+      <h1 class="home-title" id="homeTitle">ABYSS</h1>
+      <p class="home-description" id="homeDescription">Discord botları və rəqəmsal layihələr üçün qaranlığın içində yeni bir məkan.</p>
     </section>
-    <div class="hint">Powéred by abyss700</div>
-    <div class="click-flash" id="clickFlash"></div>
-    <div class="heart-particles" id="heartParticles" aria-hidden="true"></div>
+    <p class="home-highlights" id="homeHighlights">BOTLAR · VEB LAYİHƏLƏRİ · AVTOMATLAŞDIRMA</p>
+    <p class="home-scroll-hint" id="homeScrollHint">Dərinliyə enmək üçün aşağı sürüşdür</p>
+    <div class="home-light" aria-hidden="true"></div>
+    <div class="home-sparkles" aria-hidden="true"></div>
   </main>
   <div id="app"></div>
-  <script>
-    if (window.location.protocol === "file:") {
-      const fallback = document.createElement("script");
-      fallback.src = "./public/splash-file.js";
-      document.body.append(fallback);
-    }
-  </script>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
