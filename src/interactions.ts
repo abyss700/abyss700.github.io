@@ -1,3 +1,4 @@
+import { initCursor } from "./cursor";
 type HeartGesture = {
   startX: number;
   startY: number;
@@ -15,6 +16,7 @@ function requireElement<T extends HTMLElement>(selector: string): T {
   return element;
 }
 export function initInteractions({ hearts = true }: InteractionOptions = {}): void {
+  initCursor();
   const scene = requireElement<HTMLElement>("#scene");
   const clickFlash = requireElement<HTMLElement>("#clickFlash");
   const heartParticles = requireElement<HTMLElement>("#heartParticles");
