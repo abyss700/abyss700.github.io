@@ -82,39 +82,21 @@ export function initCursor(): void {
       if (now - points[index].time > 420) points.splice(index, 1);
     }
     context.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    context.lineCap = "round";
-    context.shadowColor = "rgba(230, 233, 239, .72)";
-    context.shadowBlur = 14;
-    for (let index = 1; index < points.length; index++) {
-      const start = points[index - 1];
-      const end = points[index];
-      const opacity = 1 - (now - end.time) / 420;
-      const shade = 132 + Math.round(112 * opacity);
-      context.strokeStyle = `rgba(${shade}, ${shade}, ${shade}, ${opacity})`;
-      context.lineWidth = 9 * opacity;
-      context.beginPath();
-      context.moveTo(start.x, start.y);
-      context.lineTo(end.x, end.y);
-      context.stroke();
-    }
     if (points.length > 1) {
       const end = points[points.length - 1];
       const start = points[points.length - 2];
       const speed = Math.hypot(end.x - start.x, end.y - start.y) / Math.max(end.time - start.time, 1);
-      const fade = Math.max(0, 1 - (now - end.time) / 180);
+      const fade = Math.max(0, 1 - (now - end.time) / 160);
       const intensity = Math.min(1, Math.max(0, (speed - .3) / 1.2)) * fade;
       if (intensity > .01) {
-        context.save();
-        context.globalCompositeOperation = "screen";
-        const glow = context.createRadialGradient(x, y + 20, 0, x, y + 20, 42);
-        glow.addColorStop(0, `rgba(225, 233, 255, ${.28 * intensity})`);
-        glow.addColorStop(.45, `rgba(177, 195, 239, ${.12 * intensity})`);
-        glow.addColorStop(1, "rgba(177, 195, 239, 0)");
+        const glow = context.createRadialGradient(x, y + 15, 0, x, y + 15, 30);
+        glow.addColorStop(0, `rgba(255, 255, 255, ${.14 * intensity})`);
+        glow.addColorStop(.5, `rgba(235, 238, 245, ${.055 * intensity})`);
+        glow.addColorStop(1, "rgba(235, 238, 245, 0)");
         context.fillStyle = glow;
         context.beginPath();
-        context.ellipse(x, y + 20, 38, 24, 0, 0, Math.PI * 2);
+        context.ellipse(x, y + 15, 26, 17, 0, 0, Math.PI * 2);
         context.fill();
-        context.restore();
       }
     }
   };
@@ -124,16 +106,17 @@ export function initCursor(): void {
     lastFrameTime = now;
     const target = document.elementFromPoint(x, y)?.closest("a, button, [role='button'], [role='switch'], input, select, textarea");
     root.classList.toggle("cursor-link", Boolean(target));
+    const size = pressed ? 28 : 46;
     const goal: CursorBounds = {
-      x: x - (pressed ? 14 : 23),
-      y: y - (pressed ? 14 : 23),
-      width: pressed ? 28 : 46,
-      height: pressed ? 28 : 46
+      x: x - size / 2,
+      y: y - size / 2,
+      width: size,
+      height: size
     };
     if (reducedMotion) {
       angle = Math.round(angle / 180) * 180;
     } else {
-      angle = (angle + 44 * elapsed) % 360;
+      angle = (angle + 84 * elapsed) % 360;
     }
     const startWidth = bounds.width;
     const startHeight = bounds.height;
@@ -144,8 +127,7 @@ export function initCursor(): void {
     bounds.y = y - bounds.height / 2;
     box.style.width = `${bounds.width}px`;
     box.style.height = `${bounds.height}px`;
-    box.style.transform = `translate3d(${bounds.x}px, ${bounds.y}px, 0)`;
-    box.style.rotate = `${angle}deg`;
+    box.style.transform = `translate3d(${bounds.x}px, ${bounds.y}px, 0) rotate(${angle}deg)`;
     const horizontalSpeed = x - previousX;
     const targetTilt = reducedMotion ? 0 : Math.max(-28, Math.min(28, horizontalSpeed * 1.6));
     tilt += (targetTilt - tilt) * .18;
@@ -165,36 +147,19 @@ export function initCursor(): void {
     context.clearRect(0, 0, window.innerWidth, window.innerHeight);
     root.classList.remove("cursor-active", "cursor-link", "cursor-pressed");
   };
-  const burst = () => {
+  const clickPulse = () => {
     const pulse = document.createElement("span");
     pulse.className = "cursor-pulse";
     pulse.style.left = `${x}px`;
     pulse.style.top = `${y}px`;
     document.body.append(pulse);
     pulse.animate(
-      [{ opacity: .85, transform: "translate(-50%, -50%) scale(.2)" }, { opacity: 0, transform: "translate(-50%, -50%) scale(1.8)" }],
-      { duration: 500, easing: "ease-out" }
+      [
+        { opacity: .46, transform: "translate(-50%, -50%) scale(.25)" },
+        { opacity: 0, transform: "translate(-50%, -50%) scale(1.35)" }
+      ],
+      { duration: 300, easing: "ease-out" }
     ).onfinish = () => pulse.remove();
-    const tokens = ["<", "/", ">", "{", "}", ";", "#", "()"];
-    tokens.forEach((token, index) => {
-      const glyph = document.createElement("span");
-      glyph.className = "cursor-glyph";
-      glyph.textContent = token;
-      glyph.style.left = `${x}px`;
-      glyph.style.top = `${y}px`;
-      document.body.append(glyph);
-      const direction = index / tokens.length * Math.PI * 2;
-      const distance = 42 + Math.random() * 26;
-      const offsetX = Math.cos(direction) * distance;
-      const offsetY = Math.sin(direction) * distance;
-      glyph.animate(
-        [
-          { opacity: 1, transform: "translate(-50%, -50%) scale(1)" },
-          { opacity: 0, transform: `translate(calc(-50% + ${offsetX}px), calc(-50% + ${offsetY}px)) rotate(${index % 2 ? 110 : -110}deg) scale(.55)` }
-        ],
-        { duration: 650, easing: "cubic-bezier(.2,.8,.4,1)" }
-      ).onfinish = () => glyph.remove();
-    });
   };
 
   resizeTrail();
@@ -216,7 +181,7 @@ export function initCursor(): void {
     sessionStorage.setItem("abyss-cursor-position", `${x},${y}`);
     pressed = true;
     root.classList.add("cursor-pressed");
-    if (!reducedMotion) burst();
+    if (!reducedMotion) clickPulse();
     scheduleFrame();
   }, { passive: true });
   window.addEventListener("pointerup", event => {
@@ -227,8 +192,8 @@ export function initCursor(): void {
     scheduleFrame();
   }, { passive: true });
   window.addEventListener("pointercancel", hide, { passive: true });
-  window.addEventListener("pointerout", event => {
-    if (event.pointerType === "mouse" && !event.relatedTarget) hide();
+  root.addEventListener("pointerleave", event => {
+    if (event.pointerType === "mouse") hide();
   }, { passive: true });
   window.addEventListener("blur", hide);
   window.addEventListener("keydown", hide);

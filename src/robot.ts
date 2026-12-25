@@ -55,12 +55,12 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
           </filter>
         </defs>
         <g class="robot-ghost">
+          <path d="M50 7C29 7 14 23 14 45v47c0 4 3 6 7 5 4-1 6-5 11-5 5 0 7 7 13 9 6 2 9-5 14-6 6-1 8 7 14 8 6 0 8-7 12-9 4-2 7 2 10 3 4 1 6-1 6-5V45C86 23 71 7 50 7Z" class="robot-ghost-aura"/>
+          <path d="M50 7C29 7 14 23 14 45v47c0 4 3 6 7 5 4-1 6-5 11-5 5 0 7 7 13 9 6 2 9-5 14-6 6-1 8 7 14 8 6 0 8-7 12-9 4-2 7 2 10 3 4 1 6-1 6-5V45C86 23 71 7 50 7Z" class="robot-ghost-body"/>
           <g class="robot-ghost-arms">
             <path d="M23 51c-9-3-17 2-18 10-1 7 4 12 12 12 8 0 14-7 18-12l-4-8Z" class="robot-ghost-arm"/>
             <path d="M77 51c9-3 17 2 18 10 1 7-4 12-12 12-8 0-14-7-18-12l4-8Z" class="robot-ghost-arm"/>
           </g>
-          <path d="M50 7C29 7 14 23 14 45v47c0 4 3 6 7 5 4-1 6-5 11-5 5 0 7 7 13 9 6 2 9-5 14-6 6-1 8 7 14 8 6 0 8-7 12-9 4-2 7 2 10 3 4 1 6-1 6-5V45C86 23 71 7 50 7Z" class="robot-ghost-aura"/>
-          <path d="M50 7C29 7 14 23 14 45v47c0 4 3 6 7 5 4-1 6-5 11-5 5 0 7 7 13 9 6 2 9-5 14-6 6-1 8 7 14 8 6 0 8-7 12-9 4-2 7 2 10 3 4 1 6-1 6-5V45C86 23 71 7 50 7Z" class="robot-ghost-body"/>
           <path d="M20 40C22 23 33 12 48 10" class="robot-ghost-soft-highlight"/>
           <g class="robot-ghost-face">
             <g class="robot-ghost-eyes">
