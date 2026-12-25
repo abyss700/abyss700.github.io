@@ -328,8 +328,10 @@ body {
   animation: pageReveal .45s ease both;
 }
 .main-intro {
+  width: min(100%, 680px);
   max-width: 680px;
   margin: 0 auto;
+  justify-self: center;
   padding: 6px 12px 0;
   text-align: center;
 }
@@ -343,6 +345,7 @@ body {
   border-radius: 24px;
   background: rgba(255, 255, 255, .025);
   box-shadow: 0 0 34px rgba(220, 223, 230, .07), inset 0 0 16px rgba(255, 255, 255, .025);
+  transform: translateY(-10px);
 }
 .main-intro-mark {
   display: block;
@@ -367,7 +370,7 @@ body {
   font-weight: 800;
   letter-spacing: -.075em;
   line-height: .96;
-  text-shadow: 0 0 40px rgba(255, 255, 255, .12);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, .08), 0 9px 18px rgba(0, 0, 0, .72), 0 0 40px rgba(255, 255, 255, .12);
 }
 .main-intro-word {
   display: inline-flex;
@@ -375,6 +378,7 @@ body {
   align-items: baseline;
   gap: .22em;
   white-space: nowrap;
+  filter: drop-shadow(0 5px 0 rgba(18, 20, 25, .48)) drop-shadow(0 12px 12px rgba(0, 0, 0, .68));
 }
 .main-intro-word-part {
   display: inline-flex;
@@ -1049,7 +1053,12 @@ body {
 }
 .robot-ghost-normal-eyes,
 .robot-ghost-smile-eyes,
+.robot-ghost-fear-eyes,
+.robot-ghost-pain-eyes,
+.robot-ghost-annoyed-eyes,
+.robot-ghost-curious-eyes,
 .robot-ghost-spirals {
+  opacity: 0;
   transition: opacity .16s ease;
 }
 .robot-ghost-normal-eyes {
@@ -1057,8 +1066,16 @@ body {
   transform-origin: center;
   animation: robotGhostBlink 6.2s ease-in-out infinite;
 }
-.robot-ghost-smile-eyes {
-  opacity: 0;
+.robot-companion[data-face="normal"] .robot-ghost-normal-eyes {
+  opacity: 1;
+}
+.robot-companion[data-face="happy"] .robot-ghost-smile-eyes,
+.robot-companion[data-face="scared"] .robot-ghost-fear-eyes,
+.robot-companion[data-face="pain"] .robot-ghost-pain-eyes,
+.robot-companion[data-face="annoyed"] .robot-ghost-annoyed-eyes,
+.robot-companion[data-face="curious"] .robot-ghost-curious-eyes,
+.robot-companion[data-face="dizzy"] .robot-ghost-spirals {
+  opacity: 1;
 }
 .robot-ghost-smile-eye {
   fill: none;
@@ -1066,6 +1083,18 @@ body {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 3;
+}
+.robot-ghost-expression-line {
+  fill: none;
+  stroke: #202229;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+}
+.robot-ghost-expression-mouth {
+  fill: #090a0d;
+  stroke: rgba(35, 37, 42, .94);
+  stroke-width: .8;
 }
 .robot-ghost-spirals {
   opacity: 0;
@@ -1087,18 +1116,6 @@ body {
   stroke-linejoin: round;
   transform-box: fill-box;
   transform-origin: center;
-}
-.robot-companion.is-dizzy .robot-ghost-normal-eyes {
-  opacity: 0;
-}
-.robot-companion.is-dizzy .robot-ghost-spirals {
-  opacity: 1;
-}
-.robot-companion.is-celebrating .robot-ghost-normal-eyes {
-  opacity: 0;
-}
-.robot-companion.is-celebrating .robot-ghost-smile-eyes {
-  opacity: 1;
 }
 .robot-eye-white {
   fill: #f2f3f2;
@@ -1458,8 +1475,8 @@ body {
   to { transform: translateY(-2px); }
 }
 @keyframes robotGhostEscape {
-  from { transform: translateY(2px) rotate(-5deg) scaleX(.92); }
-  to { transform: translateY(-4px) rotate(5deg) scaleX(1.02); }
+  from { transform: translateY(2px) scaleX(.98); }
+  to { transform: translateY(-4px) scaleX(1.02); }
 }
 @keyframes robotSquishHorizontal {
   0%, 100% { transform: scale(1); }
@@ -2212,6 +2229,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .robot-ghost,
   .robot-ghost-eyes,
+  .robot-ghost-normal-eyes,
   .robot-companion.is-dizzy .robot-ghost-spiral,
   .robot-hearts span,
   .robot-companion.is-speaking .robot-thought {

@@ -23,7 +23,7 @@ export type RobotCompanionCopy = {
 };
 
 export function renderRobotCompanion(copy: RobotCompanionCopy): string {
-  return `<div class="robot-companion is-hidden" id="robotCompanion" aria-hidden="true" inert>
+  return `<div class="robot-companion is-hidden" id="robotCompanion" data-face="normal" aria-hidden="true" inert>
     <div class="robot-thought" id="robotThought">
       <span class="robot-thought-text" id="robotThoughtText" role="status" aria-live="polite" aria-atomic="true"></span>
       <div class="robot-offer-actions" id="robotGameOffer" hidden>
@@ -60,6 +60,26 @@ export function renderRobotCompanion(copy: RobotCompanionCopy): string {
               </g>
               <g class="robot-ghost-smile-eyes">
                 <path d="m29 54 7-7 7 7m14 0 7-7 7 7" class="robot-ghost-smile-eye"/>
+              </g>
+              <g class="robot-ghost-fear-eyes">
+                <ellipse cx="36" cy="52" rx="7" ry="10" class="robot-ghost-eye"/>
+                <ellipse cx="64" cy="52" rx="7" ry="10" class="robot-ghost-eye"/>
+                <path d="M29 42q7-4 14 0m14 0q7-4 14 0" class="robot-ghost-expression-line"/>
+                <ellipse cx="50" cy="72" rx="3" ry="4" class="robot-ghost-expression-mouth"/>
+              </g>
+              <g class="robot-ghost-pain-eyes">
+                <path d="m30 48 11 11m0-11L30 59m28-11 11 11m0-11L58 59M45 72q2-3 5 0t5 0" class="robot-ghost-expression-line"/>
+              </g>
+              <g class="robot-ghost-annoyed-eyes">
+                <ellipse cx="36" cy="54" rx="5" ry="7" class="robot-ghost-eye"/>
+                <ellipse cx="64" cy="54" rx="5" ry="7" class="robot-ghost-eye"/>
+                <path d="m28 46 14 5m30-5-14 5M46 73h8" class="robot-ghost-expression-line"/>
+              </g>
+              <g class="robot-ghost-curious-eyes">
+                <ellipse cx="36" cy="52" rx="5" ry="8" class="robot-ghost-eye"/>
+                <ellipse cx="64" cy="51" rx="7" ry="10" class="robot-ghost-eye"/>
+                <path d="M29 42q7-5 14-1" class="robot-ghost-expression-line"/>
+                <ellipse cx="50" cy="72" rx="2.5" ry="3" class="robot-ghost-expression-mouth"/>
               </g>
               <g class="robot-ghost-spirals">
                 <g class="robot-ghost-spiral-eye">
@@ -262,10 +282,25 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     thoughtTimer = window.setTimeout(() => companion.classList.remove("is-speaking"), 15000);
   }
 
+  function updateFace(): void {
+    const face = companion.classList.contains("is-dizzy") ? "dizzy"
+      : companion.classList.contains("is-celebrating") ? "happy"
+        : companion.classList.contains("is-scared") ? "scared"
+          : companion.classList.contains("is-bumped") ? "pain"
+            : companion.classList.contains("is-evading") ? "annoyed"
+              : companion.classList.contains("is-curious") ? "curious"
+                : "normal";
+    if (companion.dataset.face !== face) companion.dataset.face = face;
+  }
+
   function showDizzyReaction(): void {
     companion.classList.add("is-dizzy");
+    updateFace();
     window.clearTimeout(dizzyTimer);
-    dizzyTimer = window.setTimeout(() => companion.classList.remove("is-dizzy"), 1800);
+    dizzyTimer = window.setTimeout(() => {
+      companion.classList.remove("is-dizzy");
+      updateFace();
+    }, 1800);
     showThought(copy.shakenLine);
   }
 
@@ -301,6 +336,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
       window.clearTimeout(dizzyTimer);
       offerShownForIdle = false;
       companion.classList.remove("is-dizzy");
+      updateFace();
       clearThought();
       window.cancelAnimationFrame(roamFrame);
       return;
@@ -317,6 +353,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     } else if (y >= 72 && companion.classList.contains("is-scared")) {
       companion.classList.remove("is-scared");
     }
+    updateFace();
   }
 
   function bump(axis: "horizontal" | "vertical", wall: RobotWall): void {
@@ -327,10 +364,12 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     companion.dataset.squish = axis;
     void companion.offsetWidth;
     companion.classList.add("is-bumped");
+    updateFace();
     window.clearTimeout(bumpTimer);
     bumpTimer = window.setTimeout(() => {
       companion.classList.remove("is-bumped");
       delete companion.dataset.squish;
+      updateFace();
     }, 560);
     wallHits.add(wall);
     if (wallHits.size === 4) {
@@ -591,8 +630,12 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
     companion.classList.remove("is-celebrating");
     void companion.offsetWidth;
     companion.classList.add("is-celebrating");
+    updateFace();
     window.clearTimeout(animationTimer);
-    animationTimer = window.setTimeout(() => companion.classList.remove("is-celebrating"), 1100);
+    animationTimer = window.setTimeout(() => {
+      companion.classList.remove("is-celebrating");
+      updateFace();
+    }, 1100);
   });
 
   gameYes.addEventListener("click", openGame);
@@ -690,6 +733,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
       const centerX = x + size.width / 2;
       const centerY = y + size.height / 2;
       let evading = false;
+      let curious = false;
       const buttonBounds = button.getBoundingClientRect();
       const buttonCenterX = (buttonBounds.left + buttonBounds.right) / 2;
       const buttonCenterY = (buttonBounds.top + buttonBounds.bottom) / 2;
@@ -718,7 +762,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
         }
       }
       if (pointerOverButton) {
-        evading = false;
+        curious = true;
       } else if (hasPointer) {
         const awayX = centerX - pointerX;
         const awayY = centerY - pointerY;
@@ -742,10 +786,14 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
           }
           pauseUntil = now;
           evading = true;
+        } else if (distance < 280) {
+          curious = true;
         }
       }
       const wasEvading = companion.classList.contains("is-evading");
       companion.classList.toggle("is-evading", evading);
+      companion.classList.toggle("is-curious", curious);
+      updateFace();
       if (!evading && wasEvading) chooseDestination(now);
       if (pointerOverButton) pauseUntil = now;
       if (now >= pauseUntil) {
@@ -763,8 +811,8 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
           companion.classList.add("is-walking");
         }
       } else {
-        companion.classList.remove("is-walking");
-        companion.classList.remove("is-evading");
+        companion.classList.remove("is-walking", "is-evading", "is-curious");
+        updateFace();
       }
     } else {
       companion.classList.remove("is-walking");
