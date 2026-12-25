@@ -42,8 +42,6 @@ export function initCursor(): void {
   const bounds: CursorBounds = { x: 0, y: 0, width: 46, height: 46 };
   let x = initialX ?? 0;
   let y = initialY ?? 0;
-  let previousX = x;
-  let tilt = 0;
   let angle = 0;
   let active = hasSavedPosition;
   let pressed = false;
@@ -69,7 +67,6 @@ export function initCursor(): void {
     y = clientY;
     if (!active) {
       active = true;
-      previousX = x;
       bounds.x = x - bounds.width / 2;
       bounds.y = y - bounds.height / 2;
       root.classList.add("cursor-active");
@@ -128,11 +125,7 @@ export function initCursor(): void {
     box.style.width = `${bounds.width}px`;
     box.style.height = `${bounds.height}px`;
     box.style.transform = `translate3d(${bounds.x}px, ${bounds.y}px, 0) rotate(${angle}deg)`;
-    const horizontalSpeed = x - previousX;
-    const targetTilt = reducedMotion ? 0 : Math.max(-28, Math.min(28, horizontalSpeed * 1.6));
-    tilt += (targetTilt - tilt) * .18;
-    arrow.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${tilt}deg)`;
-    previousX = x;
+    arrow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     if (!reducedMotion) drawTrail(now);
     const easingPending = Math.abs(bounds.width - startWidth) + Math.abs(bounds.height - startHeight) > .3;
     if (easingPending || (active && !reducedMotion) || (!reducedMotion && points.length > 1)) scheduleFrame();
