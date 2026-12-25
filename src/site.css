@@ -7,14 +7,15 @@ body {
   position: relative;
   isolation: isolate;
   min-height: 100vh;
-  overflow: hidden;
+  overflow: clip;
   background:
     radial-gradient(ellipse at 48% -14%, rgba(86, 102, 130, .14), transparent 50%),
     radial-gradient(ellipse at 100% 62%, rgba(32, 45, 70, .12), transparent 40%),
     #050608;
 }
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 40;
   display: flex;
   align-items: center;
@@ -24,6 +25,8 @@ body {
   min-height: 82px;
   margin: 0 auto;
   border-bottom: 1px solid rgba(255, 255, 255, .09);
+  background: rgba(5, 6, 8, .9);
+  backdrop-filter: blur(18px);
 }
 .brand {
   display: inline-flex;
@@ -353,46 +356,63 @@ body {
   letter-spacing: 2.5px;
 }
 .main-intro-title {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: .2em;
   margin: 0;
   color: #f5f6f9;
-  font-size: clamp(50px, 11vw, 86px);
+  font-size: clamp(50px, 8vw, 70px);
   font-weight: 800;
   letter-spacing: -.075em;
   line-height: .96;
   text-shadow: 0 0 40px rgba(255, 255, 255, .12);
 }
 .main-intro-word {
-  display: block;
+  display: inline-flex;
+  align-items: baseline;
+  gap: .22em;
   white-space: nowrap;
 }
-.main-intro-word > span {
+.main-intro-word-part {
+  display: inline-flex;
+  align-items: baseline;
+}
+.main-intro-word-part > span {
   display: inline-block;
   animation: mainIntroLetterWave 2.4s ease-in-out infinite;
 }
-.main-intro-word > span:nth-child(2) {
+.main-intro-word-part > span:nth-child(2) {
   animation-delay: .12s;
 }
-.main-intro-word > span:nth-child(3) {
+.main-intro-word-part > span:nth-child(3) {
   animation-delay: .24s;
 }
-.main-intro-word > span:nth-child(4) {
+.main-intro-word-part > span:nth-child(4) {
   animation-delay: .36s;
 }
-.main-intro-word > span:nth-child(5) {
+.main-intro-word-part > span:nth-child(5) {
   animation-delay: .48s;
 }
-.main-intro-suffix {
-  display: inline-block;
-  color: rgba(218, 220, 225, .62);
-  font-size: .28em;
-  font-weight: 600;
-  letter-spacing: .18em;
-  line-height: 1;
-  text-shadow: none;
+.main-intro-word-part:nth-child(2) > span:first-child {
+  animation-delay: .6s;
+}
+.main-intro-word-part:nth-child(2) > span:nth-child(2) {
+  animation-delay: .72s;
+}
+.main-intro-word-part:nth-child(2) > span:nth-child(3) {
+  animation-delay: .84s;
+}
+.main-intro-word-part:nth-child(2) > span:nth-child(4) {
+  animation-delay: .96s;
+}
+.main-intro-word-part:nth-child(2) > span:nth-child(5) {
+  animation-delay: 1.08s;
+}
+.main-intro-word-part:nth-child(2) > span:nth-child(6) {
+  animation-delay: 1.2s;
+}
+.main-intro-word-part:nth-child(2) > span:nth-child(7) {
+  animation-delay: 1.32s;
+}
+.main-intro-word-part:nth-child(2) > span:nth-child(4) {
+  margin-left: .3em;
 }
 .main-intro-description {
   max-width: 560px;
@@ -417,7 +437,7 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .main-intro-word > span {
+  .main-intro-word-part > span {
     animation: none;
   }
 }
@@ -1666,11 +1686,7 @@ body {
     min-height: calc(100svh - 96px);
   }
   .site-page.is-main-page .main-intro-title {
-    font-size: clamp(40px, 11vw, 64px);
-  }
-  .site-page.is-main-page .main-intro-suffix {
-    font-size: .25em;
-    letter-spacing: .1em;
+    font-size: clamp(22px, calc((100vw - 100px) / 10), 40px);
   }
   .site-sidebar {
     order: 2;
@@ -1778,6 +1794,9 @@ body {
 .site-page[data-theme="light"] .site-footer,
 .site-page[data-theme="light"] .footer-bottom {
   border-color: rgba(31, 44, 66, .13);
+}
+.site-page[data-theme="light"] .site-header {
+  background: rgba(217, 220, 226, .92);
 }
 .site-page[data-theme="light"] .brand {
   color: #172033;
@@ -2365,25 +2384,25 @@ body {
     top: 0;
     left: 0;
     border-width: 2px 0 0 2px;
-    border-top-left-radius: 7px;
+    border-top-left-radius: var(--cursor-radius-top-left, 7px);
   }
   .cursor-box i:nth-child(2) {
     top: 0;
     right: 0;
     border-width: 2px 2px 0 0;
-    border-top-right-radius: 7px;
+    border-top-right-radius: var(--cursor-radius-top-right, 7px);
   }
   .cursor-box i:nth-child(3) {
     right: 0;
     bottom: 0;
     border-width: 0 2px 2px 0;
-    border-bottom-right-radius: 7px;
+    border-bottom-right-radius: var(--cursor-radius-bottom-right, 7px);
   }
   .cursor-box i:last-child {
     bottom: 0;
     left: 0;
     border-width: 0 0 2px 2px;
-    border-bottom-left-radius: 7px;
+    border-bottom-left-radius: var(--cursor-radius-bottom-left, 7px);
   }
   .cursor-arrow {
     z-index: 2147483647;

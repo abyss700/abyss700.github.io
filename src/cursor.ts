@@ -45,6 +45,7 @@ export function initCursor(): void {
   let angle = 0;
   let active = hasSavedPosition;
   let pressed = false;
+  let hoveredTarget: Element | null = null;
   let frame = 0;
   let lastFrameTime = 0;
 
@@ -101,17 +102,37 @@ export function initCursor(): void {
     frame = 0;
     const elapsed = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, .05) : 1 / 60;
     lastFrameTime = now;
-    const target = document.elementFromPoint(x, y)?.closest("a, button, [role='button'], [role='switch'], input, select, textarea");
-    root.classList.toggle("cursor-link", Boolean(target));
-    const size = pressed ? 28 : 46;
-    const goal: CursorBounds = {
-      x: x - size / 2,
-      y: y - size / 2,
-      width: size,
-      height: size
-    };
+    const target = document.elementFromPoint(x, y)?.closest("a, button, [role='button'], [role='switch'], input, select, textarea") ?? null;
+    if (target !== hoveredTarget) {
+      hoveredTarget = target;
+      root.classList.toggle("cursor-link", Boolean(target));
+      const style = target ? window.getComputedStyle(target) : null;
+      box.style.setProperty("--cursor-radius-top-left", style?.borderTopLeftRadius ?? "7px");
+      box.style.setProperty("--cursor-radius-top-right", style?.borderTopRightRadius ?? "7px");
+      box.style.setProperty("--cursor-radius-bottom-right", style?.borderBottomRightRadius ?? "7px");
+      box.style.setProperty("--cursor-radius-bottom-left", style?.borderBottomLeftRadius ?? "7px");
+    }
+    const targetRect = target?.getBoundingClientRect();
+    const targetBounds = targetRect && targetRect.width > 0 && targetRect.height > 0 ? targetRect : null;
+    const padding = targetBounds ? 6 : 0;
+    const size = pressed && !targetBounds ? 28 : 46;
+    const goal: CursorBounds = targetBounds
+      ? {
+          x: targetBounds.left - padding,
+          y: targetBounds.top - padding,
+          width: targetBounds.width + padding * 2,
+          height: targetBounds.height + padding * 2
+        }
+      : {
+          x: x - size / 2,
+          y: y - size / 2,
+          width: size,
+          height: size
+        };
     if (reducedMotion) {
-      angle = Math.round(angle / 180) * 180;
+      angle = targetBounds ? 0 : Math.round(angle / 180) * 180;
+    } else if (targetBounds) {
+      angle = 0;
     } else {
       angle = (angle + 84 * elapsed) % 360;
     }
@@ -120,8 +141,8 @@ export function initCursor(): void {
     const easing = reducedMotion ? 1 : 1 - Math.exp(-elapsed / .03);
     bounds.width += (goal.width - bounds.width) * easing;
     bounds.height += (goal.height - bounds.height) * easing;
-    bounds.x = x - bounds.width / 2;
-    bounds.y = y - bounds.height / 2;
+    bounds.x += (goal.x - bounds.x) * easing;
+    bounds.y += (goal.y - bounds.y) * easing;
     box.style.width = `${bounds.width}px`;
     box.style.height = `${bounds.height}px`;
     box.style.transform = `translate3d(${bounds.x}px, ${bounds.y}px, 0) rotate(${angle}deg)`;
@@ -133,6 +154,13 @@ export function initCursor(): void {
   const hide = () => {
     active = false;
     pressed = false;
+    hoveredTarget = null;
+    bounds.width = 46;
+    bounds.height = 46;
+    box.style.setProperty("--cursor-radius-top-left", "7px");
+    box.style.setProperty("--cursor-radius-top-right", "7px");
+    box.style.setProperty("--cursor-radius-bottom-right", "7px");
+    box.style.setProperty("--cursor-radius-bottom-left", "7px");
     points.length = 0;
     if (frame) window.cancelAnimationFrame(frame);
     frame = 0;

@@ -412,7 +412,7 @@ async function renderPage(path: string): Promise<void> {
     ? `<section class="main-intro" aria-label="${copy.siteName}">
         <div class="main-intro-mark-wrap"><img class="main-intro-mark" src="/abyss-avatar.png?v=2" alt="" aria-hidden="true"></div>
         <p class="main-intro-eyebrow">abyss700</p>
-        <p class="main-intro-title" aria-label="ABYSS WAS HERE"><span class="main-intro-word" aria-hidden="true"><span>A</span><span>B</span><span>Y</span><span>S</span><span>S</span></span><span class="main-intro-suffix" aria-hidden="true">WAS HERE</span></p>
+        <p class="main-intro-title" aria-label="ABYSS WAS HERE"><span class="main-intro-word" aria-hidden="true"><span class="main-intro-word-part"><span>A</span><span>B</span><span>Y</span><span>S</span><span>S</span></span><span class="main-intro-word-part"><span>W</span><span>A</span><span>S</span><span>H</span><span>E</span><span>R</span><span>E</span></span></span></p>
         <p class="main-intro-description">${copy.homeLandingText}</p>
       </section>`
     : "";
