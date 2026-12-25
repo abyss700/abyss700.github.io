@@ -412,7 +412,7 @@ async function renderPage(path: string): Promise<void> {
     ? `<section class="main-intro" aria-label="${copy.siteName}">
         <div class="main-intro-mark-wrap"><img class="main-intro-mark" src="/abyss-avatar.png?v=2" alt="" aria-hidden="true"></div>
         <p class="main-intro-eyebrow">abyss700</p>
-        <p class="main-intro-title" aria-label="ABYSS"><span aria-hidden="true">A</span><span aria-hidden="true">B</span><span aria-hidden="true">Y</span><span aria-hidden="true">S</span><span aria-hidden="true">S</span></p>
+        <p class="main-intro-title" aria-label="ABYSS WAS HERE"><span class="main-intro-word" aria-hidden="true"><span>A</span><span>B</span><span>Y</span><span>S</span><span>S</span></span><span class="main-intro-suffix" aria-hidden="true">WAS HERE</span></p>
         <p class="main-intro-description">${copy.homeLandingText}</p>
       </section>`
     : "";
@@ -450,9 +450,10 @@ async function renderPage(path: string): Promise<void> {
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="${copy.menuLabel}" aria-expanded="false" aria-controls="primaryMenuPanel"><span></span><span></span><span></span></button>
     </header>
     <div class="site-grid${hasProfilePanels ? " has-profile-panels" : ""}">
+      ${path === "/main/" ? `<div class="main-hero-stage">${mainIntro}</div>` : ""}
       <aside class="site-sidebar">${sidebar}<div class="sidebar-note"><span class="status-dot"></span><span>${copy.sidebarNote}</span></div></aside>
       <main class="page-main">
-        ${path === "/main/" ? `<div class="main-hero-stage">${mainIntro}</div>` : mainIntro}
+        ${path === "/main/" ? "" : mainIntro}
         <div${path === "/main/" ? ' class="main-page-content"' : ""}>
           <div class="page-heading"><p class="page-eyebrow">${page.eyebrow}</p><h1>${page.title}</h1><p class="page-description">${page.description}</p></div>
           ${cards}${botLinks}${botPicker}${botDetails}${pageCards}
