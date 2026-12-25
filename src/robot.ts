@@ -679,7 +679,17 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
       const centerX = x + size.width / 2;
       const centerY = y + size.height / 2;
       let evading = false;
-      if (hasPointer) {
+      const buttonBounds = button.getBoundingClientRect();
+      const pointerOverButton = hasPointer
+        && pointerX >= buttonBounds.left
+        && pointerX <= buttonBounds.right
+        && pointerY >= buttonBounds.top
+        && pointerY <= buttonBounds.bottom;
+      if (pointerOverButton) {
+        targetX = x;
+        targetY = y;
+        pauseUntil = now + 120;
+      } else if (hasPointer) {
         const awayX = centerX - pointerX;
         const awayY = centerY - pointerY;
         const distance = Math.hypot(awayX, awayY);
@@ -706,7 +716,7 @@ export function initRobotCompanion(root: HTMLElement, copy: RobotCompanionCopy):
       }
       const wasEvading = companion.classList.contains("is-evading");
       companion.classList.toggle("is-evading", evading);
-      if (!evading && wasEvading) chooseDestination(now);
+      if (!evading && wasEvading && !pointerOverButton) chooseDestination(now);
       if (now >= pauseUntil) {
         const dx = targetX - x;
         const dy = targetY - y;

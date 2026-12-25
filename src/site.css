@@ -1118,28 +1118,29 @@ body {
 }
 .robot-hearts span {
   position: absolute;
-  bottom: 24px;
+  bottom: 26px;
   left: 27px;
-  color: #ff84aa;
-  font-size: 13px;
+  color: #ff4d8d;
+  font-size: 20px;
   opacity: 0;
-  text-shadow: 0 0 8px rgba(255, 132, 170, .7);
+  -webkit-text-stroke: .6px rgba(255, 255, 255, .76);
+  text-shadow: 0 0 3px rgba(255, 255, 255, .72), 0 0 12px rgba(255, 77, 141, .96);
 }
 .robot-companion.is-celebrating .robot-hearts span {
-  animation: robotHeartPop .95s ease-out var(--heart-delay) both;
+  animation: robotHeartPop 1.05s ease-out var(--heart-delay) both;
 }
 .robot-hearts span:nth-child(1) {
   --heart-delay: 0s;
-  --heart-dx: -20px;
+  --heart-dx: -25px;
 }
 .robot-hearts span:nth-child(2) {
   --heart-delay: .1s;
-  --heart-dx: 2px;
-  font-size: 16px;
+  --heart-dx: 0px;
+  font-size: 23px;
 }
 .robot-hearts span:nth-child(3) {
   --heart-delay: .18s;
-  --heart-dx: 23px;
+  --heart-dx: 27px;
 }
 .robot-game-backdrop {
   position: fixed;
@@ -1340,9 +1341,9 @@ body {
   50% { transform: translateY(-3px); }
 }
 @keyframes robotHeartPop {
-  0% { opacity: 0; transform: translate(0, 0) scale(.35); }
-  24% { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--heart-dx), -34px) scale(1.15) rotate(18deg); }
+  0% { opacity: 0; transform: translate(0, 0) scale(.3); }
+  22% { opacity: 1; }
+  100% { opacity: .82; transform: translate(var(--heart-dx), -45px) scale(1.22) rotate(18deg); }
 }
 .bot-details {
   margin: 0 0 38px;
@@ -2077,6 +2078,10 @@ body {
   .robot-companion.is-speaking .robot-thought {
     animation: none;
     transition-duration: .01ms;
+  }
+  .robot-companion.is-celebrating .robot-hearts span {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.15);
   }
 }
 .home-scene {
